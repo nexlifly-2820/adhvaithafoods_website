@@ -27,7 +27,7 @@ const firstVar = (p) => (p.variants || []).find((v) => v.inStock && v.price > 0)
 let railsCache = null;
 let specialsCache = null;
 
-export default function HomeShopRails() {
+export default function HomeShopRails({ top = false }) {
   const [cfg, setCfg] = useState(railsCache);
   const [specials, setSpecials] = useState(specialsCache);
   const shop = useShop();
@@ -49,9 +49,10 @@ export default function HomeShopRails() {
     return list.filter((c) => c.enabled !== false);
   }, [cfg]);
 
-  if (!cfg || cfg.enabled === false || !products.length || !cards.length) return null;
+  if (cfg?.enabled === false || (cfg && catalog && (!products.length || !cards.length))) return top ? <div style={{ height: 120 }} /> : null;
+  if (!cfg || !products.length) return top ? <section className="hsr hsr-top" style={{ minHeight: '85vh' }}><style>{CSS}</style></section> : null;
 
-  const pick = (tab) => {
+  const pick = (tab, limit = 4) => {
     let out = [];
     if (tab.source === 'deals') out = [...products].sort((a, b) => bestOff(b) - bestOff(a));
     else if (tab.source === 'under') { const max = Number(tab.value) || 199; out = products.filter((p) => firstVar(p).price <= max).sort((a, b) => firstVar(a).price - firstVar(b).price); }
@@ -59,12 +60,12 @@ export default function HomeShopRails() {
     else if (tab.source === 'specials') out = (specials || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
     else out = (tab.products || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
     const seen = new Set();
-    return out.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 4);
+    return out.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, limit);
   };
 
   const ob = cfg.offerBar;
   return (
-    <section className="hsr" aria-label="Shop">
+    <section className={top ? 'hsr hsr-top' : 'hsr'} aria-label="Shop">
       <style>{CSS}</style>
       {ob?.enabled && ob.text && <OfferBar bar={ob} />}
       <div className="hsr-wrap">
@@ -88,6 +89,9 @@ export default function HomeShopRails() {
           })}
         </Rail>
       </div>
+      {(cfg.fallback ? FALLBACK_SHOWCASE : cfg.showcase)?.enabled !== false && (
+        <Showcase sc={cfg.fallback || !cfg.showcase ? FALLBACK_SHOWCASE : cfg.showcase} pick={pick} web={web} cart={shop.cart} />
+      )}
     </section>
   );
 }
@@ -298,6 +302,103 @@ function FeatureCard({ c, t }) {
   );
 }
 
+
+const FALLBACK_SHOWCASE = {
+  enabled: true,
+  title: "Amma's Favourites",
+  tabs: [
+    { label: 'Best deals', source: 'deals' }, { label: "Amma's specials", source: 'specials' },
+    { label: 'Under ₹199', source: 'under', value: '199' }, { label: 'Pickles', source: 'category', value: 'Pickles' },
+    { label: 'Podis', source: 'category', value: 'Powders' }, { label: 'Snacks', source: 'category', value: 'Snacks' },
+    { label: 'Sweets', source: 'category', value: 'Sweets' },
+  ],
+};
+const PETAL_COLORS = ['#0f7a86', '#c4603a', '#2f7a52', '#8b2a1c', '#d4751a'];
+
+// Big product section: round-picture tabs + large bowl photos on a flower, like the Products page
+function Showcase({ sc, pick, web, cart }) {
+  const tabs = (sc.tabs || []).filter((t) => t.label);
+  const lists = tabs.map((t) => pick(t, 12));
+  const first = Math.max(0, lists.findIndex((l) => l.length));
+  const [i, setI] = useState(first);
+  const idx = lists[i]?.length ? i : first;
+  const items = lists[idx] || [];
+  if (!items.length) return null;
+  const t = tabs[idx];
+  const seeAll = t?.source === 'category' ? catHref(t.value) : '/products#shop';
+  return (
+    <div className="hss">
+      <h2 className="hss-title"><span>🎉</span>{sc.title || "Amma's Favourites"}<span>🎉</span></h2>
+      <div className="hss-tabbar">
+        <div className="hss-tabs">
+          {tabs.map((x, k) => lists[k].length ? (
+            <button key={k} onClick={() => setI(k)} className={k === idx ? 'on' : ''}>
+              <img src={photoFor(web, lists[k][0].name, lists[k][0].image)} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+              <span>{x.label}</span>
+            </button>
+          ) : null)}
+        </div>
+      </div>
+      <div className="hss-wrap">
+        <Rail>
+          {items.map((p, k) => <BowlCard key={tabs[idx].label + p.name} p={p} web={web} cart={cart} color={PETAL_COLORS[k % PETAL_COLORS.length]} />)}
+        </Rail>
+        <div style={{ textAlign: 'center' }}><Link href={seeAll} className="hsr-all">View all {t?.label} →</Link></div>
+      </div>
+    </div>
+  );
+}
+
+function Flower({ color }) {
+  return (
+    <svg viewBox="0 0 200 200" className="hss-flower" aria-hidden="true">
+      {Array.from({ length: 12 }).map((_, k) => (
+        <ellipse key={k} cx="100" cy="38" rx="22" ry="40" transform={`rotate(${k * 30} 100 100)`} fill={color} />
+      ))}
+      <circle cx="100" cy="100" r="62" fill={color} />
+      <circle cx="100" cy="100" r="82" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="2" strokeDasharray="5 9" />
+    </svg>
+  );
+}
+
+function BowlCard({ p, web, cart, color }) {
+  const vs = (p.variants || []).filter((v) => v.price > 0);
+  const inStock = vs.filter((v) => v.inStock);
+  const [sel, setSel] = useState((inStock[0] || vs[0]).label);
+  const v = vs.find((x) => x.label === sel) || vs[0];
+  const item = { name: p.name, weight: v.label, price: v.price, image: photoFor(web, p.name, p.image), category: p.categoryName || '' };
+  const line = cart.find((x) => lineKey(x) === lineKey(item));
+  const off = offPct(v);
+  const href = productHref(p);
+  const feats = (p.features || []).slice(0, 2);
+  return (
+    <article className="hss-card" style={{ '--pc': color }}>
+      <Link href={href} className="hss-pic">
+        <Flower color={color} />
+        <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        {off > 0 && <span className="hss-off">{off}% OFF</span>}
+      </Link>
+      <Link href={href} className="hss-name">{p.name}</Link>
+      {feats.length > 0 && <ul className="hss-feats">{feats.map((f) => <li key={f}>{f}</li>)}</ul>}
+      {vs.length > 1 && (
+        <div className="hss-sizes">
+          {vs.map((x) => <button key={x.label} disabled={!x.inStock} className={x.label === v.label ? 'on' : ''} onClick={() => setSel(x.label)}>{x.label}</button>)}
+        </div>
+      )}
+      <div className="hss-buy">
+        <div className="hss-price"><b>{rupees(v.price)}</b>{v.mrp > v.price && <s>{rupees(v.mrp)}</s>}</div>
+        {!v.inStock ? <span className="hss-sold">Sold out</span> : line ? (
+          <div className="hsr-step">
+            <button onClick={() => setQty(lineKey(line), line.qty - 1)} aria-label="Less">−</button>
+            <span>{line.qty}</span>
+            <button onClick={() => setQty(lineKey(line), line.qty + 1)} aria-label="More">+</button>
+          </div>
+        ) : <button className="hsr-add" onClick={() => addToCart(item)}>ADD</button>}
+      </div>
+    </article>
+  );
+}
+
 function OfferBar({ bar }) {
   const end = bar.endsAt ? Date.parse(bar.endsAt) : 0;
   const [now, setNow] = useState(() => Date.now());
@@ -398,7 +499,40 @@ const CSS = `
 .hsr-fdots{position:absolute;left:0;right:0;top:calc(46% + 31%);display:flex;justify-content:center;gap:6px}
 .hsr-fdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s}.hsr-fdots i.on{width:22px;background:#fff}
 .hsr-feature:hover .hsr-fjar{transform:translate(-50%,-50%)}
+.hss{margin-top:clamp(40px,6vw,72px)}
+.hss-title{display:flex;justify-content:center;align-items:center;gap:14px;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);color:#2b1308;margin:0 0 18px;padding:0 16px;text-align:center}
+.hss-title span{font-size:.8em}
+.hss-tabbar{background:linear-gradient(180deg,#fdebc8,#fbe2b4);border-top:1px solid #f0d29c;border-bottom:1px solid #f0d29c}
+.hss-tabs{max-width:1400px;margin:0 auto;display:flex;gap:10px;overflow-x:auto;padding:12px clamp(14px,3vw,32px);scrollbar-width:none}
+.hss-tabs::-webkit-scrollbar{display:none}
+.hss-tabs button{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#fff8ec;border:1.5px solid #ecd2a6;border-radius:16px;padding:7px 16px 7px 7px;font-weight:800;font-size:15px;color:#2b1308;cursor:pointer;transition:.2s}
+.hss-tabs button img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#f6e8d4;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.hss-tabs button:hover{border-color:#c4603a}
+.hss-tabs button.on{background:#fff;border-color:#8b2a1c;box-shadow:0 6px 16px rgba(139,42,28,.18);transform:translateY(-2px)}
+.hss-wrap{max-width:1400px;margin:0 auto;padding:26px clamp(14px,3vw,32px) 0}
+.hss-card{flex:0 0 clamp(250px,21vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:center;animation:hsrIn .5s ease both}
+.hss-pic{position:relative;display:block;aspect-ratio:1/1;margin-bottom:10px}
+.hss-flower{position:absolute;inset:4%;width:92%;height:92%;opacity:.13;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hss-card:hover .hss-flower{opacity:1;transform:rotate(30deg)}
+.hss-pic img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(80,40,10,.25));transition:transform .4s}
+.hss-card:hover .hss-pic img{transform:scale(1.06) translateY(-4px)}
+.hss-off{position:absolute;left:6%;top:6%;background:#c62828;color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(198,40,40,.3)}
+.hss-name{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:21px;color:#1c0d05;text-decoration:none;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.hss-name:hover{color:var(--pc)}
+.hss-feats{list-style:none;margin:6px 0 0;padding:0;font-size:13px;color:#5d4537}
+.hss-feats li::before{content:'✓ ';color:#2f7a52;font-weight:900}
+.hss-sizes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hss-sizes button{border:1.5px solid #e2c9a3;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:#5a1a12;cursor:pointer}
+.hss-sizes button.on{border-color:#8b2a1c;background:#8b2a1c;color:#fff}.hss-sizes button:disabled{opacity:.4;text-decoration:line-through}
+.hss-buy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid #f0dcc0;border-radius:14px}
+.hss-price{display:flex;align-items:baseline;gap:6px}.hss-price b{font-size:19px;color:#1c0d05}.hss-price s{font-size:13px;color:#9a8579}
+.hss-sold{font-size:12px;font-weight:800;color:#9a8579}
+.hsr-top{padding-top:120px}
 @media (max-width:768px){
+  .hsr-top{padding-top:96px}
+  .hss-card{flex-basis:72vw}
+  .hss-tabs button{font-size:13px;padding:5px 12px 5px 5px}
+  .hss-tabs button img{width:34px;height:34px}
   .hsr-card{flex-basis:86vw}
   .hsr-arrow{display:none}
   .hsr-feature{min-height:440px}

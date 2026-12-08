@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import HeroCarousel from '@/components/HeroCarousel';
 import SignatureSection from '@/components/SignatureSection';
 import AdhvaithaPromise from '@/components/AdhvaithaPromise';
 import HomeShopRails from '@/components/shop/HomeShopRails';
@@ -920,11 +919,8 @@ export default function HomePage() {
       <Navbar />
       <main>
 
-        {/* ══ HERO CAROUSEL ══════════════════════════════ */}
-        <HeroCarousel />
-
         {/* ══ SHOP ROW (Admin → Shop Settings → Website home page) ══ */}
-        <HomeShopRails />
+        <HomeShopRails top />
 
         {/* ══ SIGNATURE PICKLES (Banh Mi World Style) ════════════ */}
         <SignatureSection />
