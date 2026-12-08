@@ -13,6 +13,34 @@ import { useWebProducts, useBundles, useShopSettings, slugify, productHref, phot
 const font = '"Inter", system-ui, sans-serif';
 const PIN_KEY = 'aj_web_pin';
 
+// one bold colour per product page (Admin colour → else a colour that suits the product)
+const PALETTE = [
+  [/gongura|karvepaku|curry|munagaku|moringa|menthi/, '#2E6930', '#1D4A21'],
+  [/avakaya|maagaya|mango|tomato|pandu|mirchi|mirapa|chilli|karam/, '#C83820', '#8E2414'],
+  [/lemon|nimma|usiri|amla|haldi|turmeric/, '#E0A21A', '#B47A08'],
+  [/kandi|podi|powder|masala|daniya|sambhar|garam|chicken|mutton/, '#8B261C', '#5C150F'],
+  [/allam|ginger|garlic|velluli/, '#B5541C', '#7E3410'],
+  [/laddu|sunnunda|jamun|patti|chekki|ariselu|sweet|gondh|millet/, '#A8326E', '#6E1C48'],
+  [/chips|mixture|bundhi|chakinalu|janthukalu|papad|whill|murukku|chekkalu/, '#D9661E', '#9E4410'],
+];
+function hexLum(h) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(h || ''));
+  if (!m) return 0;
+  const n = parseInt(m[1], 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function pageTheme(name, info) {
+  const k = String(name || '').toLowerCase();
+  let bg = '#8B261C', bg2 = '#5C150F';
+  const hit = PALETTE.find(([re]) => re.test(k));
+  if (hit) { bg = hit[1]; bg2 = hit[2]; }
+  // a colour chosen in the admin (not the default) wins
+  if (info?.color1 && /^#[0-9a-f]{6}$/i.test(info.color1) && !/^#8a1a10$/i.test(info.color1)) { bg = info.color1; bg2 = /^#[0-9a-f]{6}$/i.test(info.color2 || '') ? info.color2 : bg; }
+  const light = hexLum(bg) > 0.42;
+  return { bg, bg2, light, fg: light ? '#2b1308' : '#fffaf0', acc: light ? '#2b1308' : '#F5C451' };
+}
+
 export default function ProductView({ slug }) {
   const router = useRouter();
   const { catalog, cart, wish, hydrated } = useShop();
@@ -42,6 +70,13 @@ export default function ProductView({ slug }) {
     api(`shop/reviews?product=${encodeURIComponent(product.name)}`).then(({ ok, data }) => on && setReviews(ok ? data : { count: 0, average: 0, dist: [0, 0, 0, 0, 0], items: [] }));
     return () => { on = false; };
   }, [product]);
+  const theme = useMemo(() => pageTheme(product?.name, info), [product, info]);
+  const stamp = useMemo(() => {
+    const f = (info?.features || []).map((x) => x.toLowerCase());
+    if (f.some((x) => x.includes('preserv'))) return { ring: 'NO PRESERVATIVES', big: '100%', small: 'NATURAL' };
+    if (f.some((x) => x.includes('sun'))) return { ring: 'SUN CURED', big: 'AMMA', small: 'RECIPE' };
+    return { ring: 'HANDMADE IN ANDHRA', big: 'AMMA', small: 'RECIPE' };
+  }, [info]);
   const variants = (shop?.variants || []).filter((v) => v.price > 0);
   const v = variants.find((x) => x.label === pick) || variants.find((x) => x.inStock) || variants[0];
   const [extra, setExtra] = useState([]);
@@ -104,6 +139,8 @@ export default function ProductView({ slug }) {
 
   return (
     <ShopShell max={1180}>
+      <div className={`pv-band${theme.light ? ' light' : ''}`} style={{ '--bg': theme.bg, '--bg2': theme.bg2, '--fg': theme.fg, '--acc': theme.acc }}>
+      <div className="pv-band-in">
       <nav aria-label="Breadcrumb" className="pv-crumbs">
         <Link href="/">Home</Link><ChevronRight size={14} />
         <Link href="/products#shop">Products</Link><ChevronRight size={14} />
@@ -129,6 +166,9 @@ export default function ProductView({ slug }) {
             )}
             <div className="pv-stage">
               <div className="pv-ring" aria-hidden />
+              <span className="pv-blob" aria-hidden />
+              {['s1', 's2', 's3', 's4'].map((k) => <span key={k} className={`pv-spark ${k}`} aria-hidden>✦</span>)}
+              {stamp && <span className="pv-stamp" aria-hidden><svg viewBox="0 0 120 120"><defs><path id="pvc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#pvc">{`${stamp.ring} • ${stamp.ring} • `}</textPath></text><g><text x="60" y="58" textAnchor="middle" className="big">{stamp.big}</text><text x="60" y="76" textAnchor="middle" className="sm">{stamp.small}</text></g></svg></span>}
               {media[img]?.type === 'video' ? (
                 /youtube\.com|youtu\.be/.test(media[img].src) ? (
                   <iframe className="pv-video" src={media[img].src.replace('watch?v=', 'embed/').replace('youtu.be/', 'www.youtube.com/embed/')} title={`${product.name} video`} allow="autoplay; encrypted-media" allowFullScreen />
@@ -236,6 +276,8 @@ export default function ProductView({ slug }) {
           )}
         </div>
       </section>
+      </div>
+      </div>
 
       {info?.about && <About text={info.about} />}
 
@@ -860,4 +902,78 @@ const css = `
  .pv-sticky .pv-btn{flex:0 0 auto;min-width:150px}
 }
 @media (prefers-reduced-motion:reduce){.pv-ring{animation:none}}
+/* ---- bold product hero band ---- */
+.pv-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1.2rem;margin-bottom:2.4rem;background:radial-gradient(120% 90% at 75% 40%,var(--bg) 0%,var(--bg2) 100%);color:var(--fg);overflow:hidden}
+.pv-band::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 110%,rgba(255,255,255,.08) 0 18%,transparent 19%),radial-gradient(circle at 95% -10%,rgba(255,255,255,.07) 0 22%,transparent 23%);pointer-events:none}
+.pv-band-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(1.4rem,3vw,2.4rem) 16px clamp(2rem,4vw,3.4rem)}
+.pv-band .pv-crumbs,.pv-band .pv-crumbs a{color:var(--fg);opacity:.85}.pv-band .pv-crumbs span{color:var(--fg);opacity:1}
+.pv-band .pv-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'info gallery'}
+.pv-band .pv-info{grid-area:info}.pv-band .pv-gallery{grid-area:gallery;position:relative;top:auto}
+.pv-band .pv-eyebrow{color:var(--acc);letter-spacing:.24em}
+.pv-band .pv-title{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;text-transform:uppercase;color:var(--fg);font-size:clamp(3rem,7.2vw,6.4rem);line-height:.9;letter-spacing:-.01em;margin:.3rem 0 1rem;text-shadow:0 6px 30px rgba(0,0,0,.18)}
+.pv-band .pv-feats{margin:0 0 1rem}
+.pv-band .pv-feats li{background:transparent;color:var(--fg);font-size:1rem;font-weight:800;padding:0 .4rem 0 0}
+.pv-band .pv-feats li svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#F5A623;color:#fff;flex:0 0 auto}
+.pv-band .pv-desc{color:var(--fg);opacity:.92;font-size:1.08rem;max-width:56ch}
+.pv-band .pv-rating{color:var(--fg)}.pv-band .pv-rating b{color:var(--fg)}
+.pv-band .pv-spice{color:var(--fg)}
+.pv-band .pv-asks a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:var(--fg)}
+.pv-band.light .pv-asks a{background:rgba(255,255,255,.45);border-color:rgba(43,19,8,.2)}
+.pv-band .pv-asks a:hover{background:rgba(255,255,255,.22)}
+.pv-band .pv-price{border-top-color:rgba(255,255,255,.22)}.pv-band.light .pv-price{border-top-color:rgba(43,19,8,.18)}
+.pv-band .pv-price b{color:var(--fg);font-size:2.6rem}
+.pv-band .pv-price s{color:var(--fg);opacity:.65}
+.pv-band .pv-price em{background:#F5C451;color:#3b1408}
+.pv-band .pv-tax{color:var(--fg);opacity:.75}
+.pv-band .pv-label{color:var(--fg)}
+.pv-band .pv-size{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.pv-band .pv-size span,.pv-band .pv-size small{color:var(--fg)}
+.pv-band .pv-size.on{background:#fffaf0;border-color:#fffaf0;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.pv-band .pv-size.on span{color:#3b1408}.pv-band .pv-size.on small{color:#8a6a5a}
+.pv-band.light .pv-size{background:rgba(255,255,255,.4);border-color:rgba(43,19,8,.25)}
+.pv-band .pv-qty{background:#fffaf0;border-color:transparent}
+.pv-band .pv-primary{background:#fffaf0;color:#3b1408;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.pv-band .pv-primary:hover{background:#fff}
+.pv-band .pv-dark{background:#1c0d05;color:#fff}
+.pv-band .pv-heart{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:var(--fg)}
+.pv-band .pv-incart{color:var(--fg)}.pv-band .pv-incart a{color:var(--acc)}
+.pv-band .pv-note{background:rgba(255,255,255,.9)}
+.pv-band .pv-pin{background:rgba(255,255,255,.96);color:#2b1308}
+.pv-band .pv-trust li{background:rgba(255,255,255,.12);color:var(--fg)}.pv-band .pv-trust svg{color:var(--acc)}
+.pv-band.light .pv-trust li{background:rgba(255,255,255,.45)}
+.pv-band .pv-fssai{color:var(--fg);opacity:.85}.pv-band .pv-fssai svg{color:var(--acc)}
+.pv-band .pv-share{color:var(--fg)}.pv-band .pv-share a,.pv-band .pv-share button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:var(--fg)}
+.pv-band .pv-share a.wa{color:var(--fg)}
+.pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible}
+.pv-band .pv-ring{border-color:rgba(255,255,255,.25)}
+.pv-blob{position:absolute;width:78%;aspect-ratio:1/1;background:rgba(0,0,0,.16);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:pvBlob 14s ease-in-out infinite}
+.pv-band.light .pv-blob{background:rgba(255,255,255,.35)}
+@keyframes pvBlob{50%{border-radius:58% 42% 38% 62% / 57% 36% 64% 43%;transform:rotate(18deg)}}
+.pv-band .pv-hero{width:80%;height:80%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.35))}
+.pv-spark{position:absolute;color:#fffaf0;font-size:30px;opacity:.9;animation:pvTw 2.6s ease-in-out infinite;pointer-events:none}
+.pv-band.light .pv-spark{color:#fff}
+.pv-spark.s1{top:4%;left:10%}.pv-spark.s2{top:40%;right:-2%;font-size:22px;animation-delay:.7s}.pv-spark.s3{bottom:6%;left:4%;font-size:20px;animation-delay:1.3s}.pv-spark.s4{bottom:12%;right:8%;animation-delay:1.9s}
+@keyframes pvTw{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.pv-stamp{position:absolute;top:2%;right:2%;width:clamp(96px,11vw,132px);animation:pvSpin2 22s linear infinite;z-index:2}
+.pv-stamp svg{width:100%;height:100%;overflow:visible}
+.pv-stamp circle{fill:#F5A623;stroke:#fffaf0;stroke-width:4}
+.pv-stamp text{fill:#3b1408;font:800 10.5px ${font};letter-spacing:1.5px}
+.pv-stamp g text.big{font:900 22px 'Oswald',system-ui,sans-serif;letter-spacing:0}.pv-stamp g text.sm{font:800 10px ${font};letter-spacing:2px}
+.pv-stamp g{animation:pvSpinBack 22s linear infinite;transform-origin:60px 60px}
+@keyframes pvSpin2{to{transform:rotate(360deg)}}@keyframes pvSpinBack{to{transform:rotate(-360deg)}}
+.pv-band .pv-badge{left:auto;right:auto;top:auto;bottom:6%;left:6%}
+.pv-band .pv-off{top:auto;bottom:6%;right:6%;background:#fffaf0;color:#c62828}
+.pv-band .pv-gal{grid-template-columns:1fr}
+.pv-band .pv-thumbs{flex-direction:row;order:2;justify-content:center;max-height:none;overflow-x:auto;margin-top:.6rem}
+.pv-band .pv-thumb{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3)}
+.pv-band .pv-thumb.on{border-color:#fffaf0;background:rgba(255,255,255,.25)}
+.pv-band .pv-ph{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.3)!important}.pv-band .pv-ph small{color:var(--fg);opacity:.75}
+.pv-band .pv-arrow{background:rgba(255,255,255,.92)}
+@media (max-width:900px){
+  .pv-band .pv-grid{grid-template-columns:1fr;grid-template-areas:'gallery' 'info'}
+  .pv-band .pv-title{font-size:clamp(2.6rem,12vw,4rem)}
+  .pv-stamp{width:88px}
+}
+@media (prefers-reduced-motion:reduce){.pv-blob,.pv-spark,.pv-stamp,.pv-stamp g{animation:none}}
+
 `;
