@@ -16,6 +16,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import AddToCart from '@/components/shop/AddToCart';
 import WishHeart from '@/components/shop/WishHeart';
 import { productHref } from '@/components/shop/shopKit';
+import SpecialsSidebar from '@/components/shop/SpecialsSidebar';
 
 // Constants extracted to avoid magic strings and improve maintainability
 const FILTER_ALL = 'All';
@@ -342,7 +343,7 @@ function FilterSidebar({
 
   return (
     <aside style={{ width: '280px', flexShrink: 0 }} className="sidebar-hide-mobile">
-      <div style={{ position: 'sticky', top: '100px' }}>
+      <div className="sidebar-sticky" style={{ position: 'sticky', top: '100px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto', scrollbarWidth: 'thin', paddingBottom: '1rem' }}>
         {/* Search Box */}
         <div
           style={{
@@ -521,7 +522,8 @@ function FilterSidebar({
           </button>
         </div>
 
-
+        {/* Ambhujakshi Specials — same as the app */}
+        <SpecialsSidebar variant="sidebar" />
       </div>
     </aside>
   );
@@ -908,6 +910,8 @@ function ProductsContent() {
 
             {/* ── Main Products Grid ── */}
             <div className="products-main-content" style={{ flex: 1 }}>
+              {/* phones: Ambhujakshi Specials as a swipe row */}
+              <SpecialsSidebar variant="strip" />
               {/* More ways to shop: combo box, pairings, offers */}
               <div className="shop-ways" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '2rem' }}>
                 {[

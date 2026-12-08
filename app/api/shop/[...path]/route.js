@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 const ADMIN = (process.env.ADMIN_API_URL || 'https://admin.adhvaithafoods.in').replace(/\/$/, '');
 const ALLOW = [
   /^auth\/otp\/(send|verify)$/,
-  /^shop\/(catalog|bundles|reviews|stock-alert)$/,
+  /^shop\/(catalog|bundles|reviews|stock-alert|specials)$/,
   /^reviews\/submit$/,
   /^shop-settings$/,
   /^delivery\/check$/,
