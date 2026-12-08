@@ -152,7 +152,6 @@ const FALLBACK_CARDS = [
   { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
   { id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
   { id: 'combo', kind: 'products', title: "Amma's Combo Box", badge: 'Pick your jars, save more', theme: 'orange', tabs: [{ label: 'In the box', source: 'combo' }] },
-  { id: 'gifts', kind: 'gifts', title: 'The gift store', badge: 'Send a box of home', theme: 'maroon', tiles: [] },
 ];
 
 function autoCats(products, web) {
@@ -242,7 +241,7 @@ function Row({ p, web, cart }) {
       <Link href={href} className="hsr-img">
         <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} className={p.image2 ? 'half' : ''} />
         {p.image2 && <img src={p.image2} alt="" loading="lazy" className="half b" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
-        {off > 0 && <span className="hsr-off">{off}% OFF</span>}
+        {off > 0 && <span className="hsr-off">-{off}%</span>}
       </Link>
       <div className="hsr-info">
         <Link href={href} className="hsr-name">{p.name}</Link>
@@ -512,7 +511,7 @@ const CSS = `
 .hsr-img{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#f6e8d4;display:block}
 .hsr-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .hsr-row:hover .hsr-img img{transform:scale(1.07)}
-.hsr-off{position:absolute;left:0;top:0;background:#c62828;color:#fff;font-size:10px;font-weight:900;padding:3px 6px;border-bottom-right-radius:8px}
+.hsr-off{position:absolute;left:0;top:0;background:#c62828;color:#fff;font-size:9px;line-height:1;font-weight:900;padding:3px 5px;border-bottom-right-radius:7px;white-space:nowrap;letter-spacing:.02em}
 .hsr-info{min-width:0}
 .hsr-name{display:block;color:#2b1308;font-weight:700;font-size:14px;line-height:1.2;text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hsr-name:hover{color:#8b2a1c}
