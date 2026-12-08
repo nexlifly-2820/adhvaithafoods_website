@@ -146,13 +146,13 @@ export default function HomeShopRails({ top = false }) {
 }
 
 const FALLBACK_CARDS = [
-  { id: 'range', kind: 'categories', title: "Explore Amma's range", badge: 'Shop by category', theme: 'maroon', tiles: [] },
-  { id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Best savings', source: 'deals' }] },
-  { id: 'loved', kind: 'products', title: 'Most loved', badge: 'The love chart', theme: 'maroon', tabs: [{ label: 'Most loved', source: 'loved' }] },
-  { id: 'feature', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
-  { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
-  { id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
-  { id: 'combo', kind: 'products', title: "Amma's Combo Box", badge: 'Pick your jars, save more', theme: 'orange', tabs: [{ label: 'In the box', source: 'combo' }] },
+  { image: '/images/home/range.jpg', id: 'range', kind: 'categories', title: "Explore Amma's range", badge: 'Shop by category', theme: 'maroon', tiles: [] },
+  { image: '/images/home/bestsellers.jpg', id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Best savings', source: 'deals' }] },
+  { image: '/images/home/loved.jpg', id: 'loved', kind: 'products', title: 'Most loved', badge: 'The love chart', theme: 'maroon', tabs: [{ label: 'Most loved', source: 'loved' }] },
+  { image: '/images/home/poster.jpg', id: 'feature', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
+  { image: '/images/home/specials.jpg', id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
+  { image: '/images/home/pairing.jpg', id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
+  { image: '/images/home/combo.jpg', id: 'combo', kind: 'products', title: "Amma's Combo Box", badge: 'Pick your jars, save more', theme: 'orange', tabs: [{ label: 'In the box', source: 'combo' }] },
 ];
 
 function autoCats(products, web) {
@@ -354,12 +354,18 @@ function FeatureCard({ c, t }) {
       ) : c.image ? (
         <img src={c.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
       ) : <JarFilm />}
-      <span className="hsr-fshade" />
-      <span className="hsr-ftext" style={{ color: '#fff' }}>
-        {c.badge && <span className="hsr-badge" style={{ background: '#F5A623', color: '#3b1408' }}>{c.badge}</span>}
-        <b>{c.title}</b>
-        {c.cta && <span className="hsr-cta">{c.cta} →</span>}
-      </span>
+      {c.image && !c.video ? (
+        <span className="hsr-ftext only">{c.cta && <span className="hsr-cta">{c.cta} →</span>}</span>
+      ) : (
+        <>
+          <span className="hsr-fshade" />
+          <span className="hsr-ftext" style={{ color: '#fff' }}>
+            {c.badge && <span className="hsr-badge" style={{ background: '#F5A623', color: '#3b1408' }}>{c.badge}</span>}
+            <b>{c.title}</b>
+            {c.cta && <span className="hsr-cta">{c.cta} →</span>}
+          </span>
+        </>
+      )}
     </Link>
   );
 }
@@ -597,6 +603,7 @@ const CSS = `
 .hsr-top{padding-top:124px}
 .hsr-img img.half{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}.hsr-img img.half.b{left:auto;right:0;border-left:2px solid #fff}
 .hss-pic img.hss-pair{width:54%;height:54%;top:24%}.hss-pic img.hss-pair.a{left:6%}.hss-pic img.hss-pair.b{left:40%;top:30%}
+.hsr-feature>img{object-position:center 18%}.hsr-ftext.only{align-items:center;padding-bottom:16px}.hsr-ftext.only .hsr-cta{align-self:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .hsr-banner{aspect-ratio:5/1;min-height:64px;overflow:hidden;flex:0 0 auto}.hsr-banner img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
 @media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
