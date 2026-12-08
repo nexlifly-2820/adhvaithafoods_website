@@ -538,19 +538,19 @@ const CSS = `
 .hsr-ti{flex:1;min-height:0;overflow:hidden;display:block}
 .hsr-ti img{width:100%;height:100%;object-fit:cover}
 .hsr-tn{background:#8b2a1c;color:#fff;text-align:center;font-size:11px;font-weight:800;padding:6px 4px}
-.hsr-feature{position:relative;min-height:380px;justify-content:flex-end}
+.hsr-card.hsr-feature{position:relative;min-height:340px;justify-content:flex-end;flex-basis:calc((100% - 54px) / 4 * .72)}
 .hsr-feature>img,.hsr-feature>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .hsr-feature:hover>img,.hsr-feature:hover>video{transform:scale(1.04)}
 .hsr-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,10,4,.78) 100%)}
 .hsr-ftext{position:relative;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.hsr-ftext b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(22px,2vw,30px);line-height:1;text-transform:uppercase}
-.hsr-cta{align-self:flex-start;background:#F5A623;color:#3b1408;font-weight:900;padding:9px 16px;border-radius:999px;font-size:14px}
+.hsr-ftext b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(18px,1.5vw,24px);line-height:1;text-transform:uppercase}
+.hsr-cta{align-self:flex-start;background:#F5A623;color:#3b1408;font-weight:900;padding:7px 14px;border-radius:999px;font-size:13px}
 .hsr-film{position:absolute;inset:0;overflow:hidden;transition:background .9s ease;display:block}
 .hsr-fshape{position:absolute;left:50%;top:44%;width:120%;max-width:520px;transform:translate(-50%,-50%);animation:hsrSpin 26s linear infinite}
 @keyframes hsrSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.hsr-ftitle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;color:#fff8ed;font-size:clamp(24px,2.2vw,34px);line-height:1;letter-spacing:.01em;animation:hsrTitle .8s cubic-bezier(.2,.8,.2,1) both;padding:0 14px}
+.hsr-ftitle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;color:#fff8ed;font-size:clamp(18px,1.6vw,26px);line-height:1;letter-spacing:.01em;animation:hsrTitle .8s cubic-bezier(.2,.8,.2,1) both;padding:0 14px}
 @keyframes hsrTitle{from{opacity:0;transform:translateY(-18px) scale(.94)}to{opacity:1;transform:none}}
-.hsr-fjar{position:absolute;left:50%;top:46%;right:auto;bottom:auto;width:62%;height:auto;max-height:58%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));animation:hsrJar 3.2s ease both}
+.hsr-fjar{position:absolute;left:50%;top:46%;right:auto;bottom:auto;width:54%;height:auto;max-height:48%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));animation:hsrJar 3.2s ease both}
 @keyframes hsrJar{0%{opacity:0;transform:translate(-50%,-30%) scale(.7) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(2deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(0)}55%{transform:translate(-50%,-53%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
 .hsr-spark{position:absolute;color:#F5C451;font-size:30px;animation:hsrTw 2.4s ease-in-out infinite;text-shadow:0 0 14px rgba(245,196,81,.7)}
 .hsr-spark.s0{left:12%;top:30%}.hsr-spark.s1{right:12%;top:26%;font-size:40px;animation-delay:.6s}.hsr-spark.s2{left:16%;top:62%;color:#fff3e0;animation-delay:1.2s}.hsr-spark.s3{right:16%;top:58%;color:#fff3e0;font-size:24px;animation-delay:1.8s}
@@ -589,8 +589,8 @@ const CSS = `
 .hsr-top{padding-top:124px}
 .hsr-img img.half{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}.hsr-img img.half.b{left:auto;right:0;border-left:2px solid #fff}
 .hss-pic img.hss-pair{width:54%;height:54%;top:24%}.hss-pic img.hss-pair.a{left:6%}.hss-pic img.hss-pair.b{left:40%;top:30%}
-@media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
-@media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
+@media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}.hsr-card.hsr-feature{flex-basis:calc((100% - 36px) / 3 * .75)}}
+@media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}.hsr-card.hsr-feature{flex-basis:calc((100% - 18px) / 2 * .8)}}
 @media (max-width:768px){
   .hsr-top{padding-top:96px}
   .hss-card{flex-basis:72vw}
@@ -598,7 +598,7 @@ const CSS = `
   .hss-tabs button img{width:34px;height:34px}
   .hsr-card{flex-basis:86%}
   .hsr-arrow{display:none}
-  .hsr-feature{min-height:420px}
+  .hsr-card.hsr-feature{min-height:340px;flex-basis:70%}
   .hsr-all{padding:7px 14px;font-size:14px}
   .hsr-bar{font-size:13px;gap:8px}
 }
