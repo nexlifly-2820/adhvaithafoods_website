@@ -81,7 +81,7 @@ export default function HomeShopRails() {
         <Rail>
           {cards.map((c) => {
             const t = THEME[c.theme] || THEME.cream;
-            if (c.kind === 'feature') return <FeatureCard key={c.id} c={c} t={t} web={web} products={products} />;
+            if (c.kind === 'feature') return <FeatureCard key={c.id} c={c} t={t} />;
             if (c.kind === 'categories') return <TileCard key={c.id} c={c} t={t} tiles={c.tiles?.length ? c.tiles : autoCats(products, web)} />;
             if (c.kind === 'gifts') return <TileCard key={c.id} c={c} t={t} grid tiles={c.tiles?.length ? c.tiles : autoGifts(web)} />;
             return <ProductCard key={c.id} c={c} t={t} pick={pick} web={web} cart={shop.cart} />;
@@ -139,7 +139,7 @@ function CardHead({ c, t }) {
     <div className="hsr-chead" style={{ background: t.head, color: t.ink }}>
       <span className="hsr-glow" />
       {c.badge && <span className="hsr-badge" style={{ background: t.accent, color: t.ink === '#fff' ? '#3b1408' : '#fff' }}>{c.badge}</span>}
-      <h3>{c.title}</h3>
+      <h3 style={{ color: t.ink }}>{c.title}</h3>
     </div>
   );
 }
@@ -236,8 +236,43 @@ function TileCard({ c, t, tiles, grid }) {
   );
 }
 
-function FeatureCard({ c, t, web, products }) {
-  const img = c.image || photoFor(web, (products[0] || {}).name) || FALLBACK_IMG;
+// the home banner's jars, played as a little looping film inside the card (used when no video/photo is set in the admin)
+const FILM = [
+  { title: 'MANGO AVAKAYA', bg: '#C83820', jar: '/images/hero/mango-avakaya.png' },
+  { title: 'GONGURA PACHADI', bg: '#2E6930', jar: '/images/hero/gongura-pachadi-bottle.png' },
+  { title: 'USIRI & NIMMAKAYA', bg: '#D4751A', jar: '/images/hero/lemon.png' },
+  { title: 'KANDI PODI', bg: '#8B261C', jar: '/images/hero/kandi-podi.png' },
+];
+
+function JarFilm() {
+  const [i, setI] = useState(0);
+  const box = useRef(null);
+  useEffect(() => {
+    let id = null;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(id);
+      if (e.isIntersecting) id = setInterval(() => setI((n) => (n + 1) % FILM.length), 3200);
+    }, { threshold: 0.2 });
+    if (box.current) io.observe(box.current);
+    return () => { clearInterval(id); io.disconnect(); };
+  }, []);
+  const f = FILM[i];
+  return (
+    <span className="hsr-film" ref={box} style={{ background: `radial-gradient(circle at 50% 42%, ${f.bg}cc 0%, ${f.bg} 55%, #2a0a04 130%)` }}>
+      <svg className="hsr-fshape" viewBox="0 0 400 400" aria-hidden="true">
+        <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" fill="none" stroke="rgba(255,248,237,.28)" strokeWidth="3" />
+        <rect x="115" y="115" width="170" height="170" transform="rotate(30 200 200)" fill="none" stroke="rgba(255,248,237,.18)" strokeWidth="2" />
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,248,237,.3)" strokeWidth="2" strokeDasharray="6 10" />
+      </svg>
+      {[0, 1, 2, 3].map((k) => <span key={k} className={`hsr-spark s${k}`}>✦</span>)}
+      <span key={'t' + i} className="hsr-ftitle">{f.title}</span>
+      <img key={'j' + i} className="hsr-fjar" src={f.jar} alt={f.title} onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+      <span className="hsr-fdots">{FILM.map((_, k) => <i key={k} className={k === i ? 'on' : ''} />)}</span>
+    </span>
+  );
+}
+
+function FeatureCard({ c, t }) {
   const vref = useRef(null);
   useEffect(() => {
     const v = vref.current;
@@ -250,12 +285,12 @@ function FeatureCard({ c, t, web, products }) {
     <Link href={c.link || '/products'} className="hsr-card hsr-feature" style={{ background: t.head }}>
       {c.video ? (
         <video ref={vref} src={c.video} poster={c.image || undefined} muted loop playsInline preload="metadata" />
-      ) : (
-        <img src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
-      )}
+      ) : c.image ? (
+        <img src={c.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+      ) : <JarFilm />}
       <span className="hsr-fshade" />
       <span className="hsr-ftext" style={{ color: '#fff' }}>
-        {c.badge && <span className="hsr-badge" style={{ background: t.accent === '#5a1a12' ? '#F5A623' : t.accent, color: '#3b1408' }}>{c.badge}</span>}
+        {c.badge && <span className="hsr-badge" style={{ background: '#F5A623', color: '#3b1408' }}>{c.badge}</span>}
         <b>{c.title}</b>
         {c.cta && <span className="hsr-cta">{c.cta} →</span>}
       </span>
@@ -304,7 +339,7 @@ const CSS = `
 @keyframes hsrIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hsr-chead{position:relative;padding:18px 20px 16px;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end}
 .hsr-glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
-.hsr-chead h3{margin:6px 0 0;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
+.hsr-chead h3{color:inherit;margin:6px 0 0;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
 .hsr-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;position:relative}
 .hsr-tabs{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}
 .hsr-tabs::-webkit-scrollbar{display:none}
@@ -344,12 +379,25 @@ const CSS = `
 .hsr-ti img{width:100%;height:100%;object-fit:cover}
 .hsr-tn{background:#8b2a1c;color:#fff;text-align:center;font-size:11px;font-weight:800;padding:6px 4px}
 .hsr-feature{position:relative;min-height:520px;justify-content:flex-end}
-.hsr-feature img,.hsr-feature video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.hsr-feature:hover img,.hsr-feature:hover video{transform:scale(1.04)}
+.hsr-feature>img,.hsr-feature>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hsr-feature:hover>img,.hsr-feature:hover>video{transform:scale(1.04)}
 .hsr-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,10,4,.78) 100%)}
 .hsr-ftext{position:relative;padding:22px;display:flex;flex-direction:column;gap:8px}
 .hsr-ftext b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:34px;line-height:1;text-transform:uppercase}
 .hsr-cta{align-self:flex-start;background:#F5A623;color:#3b1408;font-weight:900;padding:9px 16px;border-radius:999px;font-size:14px}
+.hsr-film{position:absolute;inset:0;overflow:hidden;transition:background .9s ease;display:block}
+.hsr-fshape{position:absolute;left:50%;top:44%;width:120%;max-width:520px;transform:translate(-50%,-50%);animation:hsrSpin 26s linear infinite}
+@keyframes hsrSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hsr-ftitle{position:absolute;top:28px;left:0;right:0;text-align:center;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;color:#fff8ed;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:.01em;animation:hsrTitle .8s cubic-bezier(.2,.8,.2,1) both;padding:0 14px}
+@keyframes hsrTitle{from{opacity:0;transform:translateY(-18px) scale(.94)}to{opacity:1;transform:none}}
+.hsr-fjar{position:absolute;left:50%;top:46%;right:auto;bottom:auto;width:62%;height:auto;max-height:58%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));animation:hsrJar 3.2s ease both}
+@keyframes hsrJar{0%{opacity:0;transform:translate(-50%,-30%) scale(.7) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(2deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(0)}55%{transform:translate(-50%,-53%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
+.hsr-spark{position:absolute;color:#F5C451;font-size:30px;animation:hsrTw 2.4s ease-in-out infinite;text-shadow:0 0 14px rgba(245,196,81,.7)}
+.hsr-spark.s0{left:12%;top:30%}.hsr-spark.s1{right:12%;top:26%;font-size:40px;animation-delay:.6s}.hsr-spark.s2{left:16%;top:62%;color:#fff3e0;animation-delay:1.2s}.hsr-spark.s3{right:16%;top:58%;color:#fff3e0;font-size:24px;animation-delay:1.8s}
+@keyframes hsrTw{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.hsr-fdots{position:absolute;left:0;right:0;top:calc(46% + 31%);display:flex;justify-content:center;gap:6px}
+.hsr-fdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s}.hsr-fdots i.on{width:22px;background:#fff}
+.hsr-feature:hover .hsr-fjar{transform:translate(-50%,-50%)}
 @media (max-width:768px){
   .hsr-card{flex-basis:86vw}
   .hsr-arrow{display:none}
@@ -357,5 +405,5 @@ const CSS = `
   .hsr-all{padding:7px 14px;font-size:14px}
   .hsr-bar{font-size:13px;gap:8px}
 }
-@media (prefers-reduced-motion:reduce){.hsr-card{animation:none}.hsr-card,.hsr-img img,.hsr-feature img,.hsr-feature video{transition:none}}
+@media (prefers-reduced-motion:reduce){.hsr-fshape,.hsr-spark,.hsr-fjar,.hsr-ftitle{animation:none!important}.hsr-card{animation:none}.hsr-card,.hsr-img img,.hsr-feature>img,.hsr-feature>video{transition:none}}
 `;
