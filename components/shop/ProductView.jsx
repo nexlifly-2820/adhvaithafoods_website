@@ -115,12 +115,15 @@ export default function ProductView({ slug }) {
         {/* photos */}
         <div className="pv-gallery">
           <div className="pv-gal">
-            {media.length > 1 && (
+            {(
               <div className="pv-thumbs" role="tablist" aria-label="Product photos">
                 {media.map((m, i) => (
                   <button key={m.src + i} type="button" role="tab" aria-selected={i === img} onClick={() => setImg(i)} className={`pv-thumb${i === img ? ' on' : ''}${m.type === 'video' ? ' vid' : ''}`} aria-label={m.type === 'video' ? 'Video' : `Photo ${i + 1}`}>
                     {m.type === 'video' ? <><img src={photos[0]} alt="" /><span className="pv-play"><Play size={16} fill="currentColor" /></span></> : <img src={m.src} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
                   </button>
+                ))}
+                {Array.from({ length: Math.max(0, 4 - media.length) }).map((_, i) => (
+                  <div key={`ph${i}`} className="pv-thumb pv-ph" aria-hidden="true"><span>📷</span><small>Soon</small></div>
                 ))}
               </div>
             )}
@@ -633,7 +636,8 @@ const css = `
 .pv-about-b{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(139,94,60,.25)}
 .pv-about-b p{font-family:${font};color:#4a3a2e;font-size:1rem;line-height:1.8;margin:0 0 .8rem;max-width:80ch}.pv-about-b p:last-child{margin:0}
 .pv-gal{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
-.pv-gal:has(.pv-stage:only-child){grid-template-columns:1fr}
+.pv-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed rgba(139,94,60,.25)!important;background:#FBF3E4!important;cursor:default}
+.pv-ph span{font-size:1.1rem;opacity:.45}.pv-ph small{font:700 .62rem "Inter",system-ui,sans-serif;color:#a58a73;letter-spacing:.06em;text-transform:uppercase}
 .pv-thumbs{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none}
 .pv-thumbs::-webkit-scrollbar{display:none}
 .pv-thumb{position:relative}
