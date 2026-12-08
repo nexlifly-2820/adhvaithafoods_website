@@ -191,59 +191,41 @@ export default function ProductView({ slug }) {
 
         {/* details */}
         <div className="pv-info">
-          {product.category && <div className="pv-eyebrow">{product.category}</div>}
           <h1 className="pv-title">{product.name}</h1>
-          {reviews?.count > 0 && (
-            <a href="#reviews" className="pv-rating">
-              <span className="pv-stars" aria-hidden>{'★'.repeat(Math.round(reviews.average))}<i>{'★'.repeat(5 - Math.round(reviews.average))}</i></span>
-              <b>{reviews.average.toFixed(1)}</b> · {reviews.count} review{reviews.count === 1 ? '' : 's'}
-            </a>
-          )}
-          {Number(product.spice) > 0 && (
-            <div className="pv-spice" title={`Spice level ${product.spice} of 5`}>
-              <span>Spice</span>
-              {[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= Number(product.spice) ? 'on' : ''}>🌶</i>)}
-            </div>
-          )}
-          {product.desc && <p className="pv-desc">{product.desc}</p>}
-          <div className="pv-asks" aria-label="Quick answers">
-            {info?.ingredients?.length > 0 && <a href="#inside">What are the ingredients?</a>}
-            {pairs.length > 0 && <a href="#pairs">What pairs well with this?</a>}
-            {(info?.shelfLife || info?.storage) && <a href="#inside">How long does it last?</a>}
-            <a href="#reviews">What do customers say?</a>
-          </div>
           {info?.features?.length > 0 && (
-            <ul className="pv-feats">{info.features.map((f) => <li key={f}><Leaf size={14} /> {f}</li>)}</ul>
+            <ul className="pv-ticks">{info.features.slice(0, 3).map((f) => <li key={f}><i aria-hidden>✓</i>{f}</li>)}</ul>
           )}
+          <dl className="pv-specs">
+            {v && <><dt>Net weight</dt><dd>{v.label}</dd></>}
+            {info?.shelfLife && <><dt>Shelf life</dt><dd>{info.shelfLife}</dd></>}
+            {Number(product.spice) > 0 && <><dt>Spice level</dt><dd className="pv-chili">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= Number(product.spice) ? 'on' : ''}>🌶</i>)}</dd></>}
+            {reviews?.count > 0 && <><dt>Rating</dt><dd><a href="#reviews" className="pv-rating">★ {reviews.average.toFixed(1)} · {reviews.count} review{reviews.count === 1 ? '' : 's'}</a></dd></>}
+          </dl>
+          {product.desc && <p className="pv-desc">{product.desc}</p>}
 
           {shopOff ? (
             <div className="pv-note">Online orders are paused right now. Please check back soon.</div>
           ) : !v ? (
             <div className="pv-note">{catalog ? 'This product is not available to order online yet.' : 'Loading prices…'}</div>
           ) : (
-            <>
+            <div className="pv-buybox">
               <div className="pv-price">
                 <b>{rupees(v.price)}</b>
                 {v.mrp > v.price && <s>{rupees(v.mrp)}</s>}
-                {off > 0 && <em>Save {rupees(v.mrp - v.price)}</em>}
+                {off > 0 && <em>{off}% OFF</em>}
                 <span className="pv-tax">Inclusive of all taxes</span>
               </div>
-
-              {variants.length > 0 && (
-                <div className="pv-block">
-                  <div className="pv-label">Choose size</div>
-                  <div className="pv-sizes" role="radiogroup" aria-label="Size">
-                    {variants.map((x) => (
-                      <button key={x.label} type="button" role="radio" aria-checked={x.label === v.label} disabled={!x.inStock}
-                        onClick={() => setPick(x.label)} className={`pv-size${x.label === v.label ? ' on' : ''}`}>
-                        <span>{x.label}</span>
-                        <small>{x.inStock ? rupees(x.price) : 'Sold out'}</small>
-                      </button>
-                    ))}
-                  </div>
+              {variants.length > 1 && (
+                <div className="pv-sizes" role="radiogroup" aria-label="Size">
+                  {variants.map((x) => (
+                    <button key={x.label} type="button" role="radio" aria-checked={x.label === v.label} disabled={!x.inStock}
+                      onClick={() => setPick(x.label)} className={`pv-size${x.label === v.label ? ' on' : ''}`}>
+                      <span>{x.label}</span>
+                      <small>{x.inStock ? rupees(x.price) : 'Sold out'}</small>
+                    </button>
+                  ))}
                 </div>
               )}
-
               {v.inStock ? (
                 <div className="pv-buy">
                   <div className="pv-qty" aria-label="Quantity">
@@ -251,7 +233,7 @@ export default function ProductView({ slug }) {
                     <span>{qty}</span>
                     <button type="button" aria-label="More" onClick={() => setQ(Math.min(20, qty + 1))}><Plus size={16} /></button>
                   </div>
-                  <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? '✓ Added to cart' : 'Add to cart'}</button>
+                  <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? '✓ Added' : 'Add to cart'} <span aria-hidden className="pv-chev">›</span></button>
                   <button type="button" className="pv-btn pv-dark" onClick={() => add(true)}>Buy now</button>
                   <button type="button" className={`pv-heart${loved ? ' on' : ''}`} aria-pressed={loved} aria-label={loved ? 'Remove from wishlist' : 'Add to wishlist'}
                     onClick={() => toggleWish({ name: product.name, image: absImg(product.img), price: v.price, category: product.category || '' })}>
@@ -262,22 +244,34 @@ export default function ProductView({ slug }) {
                 <NotifyMe product={product.name} size={v.label} />
               )}
               {inCart && <p className="pv-incart">{inCart.qty} in your cart · <Link href="/cart">View cart →</Link></p>}
-
-              <PinCheck />
-
-              <ul className="pv-trust">
-                <li><Truck size={18} />{catalog?.delivery?.free ? `Free delivery above ${rupees(catalog.delivery.free)}` : 'Delivered across India'}</li>
-                <li><ShieldCheck size={18} />Secure payment · UPI, cards, net banking{catalog?.codEnabled !== false ? ' or COD' : ''}</li>
-                <li><RotateCcw size={18} />Cancel any time before it ships</li>
-                <li><PackageCheck size={18} />Damaged jar? Report within 48 hours</li>
-              </ul>
-              {settings?.fssai && <p className="pv-fssai"><BadgeCheck size={16} /> FSSAI Lic. No. {settings.fssai}</p>}
-            </>
+            </div>
           )}
         </div>
       </section>
       </div>
       </div>
+
+      {/* delivery check, promises, quick answers */}
+      <section className="pv-service">
+        <div className="pv-service-l">
+          {v && !shopOff && <PinCheck />}
+          {settings?.fssai && <p className="pv-fssai"><BadgeCheck size={16} /> FSSAI Lic. No. {settings.fssai}</p>}
+        </div>
+        <div className="pv-service-r">
+          <ul className="pv-trust">
+            <li><Truck size={18} />{catalog?.delivery?.free ? `Free delivery above ${rupees(catalog.delivery.free)}` : 'Delivered across India'}</li>
+            <li><ShieldCheck size={18} />Secure payment · UPI, cards{catalog?.codEnabled !== false ? ', COD' : ''}</li>
+            <li><RotateCcw size={18} />Cancel any time before it ships</li>
+            <li><PackageCheck size={18} />Damaged jar? Report within 48 hours</li>
+          </ul>
+          <div className="pv-asks" aria-label="Quick answers">
+            {info?.ingredients?.length > 0 && <a href="#inside">What are the ingredients?</a>}
+            {pairs.length > 0 && <a href="#pairs">What pairs well with this?</a>}
+            <a href="#faqs">Questions &amp; answers</a>
+            <a href="#reviews">What do customers say?</a>
+          </div>
+        </div>
+      </section>
 
       {info?.about && <About text={info.about} />}
 
@@ -721,6 +715,7 @@ function Skeleton() {
 }
 
 const css = `
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 .pv-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:${font};font-size:.82rem;color:var(--aged-wood);margin-bottom:1.4rem}
 .pv-crumbs a{color:var(--aged-wood);text-decoration:none}.pv-crumbs a:hover{color:var(--terracotta)}
 .pv-crumbs span{color:var(--rich-brown);font-weight:700}
@@ -902,77 +897,78 @@ const css = `
  .pv-sticky .pv-btn{flex:0 0 auto;min-width:150px}
 }
 @media (prefers-reduced-motion:reduce){.pv-ring{animation:none}}
-/* ---- bold product hero band ---- */
-.pv-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1.2rem;margin-bottom:2.4rem;background:radial-gradient(120% 90% at 75% 40%,var(--bg) 0%,var(--bg2) 100%);color:var(--fg);overflow:hidden}
-.pv-band::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 110%,rgba(255,255,255,.08) 0 18%,transparent 19%),radial-gradient(circle at 95% -10%,rgba(255,255,255,.07) 0 22%,transparent 23%);pointer-events:none}
-.pv-band-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(1.4rem,3vw,2.4rem) 16px clamp(2rem,4vw,3.4rem)}
-.pv-band .pv-crumbs,.pv-band .pv-crumbs a{color:var(--fg);opacity:.85}.pv-band .pv-crumbs span{color:var(--fg);opacity:1}
-.pv-band .pv-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'info gallery'}
+/* ---- bold product hero band (Brar's style) ---- */
+.pv-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1.4rem;background:var(--bg);color:var(--fg);overflow:hidden}
+.pv-band-in{position:relative;max-width:1280px;margin:0 auto;padding:clamp(1rem,2vw,1.6rem) clamp(16px,4vw,48px) clamp(2.4rem,5vw,4rem)}
+.pv-band .pv-crumbs{margin-bottom:clamp(1rem,3vw,2.2rem)}.pv-band .pv-crumbs,.pv-band .pv-crumbs a,.pv-band .pv-crumbs span{color:var(--fg);opacity:.8}
+.pv-band .pv-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'info gallery';gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .pv-band .pv-info{grid-area:info}.pv-band .pv-gallery{grid-area:gallery;position:relative;top:auto}
-.pv-band .pv-eyebrow{color:var(--acc);letter-spacing:.24em}
-.pv-band .pv-title{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;text-transform:uppercase;color:var(--fg);font-size:clamp(3rem,7.2vw,6.4rem);line-height:.9;letter-spacing:-.01em;margin:.3rem 0 1rem;text-shadow:0 6px 30px rgba(0,0,0,.18)}
-.pv-band .pv-feats{margin:0 0 1rem}
-.pv-band .pv-feats li{background:transparent;color:var(--fg);font-size:1rem;font-weight:800;padding:0 .4rem 0 0}
-.pv-band .pv-feats li svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#F5A623;color:#fff;flex:0 0 auto}
-.pv-band .pv-desc{color:var(--fg);opacity:.92;font-size:1.08rem;max-width:56ch}
-.pv-band .pv-rating{color:var(--fg)}.pv-band .pv-rating b{color:var(--fg)}
-.pv-band .pv-spice{color:var(--fg)}
-.pv-band .pv-asks a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:var(--fg)}
-.pv-band.light .pv-asks a{background:rgba(255,255,255,.45);border-color:rgba(43,19,8,.2)}
-.pv-band .pv-asks a:hover{background:rgba(255,255,255,.22)}
-.pv-band .pv-price{border-top-color:rgba(255,255,255,.22)}.pv-band.light .pv-price{border-top-color:rgba(43,19,8,.18)}
-.pv-band .pv-price b{color:var(--fg);font-size:2.6rem}
-.pv-band .pv-price s{color:var(--fg);opacity:.65}
-.pv-band .pv-price em{background:#F5C451;color:#3b1408}
-.pv-band .pv-tax{color:var(--fg);opacity:.75}
-.pv-band .pv-label{color:var(--fg)}
-.pv-band .pv-size{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.pv-band .pv-title{font-family:'Archivo Black','Oswald',system-ui,sans-serif;font-weight:900;text-transform:uppercase;color:var(--fg);font-size:clamp(3rem,7.4vw,7rem);line-height:.86;letter-spacing:-.035em;margin:0 0 clamp(1.2rem,2.4vw,2rem);overflow-wrap:anywhere}
+.pv-ticks{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:0;margin:0 0 clamp(1.2rem,2.4vw,1.8rem)}
+.pv-ticks li{display:flex;align-items:center;gap:.5rem;font:800 clamp(1rem,1.5vw,1.3rem) ${font};letter-spacing:-.02em;color:var(--fg)}
+.pv-ticks i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#F5862E;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.pv-specs{display:grid;grid-template-columns:auto 1fr;gap:.55rem 3rem;margin:0 0 clamp(1.2rem,2.4vw,1.8rem);max-width:520px}
+.pv-specs dt{font:800 clamp(1rem,1.4vw,1.2rem) ${font};letter-spacing:-.02em;color:var(--fg)}
+.pv-specs dd{margin:0;font:800 clamp(1rem,1.4vw,1.2rem) ${font};letter-spacing:-.02em;color:var(--fg)}
+.pv-chili i{font-style:normal;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}
+.pv-band .pv-rating{color:var(--fg);margin:0;font:inherit;text-decoration:underline;text-underline-offset:4px}
+.pv-band .pv-desc{color:var(--fg);font:500 clamp(1.05rem,1.6vw,1.45rem) ${font};letter-spacing:-.02em;line-height:1.4;max-width:34ch;margin:0 0 clamp(1.4rem,2.6vw,2rem)}
+.pv-buybox{max-width:560px}
+.pv-band .pv-price{border:0;padding:0 0 .9rem}
+.pv-band .pv-price b{font-family:'Archivo Black','Oswald',system-ui,sans-serif;color:var(--fg);font-size:clamp(2rem,3vw,2.6rem);letter-spacing:-.02em}
+.pv-band .pv-price s{color:var(--fg);opacity:.6}
+.pv-band .pv-price em{background:#fffaf0;color:#c62828}
+.pv-band .pv-tax{color:var(--fg);opacity:.7}
+.pv-band .pv-sizes{margin-bottom:1rem}
+.pv-band .pv-size{background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:14px}
 .pv-band .pv-size span,.pv-band .pv-size small{color:var(--fg)}
-.pv-band .pv-size.on{background:#fffaf0;border-color:#fffaf0;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
-.pv-band .pv-size.on span{color:#3b1408}.pv-band .pv-size.on small{color:#8a6a5a}
-.pv-band.light .pv-size{background:rgba(255,255,255,.4);border-color:rgba(43,19,8,.25)}
-.pv-band .pv-qty{background:#fffaf0;border-color:transparent}
-.pv-band .pv-primary{background:#fffaf0;color:#3b1408;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
-.pv-band .pv-primary:hover{background:#fff}
-.pv-band .pv-dark{background:#1c0d05;color:#fff}
-.pv-band .pv-heart{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:var(--fg)}
-.pv-band .pv-incart{color:var(--fg)}.pv-band .pv-incart a{color:var(--acc)}
-.pv-band .pv-note{background:rgba(255,255,255,.9)}
-.pv-band .pv-pin{background:rgba(255,255,255,.96);color:#2b1308}
-.pv-band .pv-trust li{background:rgba(255,255,255,.12);color:var(--fg)}.pv-band .pv-trust svg{color:var(--acc)}
-.pv-band.light .pv-trust li{background:rgba(255,255,255,.45)}
-.pv-band .pv-fssai{color:var(--fg);opacity:.85}.pv-band .pv-fssai svg{color:var(--acc)}
-.pv-band .pv-share{color:var(--fg)}.pv-band .pv-share a,.pv-band .pv-share button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:var(--fg)}
-.pv-band .pv-share a.wa{color:var(--fg)}
-.pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible}
-.pv-band .pv-ring{border-color:rgba(255,255,255,.25)}
-.pv-blob{position:absolute;width:78%;aspect-ratio:1/1;background:rgba(0,0,0,.16);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:pvBlob 14s ease-in-out infinite}
-.pv-band.light .pv-blob{background:rgba(255,255,255,.35)}
-@keyframes pvBlob{50%{border-radius:58% 42% 38% 62% / 57% 36% 64% 43%;transform:rotate(18deg)}}
-.pv-band .pv-hero{width:80%;height:80%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.35))}
-.pv-spark{position:absolute;color:#fffaf0;font-size:30px;opacity:.9;animation:pvTw 2.6s ease-in-out infinite;pointer-events:none}
-.pv-band.light .pv-spark{color:#fff}
-.pv-spark.s1{top:4%;left:10%}.pv-spark.s2{top:40%;right:-2%;font-size:22px;animation-delay:.7s}.pv-spark.s3{bottom:6%;left:4%;font-size:20px;animation-delay:1.3s}.pv-spark.s4{bottom:12%;right:8%;animation-delay:1.9s}
-@keyframes pvTw{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
-.pv-stamp{position:absolute;top:2%;right:2%;width:clamp(96px,11vw,132px);animation:pvSpin2 22s linear infinite;z-index:2}
+.pv-band .pv-size.on{background:#fffaf0;border-color:#fffaf0}.pv-band .pv-size.on span{color:#1c0d05}.pv-band .pv-size.on small{color:#7a6457}
+.pv-band.light .pv-size{border-color:rgba(43,19,8,.35)}
+.pv-band .pv-qty{background:transparent;border:2px solid rgba(255,255,255,.55);color:var(--fg)}.pv-band .pv-qty button,.pv-band .pv-qty span{color:var(--fg)}
+.pv-band.light .pv-qty{border-color:rgba(43,19,8,.35)}
+.pv-band .pv-btn{height:56px;border-radius:14px;font-size:1rem}
+.pv-band .pv-primary{background:#fffaf0;color:#1c0d05;box-shadow:none}
+.pv-chev{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1c0d05;color:#fff;margin-left:.4rem;font-size:1rem;line-height:1}
+.pv-band .pv-dark{background:transparent;color:var(--fg);border:2px solid rgba(255,255,255,.7)}
+.pv-band.light .pv-dark{border-color:#1c0d05}
+.pv-band .pv-heart{height:56px;width:56px;border-radius:14px;background:transparent;border:2px solid rgba(255,255,255,.45);color:var(--fg)}
+.pv-band .pv-incart{color:var(--fg)}.pv-band .pv-incart a{color:var(--fg);text-decoration:underline}
+.pv-band .pv-note{background:rgba(255,255,255,.92)}
+.pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible;aspect-ratio:1/1}
+.pv-band .pv-ring{display:none}
+.pv-blob{position:absolute;width:86%;aspect-ratio:1/1;background:var(--bg2);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:pvBlob 16s ease-in-out infinite}
+@keyframes pvBlob{50%{border-radius:58% 42% 38% 62% / 57% 36% 64% 43%;transform:rotate(14deg)}}
+.pv-band .pv-hero{width:84%;height:84%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.pv-band .pv-stage:hover .pv-hero{transform:scale(1.04)}
+.pv-spark{position:absolute;color:#fff;font-size:34px;animation:pvTw 2.8s ease-in-out infinite;pointer-events:none;z-index:2}
+.pv-spark.s1{top:-2%;left:-4%}.pv-spark.s2{top:30%;right:-6%;font-size:26px;animation-delay:.8s}.pv-spark.s3{bottom:4%;left:-2%;font-size:22px;animation-delay:1.4s}.pv-spark.s4{bottom:-2%;right:10%;animation-delay:2s}
+@keyframes pvTw{0%,100%{transform:scale(.75) rotate(0);opacity:.6}50%{transform:scale(1.1) rotate(15deg);opacity:1}}
+.pv-stamp{position:absolute;top:30%;left:-9%;width:clamp(110px,11vw,150px);z-index:3;animation:pvSpin2 24s linear infinite}
 .pv-stamp svg{width:100%;height:100%;overflow:visible}
-.pv-stamp circle{fill:#F5A623;stroke:#fffaf0;stroke-width:4}
-.pv-stamp text{fill:#3b1408;font:800 10.5px ${font};letter-spacing:1.5px}
-.pv-stamp g text.big{font:900 22px 'Oswald',system-ui,sans-serif;letter-spacing:0}.pv-stamp g text.sm{font:800 10px ${font};letter-spacing:2px}
-.pv-stamp g{animation:pvSpinBack 22s linear infinite;transform-origin:60px 60px}
+.pv-stamp circle{fill:#2FA8DD;stroke:none}
+.pv-stamp text{fill:#fff;font:800 10.5px ${font};letter-spacing:1.5px}
+.pv-stamp g text.big{font:900 24px 'Archivo Black','Oswald',system-ui,sans-serif;letter-spacing:-.5px}.pv-stamp g text.sm{font:800 10px ${font};letter-spacing:2px}
+.pv-stamp g{animation:pvSpinBack 24s linear infinite;transform-origin:60px 60px}
 @keyframes pvSpin2{to{transform:rotate(360deg)}}@keyframes pvSpinBack{to{transform:rotate(-360deg)}}
-.pv-band .pv-badge{left:auto;right:auto;top:auto;bottom:6%;left:6%}
-.pv-band .pv-off{top:auto;bottom:6%;right:6%;background:#fffaf0;color:#c62828}
+.pv-band .pv-badge{top:2%;left:auto;right:4%}
+.pv-band .pv-off{top:auto;bottom:4%;right:4%;background:#fffaf0;color:#c62828;z-index:3}
 .pv-band .pv-gal{grid-template-columns:1fr}
-.pv-band .pv-thumbs{flex-direction:row;order:2;justify-content:center;max-height:none;overflow-x:auto;margin-top:.6rem}
-.pv-band .pv-thumb{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3)}
-.pv-band .pv-thumb.on{border-color:#fffaf0;background:rgba(255,255,255,.25)}
-.pv-band .pv-ph{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.3)!important}.pv-band .pv-ph small{color:var(--fg);opacity:.75}
-.pv-band .pv-arrow{background:rgba(255,255,255,.92)}
+.pv-band .pv-thumbs{flex-direction:row;order:2;justify-content:center;max-height:none;overflow-x:auto;margin-top:1rem;gap:12px}
+.pv-band .pv-thumb{width:96px;height:96px;border-radius:16px;background:var(--bg2);border:3px solid transparent;padding:8px}
+.pv-band .pv-thumb.on{border-color:#fff}
+.pv-band .pv-ph{display:none}
+.pv-band .pv-arrow{display:none}
+.pv-band .pv-share{justify-content:center;color:var(--fg)}.pv-band .pv-share a,.pv-band .pv-share button{background:transparent;border-color:rgba(255,255,255,.4);color:var(--fg)}
+.pv-service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;margin:1.6rem 0 1rem;align-items:start}
+.pv-service .pv-pin{margin-top:0}
+.pv-service .pv-trust{margin-top:0}
+.pv-service .pv-asks{margin:.9rem 0 0}
 @media (max-width:900px){
   .pv-band .pv-grid{grid-template-columns:1fr;grid-template-areas:'gallery' 'info'}
-  .pv-band .pv-title{font-size:clamp(2.6rem,12vw,4rem)}
-  .pv-stamp{width:88px}
+  .pv-band .pv-title{font-size:clamp(2.6rem,13vw,4.4rem)}
+  .pv-stamp{width:96px;left:-2%}
+  .pv-service{grid-template-columns:1fr}
+  .pv-band .pv-btn{flex:1 1 40%}
 }
 @media (prefers-reduced-motion:reduce){.pv-blob,.pv-spark,.pv-stamp,.pv-stamp g{animation:none}}
 
