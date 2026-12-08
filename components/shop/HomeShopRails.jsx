@@ -353,7 +353,10 @@ function FeatureCard({ c, t }) {
       {c.video ? (
         <video ref={vref} src={c.video} poster={c.image || undefined} muted loop playsInline preload="metadata" />
       ) : c.image ? (
-        <img src={c.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        <>
+          <img src={c.image} alt="" aria-hidden="true" className="hsr-fbg" loading="lazy" />
+          <img src={c.image} alt={c.title || ''} className="hsr-ffit" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        </>
       ) : <JarFilm />}
       {c.image && !c.video ? (
         <span className="hsr-ftext only">{c.cta && <span className="hsr-cta">{c.cta} →</span>}</span>
@@ -604,7 +607,7 @@ const CSS = `
 .hsr-top{padding-top:124px}
 .hsr-img img.half{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}.hsr-img img.half.b{left:auto;right:0;border-left:2px solid #fff}
 .hss-pic img.hss-pair{width:54%;height:54%;top:24%}.hss-pic img.hss-pair.a{left:6%}.hss-pic img.hss-pair.b{left:40%;top:30%}
-.hsr-feature>img{object-position:center 18%}.hsr-ftext.only{align-items:center;padding-bottom:16px}.hsr-ftext.only .hsr-cta{align-self:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.hsr-feature>img.hsr-fbg{object-fit:cover;filter:blur(18px) saturate(1.2);transform:scale(1.15)}.hsr-feature>img.hsr-ffit{object-fit:contain}.hsr-feature:hover>img.hsr-fbg{transform:scale(1.15)}.hsr-ftext.only{align-items:center;padding-bottom:16px}.hsr-ftext.only .hsr-cta{align-self:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .hsr-banner{overflow:hidden;flex:0 0 auto;line-height:0}.hsr-banner img{width:100%;height:auto;display:block}
 @media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
 @media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
