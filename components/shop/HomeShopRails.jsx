@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees } from './shopStore';
-import { useWebProducts, photoFor, productHref, FALLBACK_IMG } from './shopKit';
+import { useWebProducts, photoFor, productHref, slugify, FALLBACK_IMG } from './shopKit';
 
 const THEME = {
   maroon: { head: 'linear-gradient(135deg,#5a1a12,#8b2a1c)', ink: '#fff', accent: '#F5A623', body: '#fff8ef' },
@@ -24,6 +24,19 @@ const offPct = (v) => (v && v.mrp > v.price ? Math.round(((v.mrp - v.price) / v.
 const bestOff = (p) => Math.max(0, ...(p.variants || []).filter((v) => v.inStock && v.price > 0).map(offPct));
 const firstVar = (p) => (p.variants || []).find((v) => v.inStock && v.price > 0);
 
+
+// an Ambhujakshi Special exactly as the app shows it (its own photo, sizes and prices from Admin → Ambhujakshi Specials)
+export const specialImage = (name) => `/images/specials/special_${slugify(name).replace(/-/g, '_')}.png`;
+function specialAsProduct(x) {
+  return {
+    name: x.name,
+    image: x.image || specialImage(x.name),
+    categoryName: 'Specials',
+    features: (x.features || []).map((f) => (typeof f === 'string' ? f : f?.text || '')).filter(Boolean),
+    variants: (x.variants || []).map((v) => ({ label: v.label, price: Number(v.price) || 0, mrp: Number(v.mrp) || 0, inStock: v.inStock !== false })),
+  };
+}
+
 let railsCache = null;
 let specialsCache = null;
 
@@ -38,7 +51,7 @@ export default function HomeShopRails({ top = false }) {
     loadCatalog();
     let on = true;
     if (!railsCache) api('shop/home-rails').then(({ ok, data }) => { railsCache = ok && data?.cards ? data : { enabled: true, fallback: true }; on && setCfg(railsCache); });
-    if (!specialsCache) api('shop/specials').then(({ ok, data }) => { specialsCache = ok ? (data?.items || []).map((x) => x.name) : []; on && setSpecials(specialsCache); });
+    if (!specialsCache) api('shop/specials').then(({ ok, data }) => { specialsCache = ok ? (data?.items || []) : []; on && setSpecials(specialsCache); });
     return () => { on = false; };
   }, []);
 
@@ -57,7 +70,7 @@ export default function HomeShopRails({ top = false }) {
     if (tab.source === 'deals') out = [...products].sort((a, b) => bestOff(b) - bestOff(a));
     else if (tab.source === 'under') { const max = Number(tab.value) || 199; out = products.filter((p) => firstVar(p).price <= max).sort((a, b) => firstVar(a).price - firstVar(b).price); }
     else if (tab.source === 'category') { const c = String(tab.value || '').toLowerCase(); out = products.filter((p) => String(p.categoryName || '').toLowerCase() === c); }
-    else if (tab.source === 'specials') out = (specials || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
+    else if (tab.source === 'specials') out = (specials || []).map((x) => ({ ...specialAsProduct(x), href: findShopProduct(catalog, x.name) ? productHref(x) : `/products?q=${encodeURIComponent(x.name)}#shop` })).filter((p) => firstVar(p));
     else out = (tab.products || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
     const seen = new Set();
     return out.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, limit);
@@ -184,7 +197,7 @@ function Row({ p, web, cart }) {
   const qty = inCart.reduce((s, x) => s + x.qty, 0);
   const one = vs.filter((v) => v.inStock).length <= 1;
   const off = offPct(v0);
-  const href = productHref(p);
+  const href = p.href || productHref(p);
   return (
     <li className="hsr-row">
       <Link href={href} className="hsr-img">
@@ -369,7 +382,7 @@ function BowlCard({ p, web, cart, color }) {
   const item = { name: p.name, weight: v.label, price: v.price, image: photoFor(web, p.name, p.image), category: p.categoryName || '' };
   const line = cart.find((x) => lineKey(x) === lineKey(item));
   const off = offPct(v);
-  const href = productHref(p);
+  const href = p.href || productHref(p);
   const feats = (p.features || []).slice(0, 2);
   return (
     <article className="hss-card" style={{ '--pc': color }}>

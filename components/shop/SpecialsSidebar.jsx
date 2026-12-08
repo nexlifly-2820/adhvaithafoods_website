@@ -58,7 +58,7 @@ export default function SpecialsSidebar({ variant = 'sidebar' }) {
           return (
             <Link key={s.id} href={hrefFor(s.name)} className="asp-item" style={{ animationDelay: `${i * 0.05}s` }}>
               <span className="asp-img">
-                <img src={photoFor(list, s.name, s.image)} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+                <img src={s.image || `/images/specials/special_${slugify(s.name).replace(/-/g, '_')}.png`} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
                 {off > 0 && <i>{off}%</i>}
               </span>
               <span className="asp-txt">
