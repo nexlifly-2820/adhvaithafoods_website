@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle } from 'lucide-react';
+import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle } from 'lucide-react';
 import OptionsModal from './OptionsModal';
 import ShopShell from './ShopShell';
 import { useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, toggleWish, inWish, api } from './shopStore';
@@ -278,6 +278,8 @@ export default function ProductView({ slug }) {
         </section>
       )}
 
+      <Faqs product={product} info={info} variants={variants} pairs={pairs} settings={settings} />
+
       <Reviews product={product.name} data={reviews} onSent={() => {}} />
 
       {pairs.length > 0 && (
@@ -382,6 +384,64 @@ function About({ text }) {
         <span aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
       {open && <div className="pv-about-b">{String(text).split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div>}
+    </section>
+  );
+}
+
+// FAQs: from Admin → Shop catalogue → product → FAQs, or made from the product's own details
+function buildFaqs(product, info, variants, pairs) {
+  const name = product.name;
+  const cat = String(info?.categoryName || product.category || '').toLowerCase();
+  const kind = /pickle|prepared/.test(cat) ? 'pickle' : /powder|spice|salt/.test(cat) ? 'podi' : /snack|savour/.test(cat) ? 'snack' : /sweet/.test(cat) ? 'sweet' : 'other';
+  const feats = (info?.features || []).map((f) => f.toLowerCase());
+  const spice = Number(info?.spice ?? product.spice) || 0;
+  const out = [];
+  if (kind === 'pickle' || kind === 'podi' || kind === 'snack') {
+    const lvl = spice >= 4 ? 'Yes — it is on the spicy side, the way Andhra homes like it.' : spice >= 2 ? 'It is medium spicy — full of flavour without being too hot.' : 'It is mild, so most people (and children) enjoy it.';
+    out.push({ q: `Is ${name} very spicy?`, a: `${lvl}${kind !== 'snack' ? ' Mixing it with ghee or curd rice makes it gentler.' : ''}` });
+  }
+  if (info?.ingredients?.length) out.push({ q: 'What is it made with?', a: `${info.ingredients.join(', ')}.${info.highlight ? ` Made with ${info.highlight}.` : ''}` });
+  const serve = {
+    pickle: `Mix a spoonful with hot rice and ghee, or have it with curd rice, dal rice, idli, dosa or chapati.`,
+    podi: `Mix it with hot rice and a spoon of ghee or sesame oil, or sprinkle it over idli, dosa and upma.`,
+    snack: `Enjoy it with evening tea or coffee, pack it for travel, or serve it to guests.`,
+    sweet: `Enjoy it after a meal or with a cup of milk, tea or coffee — it also makes a lovely gift.`,
+    other: `Use it in your everyday cooking just the way you would at home.`,
+  }[kind];
+  out.push({ q: kind === 'sweet' || kind === 'snack' ? 'How do I enjoy it best?' : 'How do I eat it?', a: serve });
+  if (info?.shelfLife) out.push({ q: 'How long does it last?', a: `${info.shelfLife} from the date of packing.${kind === 'pickle' ? ' Always use a dry spoon and keep the pieces under the oil.' : ''}` });
+  if (info?.storage) out.push({ q: 'How should I store it?', a: info.storage });
+  if (feats.some((f) => f.includes('preserv'))) out.push({ q: 'Does it have preservatives?', a: 'No. It is made the traditional way, without added preservatives.' });
+  if (variants?.length > 1) out.push({ q: 'Which sizes can I buy?', a: `${variants.map((v) => v.label).join(', ')}. Pick the size above before adding to cart.` });
+  if (pairs?.length) out.push({ q: 'What goes well with it?', a: `Try it as ${pairs.slice(0, 2).map((c) => `${c.a.name} + ${c.b.name}`).join(' or ')} — see “Goes beautifully with” below.` });
+  out.push({ q: 'Will the jar arrive safely?', a: 'Every jar is sealed and packed with care. If anything arrives damaged, tell us within 48 hours from My Orders and we will make it right.' });
+  return out.slice(0, 8);
+}
+
+const FAQ_COLORS = ['#C5B4E3', '#FFC72C', '#FF4A00', '#3DB7E4', '#9BD770', '#F7A6C3', '#FFC72C', '#C5B4E3'];
+
+function Faqs({ product, info, variants, pairs }) {
+  const list = (info?.faqs?.length ? info.faqs : buildFaqs(product, info, variants, pairs)).filter((f) => f.q && f.a);
+  const [open, setOpen] = useState(-1);
+  if (!list.length) return null;
+  return (
+    <section className="pv-section pv-faq" id="faqs" style={{ scrollMarginTop: 130 }}>
+      <h2 className="pv-faq-title">FAQS</h2>
+      <div className="pv-faq-list">
+        {list.map((f, i) => {
+          const on = open === i;
+          const bg = FAQ_COLORS[i % FAQ_COLORS.length];
+          return (
+            <div key={i} className="pv-faq-item">
+              <button type="button" className="pv-faq-q" style={{ background: bg }} onClick={() => setOpen(on ? -1 : i)} aria-expanded={on} aria-controls={`faq-${i}`}>
+                <span>{f.q}</span>
+                <i aria-hidden="true">{on ? <ChevronUp size={16} /> : <ChevronDown size={16} />}</i>
+              </button>
+              {on && <div id={`faq-${i}`} className="pv-faq-a" style={{ background: bg }}>{f.a}</div>}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -630,6 +690,15 @@ const css = `
 .pv-stage:hover .pv-hero{transform:scale(1.05) rotate(-1deg)}
 .pv-badge{position:absolute;top:18px;left:18px;background:var(--forest-green);color:#fff;font:800 .72rem ${font};letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
 .pv-off{position:absolute;top:18px;right:18px;background:var(--terracotta);color:#fff;font:800 .74rem ${font};padding:.4rem .7rem;border-radius:999px}
+.pv-faq{background:#EFE4D6;border-radius:28px;padding:clamp(1.4rem,3vw,2.4rem) clamp(1rem,3vw,2.2rem)}
+.pv-faq-title{text-align:center;font-family:'Archivo Black','Oswald','Bebas Neue',system-ui,sans-serif;font-weight:900;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.02em;color:#000;margin:0 0 clamp(1.2rem,3vw,2rem)}
+.pv-faq-list{display:flex;flex-direction:column;gap:10px}
+.pv-faq-item{display:flex;flex-direction:column;gap:10px}
+.pv-faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;border:0;border-radius:20px;padding:1.15rem 1.4rem;cursor:pointer;text-align:left;font:800 clamp(1rem,1.6vw,1.2rem) ${font};letter-spacing:-.02em;color:#111;transition:filter .2s,transform .15s}
+.pv-faq-q:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.pv-faq-q i{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:#222;color:#fff;display:grid;place-items:center}
+.pv-faq-a{border-radius:20px;padding:1.4rem 1.4rem 2.6rem;font:500 clamp(1.05rem,2vw,1.5rem) ${font};letter-spacing:-.02em;line-height:1.4;color:#111;animation:pvFaq .25s ease}
+@keyframes pvFaq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .pv-about{background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:22px;padding:1.2rem 1.4rem}
 .pv-about-h{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;cursor:pointer;padding:0;text-align:left;color:var(--rich-brown)}
 .pv-about-h span{font:400 1.8rem ${font};line-height:1;color:var(--rich-brown)}
