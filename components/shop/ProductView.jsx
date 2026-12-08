@@ -4,7 +4,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell } from 'lucide-react';
+import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle } from 'lucide-react';
+import OptionsModal from './OptionsModal';
 import ShopShell from './ShopShell';
 import { useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, toggleWish, inWish, api } from './shopStore';
 import { useWebProducts, useBundles, useShopSettings, slugify, productHref, photoFor, checkPincode, fmtDate, FALLBACK_IMG } from './shopKit';
@@ -47,6 +48,10 @@ export default function ProductView({ slug }) {
     const arr = [...new Set([...(product?.images || []), product?.img].filter(Boolean))];
     return arr.length ? arr : [FALLBACK_IMG];
   }, [product]);
+  // optional product video (website product "video" / admin product "video" link) shown as the last thumbnail
+  const video = String(product?.video || info?.video || '').trim();
+  const media = useMemo(() => [...photos.map((src) => ({ type: 'img', src })), ...(/^(https:\/\/|\/)/.test(video) ? [{ type: 'video', src: video }] : [])], [photos, video]);
+  const go = (d) => setImg((i) => (i + d + media.length) % media.length);
 
   const shopOff = catalog?.shopEnabled === false;
   const absImg = (src) => (src && src.startsWith('/') && typeof window !== 'undefined' ? window.location.origin + src : src || '');
@@ -59,7 +64,7 @@ export default function ProductView({ slug }) {
     const n = slugify(product?.name);
     return (bundles?.pairing?.couples || []).filter((c) => slugify(c.a.name) === n || slugify(c.b.name) === n || n.includes(slugify(c.a.name)) || n.includes(slugify(c.b.name))).slice(0, 3);
   }, [bundles, product]);
-  const similar = useMemo(() => (list || []).filter((p) => p !== product && p.category === product?.category).slice(0, 4), [list, product]);
+  const similar = useMemo(() => (list || []).filter((p) => p !== product && p.category === product?.category).slice(0, 10), [list, product]);
 
   const add = (go) => {
     if (!item) return;
@@ -97,21 +102,36 @@ export default function ProductView({ slug }) {
       <section className="pv-grid">
         {/* photos */}
         <div className="pv-gallery">
-          <div className="pv-stage">
-            <div className="pv-ring" aria-hidden />
-            <img src={photos[img] || FALLBACK_IMG} alt={product.name} className="pv-hero" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
-            {product.badge && <span className="pv-badge">{product.badge}</span>}
-            {off > 0 && <span className="pv-off">{off}% OFF</span>}
-          </div>
-          {photos.length > 1 && (
-            <div className="pv-thumbs">
-              {photos.map((p, i) => (
-                <button key={p} type="button" onClick={() => setImg(i)} className={`pv-thumb${i === img ? ' on' : ''}`} aria-label={`Photo ${i + 1}`}>
-                  <img src={p} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
-                </button>
-              ))}
+          <div className="pv-gal">
+            {media.length > 1 && (
+              <div className="pv-thumbs" role="tablist" aria-label="Product photos">
+                {media.map((m, i) => (
+                  <button key={m.src + i} type="button" role="tab" aria-selected={i === img} onClick={() => setImg(i)} className={`pv-thumb${i === img ? ' on' : ''}${m.type === 'video' ? ' vid' : ''}`} aria-label={m.type === 'video' ? 'Video' : `Photo ${i + 1}`}>
+                    {m.type === 'video' ? <><img src={photos[0]} alt="" /><span className="pv-play"><Play size={16} fill="currentColor" /></span></> : <img src={m.src} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="pv-stage">
+              <div className="pv-ring" aria-hidden />
+              {media[img]?.type === 'video' ? (
+                /youtube\.com|youtu\.be/.test(media[img].src) ? (
+                  <iframe className="pv-video" src={media[img].src.replace('watch?v=', 'embed/').replace('youtu.be/', 'www.youtube.com/embed/')} title={`${product.name} video`} allow="autoplay; encrypted-media" allowFullScreen />
+                ) : <video className="pv-video" src={media[img].src} controls autoPlay muted playsInline />
+              ) : (
+                <img key={img} src={media[img]?.src || FALLBACK_IMG} alt={product.name} className="pv-hero" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+              )}
+              {product.badge && <span className="pv-badge">{product.badge}</span>}
+              {off > 0 && <span className="pv-off">{off}% OFF</span>}
+              {media.length > 1 && (
+                <>
+                  <button type="button" className="pv-arrow l" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft size={22} /></button>
+                  <button type="button" className="pv-arrow r" onClick={() => go(1)} aria-label="Next photo"><ChevronRight size={22} /></button>
+                </>
+              )}
             </div>
-          )}
+          </div>
+          <Share name={product.name} />
         </div>
 
         {/* details */}
@@ -131,6 +151,12 @@ export default function ProductView({ slug }) {
             </div>
           )}
           {product.desc && <p className="pv-desc">{product.desc}</p>}
+          <div className="pv-asks" aria-label="Quick answers">
+            {info?.ingredients?.length > 0 && <a href="#inside">What are the ingredients?</a>}
+            {pairs.length > 0 && <a href="#pairs">What pairs well with this?</a>}
+            {(info?.shelfLife || info?.storage) && <a href="#inside">How long does it last?</a>}
+            <a href="#reviews">What do customers say?</a>
+          </div>
           {info?.features?.length > 0 && (
             <ul className="pv-feats">{info.features.map((f) => <li key={f}><Leaf size={14} /> {f}</li>)}</ul>
           )}
@@ -197,7 +223,7 @@ export default function ProductView({ slug }) {
       </section>
 
       {info && (info.ingredients?.length > 0 || info.shelfLife || info.storage || info.origin || info.process) && (
-        <section className="pv-section">
+        <section className="pv-section" id="inside" style={{ scrollMarginTop: 130 }}>
           <h2 className="pv-h2">Inside the jar</h2>
           <div className="pv-details">
             {info.ingredients?.length > 0 && (
@@ -238,7 +264,7 @@ export default function ProductView({ slug }) {
       <Reviews product={product.name} data={reviews} onSent={() => {}} />
 
       {pairs.length > 0 && (
-        <section className="pv-section">
+        <section className="pv-section" id="pairs" style={{ scrollMarginTop: 130 }}>
           <h2 className="pv-h2">Goes beautifully with</h2>
           <div className="pv-pairs">
             {pairs.map((c) => (
@@ -256,20 +282,7 @@ export default function ProductView({ slug }) {
         </section>
       )}
 
-      {similar.length > 0 && (
-        <section className="pv-section">
-          <h2 className="pv-h2">You may also like</h2>
-          <div className="pv-similar">
-            {similar.map((p) => (
-              <Link key={p.name} href={productHref(p)} className="pv-card">
-                <div className="pv-card-img"><img src={p.img || FALLBACK_IMG} alt={p.name} onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} /></div>
-                <b>{p.name}</b>
-                {Array.isArray(p.variants) && p.variants.find((x) => x.price > 0) && <small>from {rupees(Math.min(...p.variants.filter((x) => x.price > 0).map((x) => x.price)))}</small>}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {similar.length > 0 && <Recommends items={similar} catalog={catalog} cart={cart} list={list} />}
 
       {/* phone: price + add button stay at the bottom */}
       {v && v.inStock && !shopOff && (
@@ -280,6 +293,85 @@ export default function ProductView({ slug }) {
       )}
       <style>{css}</style>
     </ShopShell>
+  );
+}
+
+// "Amma recommends this too!" — full product cards with saving, size, price and ADD / options
+function Recommends({ items, catalog, cart, list }) {
+  const [opt, setOpt] = useState(null);
+  const rows = items.map((p) => {
+    const sp = findShopProduct(catalog, p.name);
+    const vs = (sp?.variants || p.variants || []).filter((x) => x.price > 0);
+    return { p, sp, vs, v0: vs.find((x) => x.inStock !== false) || vs[0] };
+  }).filter((r) => r.v0);
+  if (!rows.length) return null;
+  const itemOf = (r) => (x) => ({ name: r.sp?.name || r.p.name, weight: x.label, price: x.price, category: r.sp?.categoryName || r.p.category || '', image: photoFor(list, r.p.name, r.p.img) });
+  const scroll = (d) => document.getElementById('pv-rec')?.scrollBy({ left: d * 300, behavior: 'smooth' });
+  return (
+    <section className="pv-section">
+      <div className="pv-rec-head">
+        <h2 className="pv-h2" style={{ margin: 0 }}>Amma recommends this too!</h2>
+        <div className="pv-rec-nav">
+          <button type="button" onClick={() => scroll(-1)} aria-label="Scroll left"><ChevronLeft size={18} /></button>
+          <button type="button" onClick={() => scroll(1)} aria-label="Scroll right"><ChevronRight size={18} /></button>
+        </div>
+      </div>
+      <div className="pv-rec" id="pv-rec">
+        {rows.map((r) => {
+          const { p, vs, v0 } = r;
+          const off = v0.mrp > v0.price ? Math.round((1 - v0.price / v0.mrp) * 100) : 0;
+          const one = vs.filter((x) => x.inStock !== false).length <= 1;
+          const it = itemOf(r)(v0);
+          const line = cart.find((x) => lineKey(x) === lineKey(it));
+          const multiQty = cart.filter((x) => vs.some((y) => lineKey(x) === lineKey(itemOf(r)(y)))).reduce((s2, x) => s2 + x.qty, 0);
+          return (
+            <article key={p.name} className="pv-rc">
+              <Link href={productHref(p)} className="pv-rc-img">
+                <img src={photoFor(list, p.name, p.img)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+                {off > 0 && <span>{off}% OFF</span>}
+              </Link>
+              <Link href={productHref(p)} className="pv-rc-name">{p.name}</Link>
+              <div className="pv-rc-size">{v0.label}{vs.length > 1 ? ` · ${vs.length} sizes` : ''}</div>
+              <div className="pv-rc-buy">
+                <div className="pv-rc-price">{v0.mrp > v0.price && <s>{rupees(v0.mrp)}</s>}<b>{rupees(v0.price)}</b></div>
+                {one && line ? (
+                  <div className="pv-rc-step">
+                    <button type="button" onClick={() => setQty(lineKey(line), line.qty - 1)} aria-label="Less">−</button>
+                    <span>{line.qty}</span>
+                    <button type="button" onClick={() => setQty(lineKey(line), line.qty + 1)} aria-label="More">+</button>
+                  </div>
+                ) : (
+                  <button type="button" className="pv-rc-add" onClick={() => (one ? addToCart(it) : setOpt(r))}>
+                    ADD{!one && <small>{vs.length} options</small>}{multiQty > 0 && !one && <i>{multiQty}</i>}
+                  </button>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      {opt && <OptionsModal p={{ name: opt.p.name, image: photoFor(list, opt.p.name, opt.p.img) }} vs={opt.vs.map((x) => ({ ...x, inStock: x.inStock !== false }))} item={itemOf(opt)} cart={cart} web={list} onClose={() => setOpt(null)} />}
+    </section>
+  );
+}
+
+// share this product
+function Share({ name }) {
+  const [copied, setCopied] = useState(false);
+  const url = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
+  const text = `${name} from Adhvaitha Foods — homemade, small batch`;
+  const e = encodeURIComponent;
+  const copy = async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {} };
+  return (
+    <div className="pv-share">
+      <span>Share</span>
+      <a href={`https://wa.me/?text=${e(text + ' ' + url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" className="wa"><MessageCircle size={17} /></a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">f</a>
+      <a href={`https://twitter.com/intent/tweet?text=${e(text)}&url=${e(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">𝕏</a>
+      <a href={`https://t.me/share/url?url=${e(url)}&text=${e(text)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram">✈</a>
+      <button type="button" onClick={copy} aria-label="Copy link"><Link2 size={16} /></button>
+      {copied && <em>Link copied</em>}
+    </div>
   );
 }
 
@@ -465,7 +557,44 @@ const css = `
 .pv-stage:hover .pv-hero{transform:scale(1.05) rotate(-1deg)}
 .pv-badge{position:absolute;top:18px;left:18px;background:var(--forest-green);color:#fff;font:800 .72rem ${font};letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
 .pv-off{position:absolute;top:18px;right:18px;background:var(--terracotta);color:#fff;font:800 .74rem ${font};padding:.4rem .7rem;border-radius:999px}
-.pv-thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
+.pv-gal{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
+.pv-gal:has(.pv-stage:only-child){grid-template-columns:1fr}
+.pv-thumbs{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none}
+.pv-thumbs::-webkit-scrollbar{display:none}
+.pv-thumb{position:relative}
+.pv-thumb.vid img{opacity:.55}.pv-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.pv-play svg{background:rgba(0,0,0,.55);border-radius:50%;padding:8px;width:34px;height:34px}
+.pv-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--rich-brown);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(61,31,10,.18);transition:transform .2s;z-index:2}
+.pv-arrow:hover{transform:translateY(-50%) scale(1.08)}.pv-arrow.l{left:14px}.pv-arrow.r{right:14px}
+.pv-video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.pv-hero{animation:pvIn .35s ease}@keyframes pvIn{from{opacity:0;transform:scale(.96)}to{opacity:1}}
+.pv-share{display:flex;align-items:center;gap:8px;margin-top:14px;font:700 .8rem ${font};color:var(--aged-wood)}
+.pv-share span{margin-right:4px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.pv-share a,.pv-share button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(139,94,60,.2);background:#fff;color:var(--rich-brown);display:grid;place-items:center;text-decoration:none;font-weight:900;cursor:pointer;transition:background .2s,color .2s}
+.pv-share a:hover,.pv-share button:hover{background:var(--rich-brown);color:#fff}.pv-share a.wa{color:#1f9d55}.pv-share a.wa:hover{background:#1f9d55;color:#fff}
+.pv-share em{font-style:normal;color:var(--forest-green)}
+.pv-asks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 1.2rem;padding-bottom:2px}
+.pv-asks::-webkit-scrollbar{display:none}
+.pv-asks a{flex:0 0 auto;font:700 .84rem ${font};color:var(--rich-brown);text-decoration:none;border:1.5px solid #E7C27A;background:#FFF8EA;border-radius:12px;padding:.55rem .9rem;transition:background .2s}
+.pv-asks a::before{content:'💬 ';}
+.pv-asks a:hover{background:#F8E6C2}
+.pv-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.pv-rec-nav{display:flex;gap:8px}.pv-rec-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(139,94,60,.2);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--rich-brown)}
+.pv-rec{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+.pv-rec::-webkit-scrollbar{display:none}
+.pv-rc{flex:0 0 clamp(210px,22%,250px);scroll-snap-align:start;background:#fff;border:1px solid rgba(139,94,60,.12);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.pv-rc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(61,31,10,.45)}
+.pv-rc-img{position:relative;aspect-ratio:1/1;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFF8EA,#F3E1BC);display:grid;place-items:center;overflow:hidden}
+.pv-rc-img img{width:82%;height:82%;object-fit:contain;transition:transform .35s}.pv-rc:hover .pv-rc-img img{transform:scale(1.06)}
+.pv-rc-img span{position:absolute;top:10px;left:10px;background:#c62828;color:#fff;font:900 .7rem ${font};padding:.25rem .55rem;border-radius:999px}
+.pv-rc-name{font-family:'Playfair Display',serif;font-weight:800;color:var(--rich-brown);font-size:1.05rem;text-decoration:none;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.pv-rc-size{font:600 .78rem ${font};color:var(--aged-wood);border:1px solid #EBD9BF;border-radius:8px;padding:.35rem .6rem}
+.pv-rc-buy{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:4px}
+.pv-rc-price{display:flex;flex-direction:column;font-family:${font}}.pv-rc-price s{font-size:.75rem;color:#a8968a}.pv-rc-price b{font-size:1.1rem;color:#1c0d05}
+.pv-rc-add{position:relative;min-width:84px;border:2px solid #1f5a3d;color:#1f5a3d;background:#fff;border-radius:10px;padding:.4rem .6rem;font:900 .85rem ${font};cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;transition:.2s}
+.pv-rc-add small{font:600 .62rem ${font}}.pv-rc-add:hover{background:#1f5a3d;color:#fff}
+.pv-rc-add i{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#c62828;color:#fff;font:800 .68rem ${font};font-style:normal;display:grid;place-items:center;border:2px solid #fff}
+.pv-rc-step{display:flex;align-items:center;background:#1f5a3d;border-radius:10px;overflow:hidden;min-width:84px;justify-content:space-between}
+.pv-rc-step button{border:0;background:transparent;color:#fff;width:28px;height:36px;font-size:1.1rem;font-weight:800;cursor:pointer}.pv-rc-step span{color:#fff;font-weight:800}
 .pv-thumb{width:72px;height:72px;border-radius:14px;border:2px solid transparent;background:#FBF1DC;padding:6px;cursor:pointer;flex-shrink:0}
 .pv-thumb.on{border-color:var(--terracotta)}.pv-thumb img{width:100%;height:100%;object-fit:contain}
 .pv-eyebrow{font:800 .74rem ${font};letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta)}
@@ -570,7 +699,7 @@ const css = `
 @keyframes pvsk{to{background-position:-200% 0}}
 @keyframes pvspin{to{transform:rotate(360deg)}}
 @media (max-width:860px){
- .pv-grid{grid-template-columns:1fr}.pv-gallery{position:static}
+ .pv-grid{grid-template-columns:1fr}.pv-gallery{position:static}.pv-gal{grid-template-columns:1fr}.pv-thumbs{flex-direction:row;order:2;max-height:none;overflow-x:auto}.pv-rc{flex-basis:62%}.pv-arrow{width:38px;height:38px}
  .pv-rv-grid{grid-template-columns:1fr}.pv-rv-sum{position:static}.pv-rv-row{grid-template-columns:1fr}
  .pv-trust{grid-template-columns:1fr}
  .pv-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;box-shadow:0 -10px 30px rgba(61,31,10,.12)}
