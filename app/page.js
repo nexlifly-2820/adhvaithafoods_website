@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import HeroCarousel from '@/components/HeroCarousel';
 import SignatureSection from '@/components/SignatureSection';
 import AdhvaithaPromise from '@/components/AdhvaithaPromise';
+import HomeShopRails from '@/components/shop/HomeShopRails';
 import { ShoppingCart, ArrowRight, ChevronRight } from 'lucide-react';
 
 /* ── Scroll-reveal hook ───────────────────── */
@@ -921,6 +922,9 @@ export default function HomePage() {
 
         {/* ══ HERO CAROUSEL ══════════════════════════════ */}
         <HeroCarousel />
+
+        {/* ══ SHOP ROW (Admin → Shop Settings → Website home page) ══ */}
+        <HomeShopRails />
 
         {/* ══ SIGNATURE PICKLES (Banh Mi World Style) ════════════ */}
         <SignatureSection />

@@ -1,0 +1,361 @@
+'use client';
+// Home page shop row under the hero: offer bar with countdown + side-scrolling cards
+// (category tiles, product lists with tabs, a big photo/video card, gift store).
+// Everything is set in Admin → App → Shop Settings → "Website home page"; prices/stock come from the shop catalogue.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees } from './shopStore';
+import { useWebProducts, photoFor, productHref, FALLBACK_IMG } from './shopKit';
+
+const THEME = {
+  maroon: { head: 'linear-gradient(135deg,#5a1a12,#8b2a1c)', ink: '#fff', accent: '#F5A623', body: '#fff8ef' },
+  orange: { head: 'linear-gradient(135deg,#d9531e,#f08a24)', ink: '#fff', accent: '#5a1a12', body: '#fff3e6' },
+  green: { head: 'linear-gradient(135deg,#1f5a3d,#2f7a52)', ink: '#fff', accent: '#F5C451', body: '#f2f8f1' },
+  gold: { head: 'linear-gradient(135deg,#c9871a,#f2b33d)', ink: '#3b1408', accent: '#8b2a1c', body: '#fffaf0' },
+  cream: { head: 'linear-gradient(135deg,#f6e3c6,#fbefdc)', ink: '#5a1a12', accent: '#c4603a', body: '#fffdf8' },
+};
+// catalogue category → website Products page filter
+const CAT_LINK = { pickles: 'Prepared Foods', powders: 'Salts, spices, soups', snacks: 'Ready-to-eat savouries', sweets: 'Indian Sweets & Snacks' };
+const catHref = (name) => {
+  const k = String(name || '').toLowerCase();
+  return CAT_LINK[k] ? `/products?category=${encodeURIComponent(CAT_LINK[k])}#shop` : `/products?q=${encodeURIComponent(name)}#shop`;
+};
+const offPct = (v) => (v && v.mrp > v.price ? Math.round(((v.mrp - v.price) / v.mrp) * 100) : 0);
+const bestOff = (p) => Math.max(0, ...(p.variants || []).filter((v) => v.inStock && v.price > 0).map(offPct));
+const firstVar = (p) => (p.variants || []).find((v) => v.inStock && v.price > 0);
+
+let railsCache = null;
+let specialsCache = null;
+
+export default function HomeShopRails() {
+  const [cfg, setCfg] = useState(railsCache);
+  const [specials, setSpecials] = useState(specialsCache);
+  const shop = useShop();
+  const web = useWebProducts();
+  const catalog = shop.catalog;
+
+  useEffect(() => {
+    loadCatalog();
+    let on = true;
+    if (!railsCache) api('shop/home-rails').then(({ ok, data }) => { railsCache = ok && data?.cards ? data : { enabled: true, fallback: true }; on && setCfg(railsCache); });
+    if (!specialsCache) api('shop/specials').then(({ ok, data }) => { specialsCache = ok ? (data?.items || []).map((x) => x.name) : []; on && setSpecials(specialsCache); });
+    return () => { on = false; };
+  }, []);
+
+  const products = useMemo(() => (catalog?.products || []).filter((p) => firstVar(p)), [catalog]);
+  const cards = useMemo(() => {
+    if (!cfg || cfg.enabled === false) return [];
+    const list = cfg.fallback ? FALLBACK_CARDS : cfg.cards || [];
+    return list.filter((c) => c.enabled !== false);
+  }, [cfg]);
+
+  if (!cfg || cfg.enabled === false || !products.length || !cards.length) return null;
+
+  const pick = (tab) => {
+    let out = [];
+    if (tab.source === 'deals') out = [...products].sort((a, b) => bestOff(b) - bestOff(a));
+    else if (tab.source === 'under') { const max = Number(tab.value) || 199; out = products.filter((p) => firstVar(p).price <= max).sort((a, b) => firstVar(a).price - firstVar(b).price); }
+    else if (tab.source === 'category') { const c = String(tab.value || '').toLowerCase(); out = products.filter((p) => String(p.categoryName || '').toLowerCase() === c); }
+    else if (tab.source === 'specials') out = (specials || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
+    else out = (tab.products || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
+    const seen = new Set();
+    return out.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 4);
+  };
+
+  const ob = cfg.offerBar;
+  return (
+    <section className="hsr" aria-label="Shop">
+      <style>{CSS}</style>
+      {ob?.enabled && ob.text && <OfferBar bar={ob} />}
+      <div className="hsr-wrap">
+        {(cfg.heading || cfg.fallback) && (
+          <div className="hsr-head">
+            <div>
+              <span className="hsr-eyebrow">SHOP NOW</span>
+              <h2>{cfg.heading || "Shop Amma's kitchen"}</h2>
+              {(cfg.subheading || cfg.fallback) && <p>{cfg.subheading || 'Small batches, made fresh and packed the week you order.'}</p>}
+            </div>
+            <Link href="/products" className="hsr-all">See all products →</Link>
+          </div>
+        )}
+        <Rail>
+          {cards.map((c) => {
+            const t = THEME[c.theme] || THEME.cream;
+            if (c.kind === 'feature') return <FeatureCard key={c.id} c={c} t={t} web={web} products={products} />;
+            if (c.kind === 'categories') return <TileCard key={c.id} c={c} t={t} tiles={c.tiles?.length ? c.tiles : autoCats(products, web)} />;
+            if (c.kind === 'gifts') return <TileCard key={c.id} c={c} t={t} grid tiles={c.tiles?.length ? c.tiles : autoGifts(web)} />;
+            return <ProductCard key={c.id} c={c} t={t} pick={pick} web={web} cart={shop.cart} />;
+          })}
+        </Rail>
+      </div>
+    </section>
+  );
+}
+
+const FALLBACK_CARDS = [
+  { id: 'range', kind: 'categories', title: "Explore Amma's range", badge: 'Shop by category', theme: 'maroon', tiles: [] },
+  { id: 'deals', kind: 'products', title: 'Deals of the day', badge: 'Fresh savings', theme: 'cream', tabs: [{ label: 'Best savings', source: 'deals' }, { label: 'Under ₹199', source: 'under', value: '199' }, { label: 'Pickles', source: 'category', value: 'Pickles' }] },
+  { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's picks", source: 'specials' }, { label: 'Podis', source: 'category', value: 'Powders' }, { label: 'Sweets', source: 'category', value: 'Sweets' }] },
+  { id: 'snacks', kind: 'products', title: 'Tea-time snacks', badge: 'Crunchy & fresh', theme: 'green', tabs: [{ label: 'Snacks', source: 'category', value: 'Snacks' }, { label: 'Sweets', source: 'category', value: 'Sweets' }] },
+  { id: 'gifts', kind: 'gifts', title: 'The gift store', badge: 'Send a box of home', theme: 'maroon', tiles: [] },
+];
+
+function autoCats(products, web) {
+  const g = new Map();
+  for (const p of products) {
+    const k = p.categoryName || 'More';
+    const e = g.get(k) || { label: k, off: 0, first: p.name };
+    e.off = Math.max(e.off, bestOff(p));
+    g.set(k, e);
+  }
+  return [...g.values()].slice(0, 6).map((e) => ({ label: e.label, note: e.off ? `Upto ${e.off}% off` : 'Shop now', link: catHref(e.label), image: photoFor(web, e.first) }));
+}
+function autoGifts(web) {
+  return [
+    { label: "Amma's Combo Box", note: 'Pick your jars, save more', link: '/combo-box', image: photoFor(web, 'Gongura Pickle') },
+    { label: 'The Art of Pairing', note: 'Two jars made for each other', link: '/pairing', image: photoFor(web, 'Kandi Podi') },
+    { label: 'Offers & coupons', note: 'Codes you can use today', link: '/offers', image: photoFor(web, 'Tomato Pickle') },
+    { label: 'All products', note: 'The full pantry', link: '/products', image: photoFor(web, 'Ariselu') },
+  ];
+}
+
+function Rail({ children }) {
+  const ref = useRef(null);
+  const [edge, setEdge] = useState({ l: false, r: true });
+  const upd = () => { const el = ref.current; if (el) setEdge({ l: el.scrollLeft > 8, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 8 }); };
+  useEffect(() => { upd(); window.addEventListener('resize', upd); return () => window.removeEventListener('resize', upd); }, []);
+  const go = (d) => ref.current?.scrollBy({ left: d * (ref.current.clientWidth * 0.8), behavior: 'smooth' });
+  return (
+    <div className="hsr-railbox">
+      {edge.l && <button className="hsr-arrow l" onClick={() => go(-1)} aria-label="Scroll left">‹</button>}
+      <div className="hsr-rail" ref={ref} onScroll={upd}>{children}</div>
+      {edge.r && <button className="hsr-arrow r" onClick={() => go(1)} aria-label="Scroll right">›</button>}
+    </div>
+  );
+}
+
+function CardHead({ c, t }) {
+  return (
+    <div className="hsr-chead" style={{ background: t.head, color: t.ink }}>
+      <span className="hsr-glow" />
+      {c.badge && <span className="hsr-badge" style={{ background: t.accent, color: t.ink === '#fff' ? '#3b1408' : '#fff' }}>{c.badge}</span>}
+      <h3>{c.title}</h3>
+    </div>
+  );
+}
+
+function ProductCard({ c, t, pick, web, cart }) {
+  const tabs = (c.tabs || []).filter((x) => x.label);
+  const lists = tabs.map(pick);
+  const first = Math.max(0, lists.findIndex((l) => l.length));
+  const [i, setI] = useState(first);
+  const idx = lists[i]?.length ? i : first;
+  const items = lists[idx] || [];
+  if (!items.length) return null;
+  const link = tabs[idx]?.source === 'category' ? catHref(tabs[idx].value) : '/products';
+  return (
+    <article className="hsr-card" style={{ background: t.body }}>
+      <CardHead c={c} t={t} />
+      {tabs.length > 1 && (
+        <div className="hsr-tabs">
+          {tabs.map((x, k) => lists[k].length ? (
+            <button key={k} onClick={() => setI(k)} className={k === idx ? 'on' : ''} style={k === idx ? { background: '#8b2a1c', borderColor: '#8b2a1c' } : undefined}>{x.label}</button>
+          ) : null)}
+        </div>
+      )}
+      <ul className="hsr-list">
+        {items.map((p) => <Row key={p.name} p={p} web={web} cart={cart} />)}
+      </ul>
+      <Link href={link} className="hsr-see">See all ››</Link>
+    </article>
+  );
+}
+
+function Row({ p, web, cart }) {
+  const vs = (p.variants || []).filter((v) => v.price > 0);
+  const [open, setOpen] = useState(false);
+  const v0 = firstVar(p);
+  const item = (v) => ({ name: p.name, weight: v.label, price: v.price, image: photoFor(web, p.name, p.image), category: p.categoryName || '' });
+  const inCart = vs.map((v) => cart.find((x) => lineKey(x) === lineKey(item(v)))).filter(Boolean);
+  const qty = inCart.reduce((s, x) => s + x.qty, 0);
+  const one = vs.filter((v) => v.inStock).length <= 1;
+  const off = offPct(v0);
+  const href = productHref(p);
+  return (
+    <li className="hsr-row">
+      <Link href={href} className="hsr-img">
+        <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        {off > 0 && <span className="hsr-off">{off}% OFF</span>}
+      </Link>
+      <div className="hsr-info">
+        <Link href={href} className="hsr-name">{p.name}</Link>
+        <div className="hsr-price"><b>{rupees(v0.price)}</b>{v0.mrp > v0.price && <s>{rupees(v0.mrp)}</s>}<span>{v0.label}</span></div>
+        {open && !one && (
+          <div className="hsr-sizes">
+            {vs.map((v) => (
+              <button key={v.label} disabled={!v.inStock} onClick={() => { addToCart(item(v)); setOpen(false); }}>
+                {v.label} · {rupees(v.price)}{!v.inStock && ' · sold out'}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="hsr-act">
+        {one && inCart[0] ? (
+          <div className="hsr-step">
+            <button onClick={() => setQty(lineKey(inCart[0]), inCart[0].qty - 1)} aria-label="Less">−</button>
+            <span>{inCart[0].qty}</span>
+            <button onClick={() => setQty(lineKey(inCart[0]), inCart[0].qty + 1)} aria-label="More">+</button>
+          </div>
+        ) : (
+          <button className="hsr-add" onClick={() => (one ? addToCart(item(v0)) : setOpen((o) => !o))}>
+            ADD{qty > 0 && <i>{qty}</i>}
+          </button>
+        )}
+        {!one && <small>{vs.length} options</small>}
+      </div>
+    </li>
+  );
+}
+
+function TileCard({ c, t, tiles, grid }) {
+  if (!tiles.length) return null;
+  return (
+    <article className="hsr-card" style={{ background: t.body }}>
+      <CardHead c={c} t={t} />
+      <div className={grid ? 'hsr-tiles g2' : 'hsr-tiles'}>
+        {tiles.map((x, k) => (
+          <Link key={k} href={x.link || '/products'} className="hsr-tile">
+            <span className="hsr-tl">{x.label}</span>
+            <span className="hsr-ti"><img src={x.image || FALLBACK_IMG} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} /></span>
+            {x.note && <span className="hsr-tn">{x.note}</span>}
+          </Link>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function FeatureCard({ c, t, web, products }) {
+  const img = c.image || photoFor(web, (products[0] || {}).name) || FALLBACK_IMG;
+  const vref = useRef(null);
+  useEffect(() => {
+    const v = vref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [c.video]);
+  return (
+    <Link href={c.link || '/products'} className="hsr-card hsr-feature" style={{ background: t.head }}>
+      {c.video ? (
+        <video ref={vref} src={c.video} poster={c.image || undefined} muted loop playsInline preload="metadata" />
+      ) : (
+        <img src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+      )}
+      <span className="hsr-fshade" />
+      <span className="hsr-ftext" style={{ color: '#fff' }}>
+        {c.badge && <span className="hsr-badge" style={{ background: t.accent === '#5a1a12' ? '#F5A623' : t.accent, color: '#3b1408' }}>{c.badge}</span>}
+        <b>{c.title}</b>
+        {c.cta && <span className="hsr-cta">{c.cta} →</span>}
+      </span>
+    </Link>
+  );
+}
+
+function OfferBar({ bar }) {
+  const end = bar.endsAt ? Date.parse(bar.endsAt) : 0;
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { if (!end) return; const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, [end]);
+  const left = end ? end - now : 1;
+  if (left <= 0) return null;
+  const s = Math.floor(left / 1000);
+  const d = Math.floor(s / 86400);
+  const p = (n) => String(n).padStart(2, '0');
+  const clock = `${d ? d + 'd ' : ''}${p(Math.floor((s % 86400) / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+  const inner = (
+    <>
+      <span>🔥 {bar.text}</span>
+      {end > 0 && <span className="hsr-clock"><small>Ends in</small><b suppressHydrationWarning>{clock}</b></span>}
+    </>
+  );
+  return bar.link ? <Link href={bar.link} className="hsr-bar">{inner}</Link> : <div className="hsr-bar">{inner}</div>;
+}
+
+const CSS = `
+.hsr{background:linear-gradient(180deg,#fdf3e3 0%,#fff9f0 100%);padding:0 0 clamp(40px,6vw,72px);font-family:"Inter",system-ui,sans-serif;position:relative;z-index:2}
+.hsr-bar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;background:#1f3d2b;color:#fff;padding:10px 16px;font-weight:700;font-size:15px;text-decoration:none}
+.hsr-clock{display:inline-flex;align-items:center;gap:8px}.hsr-clock small{opacity:.85;font-weight:600}
+.hsr-clock b{background:#e53935;padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.hsr-wrap{max-width:1400px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(14px,3vw,32px) 0}
+.hsr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.hsr-eyebrow{color:#c4603a;font-weight:900;letter-spacing:.2em;font-size:12px}
+.hsr-head h2{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(30px,4.4vw,52px);line-height:1;margin:6px 0 6px;color:#3b1408;text-transform:uppercase;letter-spacing:.01em}
+.hsr-head p{margin:0;color:#7a4a35;font-size:15px}
+.hsr-all{font-weight:800;color:#8b2a1c;text-decoration:none;border:2px solid #8b2a1c;border-radius:999px;padding:9px 18px;white-space:nowrap;transition:.2s}
+.hsr-all:hover{background:#8b2a1c;color:#fff}
+.hsr-railbox{position:relative}
+.hsr-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hsr-rail::-webkit-scrollbar{display:none}
+.hsr-arrow{position:absolute;top:44%;z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#3b1408;font-size:28px;line-height:1;box-shadow:0 6px 20px rgba(59,20,8,.22);cursor:pointer;transition:transform .2s}
+.hsr-arrow:hover{transform:scale(1.08)}.hsr-arrow.l{left:-10px}.hsr-arrow.r{right:-10px}
+.hsr-card{flex:0 0 clamp(300px,27vw,380px);scroll-snap-align:start;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(90,26,18,.10);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease;animation:hsrIn .5s ease both}
+.hsr-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(90,26,18,.16)}
+@keyframes hsrIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hsr-chead{position:relative;padding:18px 20px 16px;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end}
+.hsr-glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hsr-chead h3{margin:6px 0 0;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
+.hsr-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;position:relative}
+.hsr-tabs{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.hsr-tabs::-webkit-scrollbar{display:none}
+.hsr-tabs button{flex:0 0 auto;border:1.5px solid #8b2a1c;color:#8b2a1c;background:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+.hsr-tabs button.on{color:#fff}
+.hsr-list{list-style:none;margin:0;padding:6px 14px;flex:1}
+.hsr-row{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(139,42,28,.15)}
+.hsr-row:last-child{border-bottom:0}
+.hsr-img{position:relative;width:78px;height:78px;border-radius:14px;overflow:hidden;background:#f6e8d4;display:block}
+.hsr-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hsr-row:hover .hsr-img img{transform:scale(1.07)}
+.hsr-off{position:absolute;left:0;top:0;background:#c62828;color:#fff;font-size:10px;font-weight:900;padding:3px 6px;border-bottom-right-radius:8px}
+.hsr-info{min-width:0}
+.hsr-name{display:block;color:#2b1308;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hsr-name:hover{color:#8b2a1c}
+.hsr-price{display:flex;align-items:baseline;gap:6px;margin-top:4px;flex-wrap:wrap}
+.hsr-price b{font-size:16px;color:#2b1308}.hsr-price s{color:#9a8579;font-size:12px}.hsr-price span{font-size:11px;color:#8a6a5a;background:#f6e8d4;padding:1px 6px;border-radius:6px}
+.hsr-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hsr-sizes button{border:1px solid #c4603a;background:#fff;color:#8b2a1c;font-size:12px;font-weight:700;border-radius:8px;padding:5px 8px;cursor:pointer}
+.hsr-sizes button:hover:not(:disabled){background:#c4603a;color:#fff}.hsr-sizes button:disabled{opacity:.45;cursor:not-allowed}
+.hsr-act{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hsr-act small{font-size:10px;color:#8a6a5a}
+.hsr-add{position:relative;min-width:76px;border:2px solid #1f5a3d;color:#1f5a3d;background:#fff;border-radius:10px;padding:7px 12px;font-weight:900;font-size:13px;letter-spacing:.04em;cursor:pointer;transition:.2s}
+.hsr-add:hover{background:#1f5a3d;color:#fff}
+.hsr-add i{position:absolute;top:-8px;right:-8px;background:#1f5a3d;color:#fff;font-style:normal;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.hsr-step{display:flex;align-items:center;background:#1f5a3d;border-radius:10px;overflow:hidden;min-width:76px}
+.hsr-step button{border:0;background:transparent;color:#fff;width:26px;height:34px;font-size:18px;font-weight:800;cursor:pointer}
+.hsr-step span{color:#fff;font-weight:800;min-width:22px;text-align:center}
+.hsr-see{display:block;text-align:center;padding:12px 0 16px;color:#8b2a1c;font-weight:800;text-decoration:none}
+.hsr-see:hover{text-decoration:underline}
+.hsr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.hsr-tiles.g2{grid-template-columns:repeat(2,1fr)}
+.hsr-tile{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#fde9cf,#f8d9b0);text-decoration:none;transition:transform .2s}
+.hsr-tile:hover{transform:translateY(-3px)}
+.hsr-tl{padding:8px 8px 4px;text-align:center;color:#8b2a1c;font-weight:800;font-size:13px;line-height:1.15;min-height:36px;display:grid;place-items:center}
+.hsr-ti{aspect-ratio:1/1;overflow:hidden;display:block}
+.hsr-ti img{width:100%;height:100%;object-fit:cover}
+.hsr-tn{background:#8b2a1c;color:#fff;text-align:center;font-size:11px;font-weight:800;padding:6px 4px}
+.hsr-feature{position:relative;min-height:520px;justify-content:flex-end}
+.hsr-feature img,.hsr-feature video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hsr-feature:hover img,.hsr-feature:hover video{transform:scale(1.04)}
+.hsr-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,10,4,.78) 100%)}
+.hsr-ftext{position:relative;padding:22px;display:flex;flex-direction:column;gap:8px}
+.hsr-ftext b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:34px;line-height:1;text-transform:uppercase}
+.hsr-cta{align-self:flex-start;background:#F5A623;color:#3b1408;font-weight:900;padding:9px 16px;border-radius:999px;font-size:14px}
+@media (max-width:768px){
+  .hsr-card{flex-basis:86vw}
+  .hsr-arrow{display:none}
+  .hsr-feature{min-height:440px}
+  .hsr-all{padding:7px 14px;font-size:14px}
+  .hsr-bar{font-size:13px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.hsr-card{animation:none}.hsr-card,.hsr-img img,.hsr-feature img,.hsr-feature video{transition:none}}
+`;
