@@ -351,7 +351,17 @@ export default function ProductView({ slug }) {
   );
 }
 
-// "Amma recommends this too!" — full product cards with saving, size, price and ADD / options
+// "Amma recommends" — same flower-bowl look as the Products page, big heading like the reference
+const REC_FLOWER = ['#B5401F', '#2E6930', '#8B261C', '#D9661E', '#A8326E', '#C8941A'];
+function RecFlower({ color }) {
+  return (
+    <svg viewBox="0 0 200 200" className="pv-rf" aria-hidden="true" style={{ '--rf': color }}>
+      {Array.from({ length: 12 }).map((_, k) => <ellipse key={k} cx="100" cy="36" rx="23" ry="42" transform={`rotate(${k * 30} 100 100)`} />)}
+      <circle cx="100" cy="100" r="64" />
+      <circle cx="100" cy="100" r="86" fill="none" className="pv-rf-dash" />
+    </svg>
+  );
+}
 function Recommends({ items, catalog, cart, list }) {
   const [opt, setOpt] = useState(null);
   const rows = items.map((p) => {
@@ -361,49 +371,53 @@ function Recommends({ items, catalog, cart, list }) {
   }).filter((r) => r.v0);
   if (!rows.length) return null;
   const itemOf = (r) => (x) => ({ name: r.sp?.name || r.p.name, weight: x.label, price: x.price, category: r.sp?.categoryName || r.p.category || '', image: photoFor(list, r.p.name, r.p.img) });
-  const scroll = (d) => document.getElementById('pv-rec')?.scrollBy({ left: d * 300, behavior: 'smooth' });
+  const scroll = (d) => document.getElementById('pv-rec')?.scrollBy({ left: d * 340, behavior: 'smooth' });
+  const cat = rows[0]?.p?.category;
   return (
-    <section className="pv-section">
-      <div className="pv-rec-head">
-        <h2 className="pv-h2" style={{ margin: 0 }}>Amma recommends this too!</h2>
-        <div className="pv-rec-nav">
-          <button type="button" onClick={() => scroll(-1)} aria-label="Scroll left"><ChevronLeft size={18} /></button>
-          <button type="button" onClick={() => scroll(1)} aria-label="Scroll right"><ChevronRight size={18} /></button>
-        </div>
+    <section className="pv-section pv-recs">
+      <h2 className="pv-big">Amma recommends</h2>
+      <div className="pv-recs-top">
+        <Link href={cat ? `/products?category=${encodeURIComponent(cat)}#shop` : '/products#shop'} className="pv-blackbtn">View more products <span aria-hidden>›</span></Link>
       </div>
-      <div className="pv-rec" id="pv-rec">
-        {rows.map((r) => {
-          const { p, vs, v0 } = r;
-          const off = v0.mrp > v0.price ? Math.round((1 - v0.price / v0.mrp) * 100) : 0;
-          const one = vs.filter((x) => x.inStock !== false).length <= 1;
-          const it = itemOf(r)(v0);
-          const line = cart.find((x) => lineKey(x) === lineKey(it));
-          const multiQty = cart.filter((x) => vs.some((y) => lineKey(x) === lineKey(itemOf(r)(y)))).reduce((s2, x) => s2 + x.qty, 0);
-          return (
-            <article key={p.name} className="pv-rc">
-              <Link href={productHref(p)} className="pv-rc-img">
-                <img src={photoFor(list, p.name, p.img)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
-                {off > 0 && <span>{off}% OFF</span>}
-              </Link>
-              <Link href={productHref(p)} className="pv-rc-name">{p.name}</Link>
-              <div className="pv-rc-size">{v0.label}{vs.length > 1 ? ` · ${vs.length} sizes` : ''}</div>
-              <div className="pv-rc-buy">
-                <div className="pv-rc-price">{v0.mrp > v0.price && <s>{rupees(v0.mrp)}</s>}<b>{rupees(v0.price)}</b></div>
-                {one && line ? (
-                  <div className="pv-rc-step">
-                    <button type="button" onClick={() => setQty(lineKey(line), line.qty - 1)} aria-label="Less">−</button>
-                    <span>{line.qty}</span>
-                    <button type="button" onClick={() => setQty(lineKey(line), line.qty + 1)} aria-label="More">+</button>
-                  </div>
-                ) : (
-                  <button type="button" className="pv-rc-add" onClick={() => (one ? addToCart(it) : setOpt(r))}>
-                    ADD{!one && <small>{vs.length} options</small>}{multiQty > 0 && !one && <i>{multiQty}</i>}
-                  </button>
-                )}
-              </div>
-            </article>
-          );
-        })}
+      <div className="pv-recs-wrap">
+        <button type="button" className="pv-recs-arrow l" onClick={() => scroll(-1)} aria-label="Scroll left"><ChevronLeft size={20} /></button>
+        <div className="pv-rec" id="pv-rec">
+          {rows.map((r, idx) => {
+            const { p, sp, vs, v0 } = r;
+            const off = v0.mrp > v0.price ? Math.round((1 - v0.price / v0.mrp) * 100) : 0;
+            const one = vs.filter((x) => x.inStock !== false).length <= 1;
+            const it = itemOf(r)(v0);
+            const line = cart.find((x) => lineKey(x) === lineKey(it));
+            const multiQty = cart.filter((x) => vs.some((y) => lineKey(x) === lineKey(itemOf(r)(y)))).reduce((s2, x) => s2 + x.qty, 0);
+            const feats = (sp?.features || []).slice(0, 3);
+            return (
+              <article key={p.name} className="pv-rc">
+                <Link href={productHref(p)} className="pv-rc-img">
+                  <RecFlower color={REC_FLOWER[idx % REC_FLOWER.length]} />
+                  <img src={photoFor(list, p.name, p.img)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+                  {off > 0 && <span>{off}% OFF</span>}
+                </Link>
+                <Link href={productHref(p)} className="pv-rc-name">{p.name}</Link>
+                {feats.length > 0 && <ul className="pv-rc-ticks">{feats.map((f) => <li key={f}><i aria-hidden>✓</i>{f}</li>)}</ul>}
+                <div className="pv-rc-buy">
+                  <div className="pv-rc-price"><b>{rupees(v0.price)}</b>{v0.mrp > v0.price && <s>{rupees(v0.mrp)}</s>}<small>{v0.label}</small></div>
+                  {one && line ? (
+                    <div className="pv-rc-step">
+                      <button type="button" onClick={() => setQty(lineKey(line), line.qty - 1)} aria-label="Less">−</button>
+                      <span>{line.qty}</span>
+                      <button type="button" onClick={() => setQty(lineKey(line), line.qty + 1)} aria-label="More">+</button>
+                    </div>
+                  ) : (
+                    <button type="button" className="pv-rc-add" onClick={() => (one ? addToCart(it) : setOpt(r))}>
+                      ADD{!one && <small>{vs.length} options</small>}{multiQty > 0 && !one && <i>{multiQty}</i>}
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <button type="button" className="pv-recs-arrow r" onClick={() => scroll(1)} aria-label="Scroll right"><ChevronRight size={20} /></button>
       </div>
       {opt && <OptionsModal p={{ name: opt.p.name, image: photoFor(list, opt.p.name, opt.p.img) }} vs={opt.vs.map((x) => ({ ...x, inStock: x.inStock !== false }))} item={itemOf(opt)} cart={cart} web={list} onClose={() => setOpt(null)} />}
     </section>
@@ -762,24 +776,39 @@ const css = `
 .pv-asks a{flex:0 0 auto;font:700 .84rem ${font};color:var(--rich-brown);text-decoration:none;border:1.5px solid #E7C27A;background:#FFF8EA;border-radius:12px;padding:.55rem .9rem;transition:background .2s}
 .pv-asks a::before{content:'💬 ';}
 .pv-asks a:hover{background:#F8E6C2}
-.pv-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
-.pv-rec-nav{display:flex;gap:8px}.pv-rec-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(139,94,60,.2);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--rich-brown)}
-.pv-rec{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+.pv-big{text-align:center;font-family:'Archivo Black','Oswald',system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,7.5vw,6.4rem);line-height:.9;letter-spacing:-.04em;color:#000;margin:0 0 1.4rem}
+.pv-recs-top{display:flex;justify-content:center;margin-bottom:clamp(1.6rem,4vw,3rem)}
+.pv-blackbtn{display:inline-flex;align-items:center;gap:.7rem;background:#1c1512;color:#fff;font:800 1rem ${font};letter-spacing:-.02em;padding:.95rem 1.4rem;border-radius:12px;text-decoration:none;transition:transform .15s}
+.pv-blackbtn span{width:26px;height:26px;border-radius:7px;background:#fff;color:#1c1512;display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.pv-blackbtn:hover{transform:translateY(-2px)}
+.pv-recs-wrap{position:relative}
+.pv-recs-arrow{position:absolute;top:30%;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;color:#1c1512}
+.pv-recs-arrow.l{left:-10px}.pv-recs-arrow.r{right:-10px}
+.pv-rec{display:flex;gap:clamp(12px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
 .pv-rec::-webkit-scrollbar{display:none}
-.pv-rc{flex:0 0 clamp(210px,22%,250px);scroll-snap-align:start;background:#fff;border:1px solid rgba(139,94,60,.12);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
-.pv-rc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(61,31,10,.45)}
-.pv-rc-img{position:relative;aspect-ratio:1/1;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFF8EA,#F3E1BC);display:grid;place-items:center;overflow:hidden}
-.pv-rc-img img{width:82%;height:82%;object-fit:contain;transition:transform .35s}.pv-rc:hover .pv-rc-img img{transform:scale(1.06)}
-.pv-rc-img span{position:absolute;top:10px;left:10px;background:#c62828;color:#fff;font:900 .7rem ${font};padding:.25rem .55rem;border-radius:999px}
-.pv-rc-name{font-family:'Playfair Display',serif;font-weight:800;color:var(--rich-brown);font-size:1.05rem;text-decoration:none;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
-.pv-rc-size{font:600 .78rem ${font};color:var(--aged-wood);border:1px solid #EBD9BF;border-radius:8px;padding:.35rem .6rem}
-.pv-rc-buy{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:4px}
-.pv-rc-price{display:flex;flex-direction:column;font-family:${font}}.pv-rc-price s{font-size:.75rem;color:#a8968a}.pv-rc-price b{font-size:1.1rem;color:#1c0d05}
-.pv-rc-add{position:relative;min-width:84px;border:2px solid #1f5a3d;color:#1f5a3d;background:#fff;border-radius:10px;padding:.4rem .6rem;font:900 .85rem ${font};cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;transition:.2s}
-.pv-rc-add small{font:600 .62rem ${font}}.pv-rc-add:hover{background:#1f5a3d;color:#fff}
+.pv-rc{flex:0 0 calc((100% - 56px) / 3);min-width:250px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem}
+.pv-rc-img{position:relative;width:100%;aspect-ratio:1/1;display:grid;place-items:center}
+.pv-rf{position:absolute;inset:4%;width:92%;height:92%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pv-rf ellipse,.pv-rf circle{fill:#EFE4D3;transition:fill .45s}
+.pv-rf .pv-rf-dash{fill:none!important;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-dasharray:6 10;opacity:0;transition:opacity .4s}
+.pv-rc:hover .pv-rf{transform:rotate(30deg)}
+.pv-rc:hover .pv-rf ellipse,.pv-rc:hover .pv-rf circle{fill:var(--rf)}
+.pv-rc:hover .pv-rf-dash{opacity:1}
+.pv-rc-img img{position:relative;width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(61,31,10,.28));transition:transform .4s}
+.pv-rc:hover .pv-rc-img img{transform:scale(1.06) translateY(-4px)}
+.pv-rc-img span{position:absolute;top:8%;right:8%;background:#c62828;color:#fff;font:900 .72rem ${font};padding:.3rem .6rem;border-radius:999px}
+.pv-rc-name{font-family:'Archivo Black','Oswald',system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:.95;letter-spacing:-.035em;color:#000;text-decoration:none;margin-top:.4rem}
+.pv-rc-ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding:0;margin:0}
+.pv-rc-ticks li{display:flex;align-items:center;gap:.4rem;font:800 clamp(.95rem,1.3vw,1.15rem) ${font};letter-spacing:-.02em;color:#111}
+.pv-rc-ticks i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#E8590C;color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.pv-rc-buy{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.3rem}
+.pv-rc-price{display:flex;align-items:baseline;gap:.4rem;font-family:${font}}.pv-rc-price b{font-size:1.3rem;color:#000}.pv-rc-price s{font-size:.85rem;color:#9a8a7d}.pv-rc-price small{font-size:.78rem;color:#7a6457}
+.pv-rc-add{position:relative;min-width:92px;border:2px solid #1c1512;color:#1c1512;background:#fff;border-radius:12px;padding:.45rem .8rem;font:900 .9rem ${font};cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;transition:.2s}
+.pv-rc-add small{font:600 .62rem ${font}}.pv-rc-add:hover{background:#1c1512;color:#fff}
 .pv-rc-add i{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#c62828;color:#fff;font:800 .68rem ${font};font-style:normal;display:grid;place-items:center;border:2px solid #fff}
-.pv-rc-step{display:flex;align-items:center;background:#1f5a3d;border-radius:10px;overflow:hidden;min-width:84px;justify-content:space-between}
-.pv-rc-step button{border:0;background:transparent;color:#fff;width:28px;height:36px;font-size:1.1rem;font-weight:800;cursor:pointer}.pv-rc-step span{color:#fff;font-weight:800}
+.pv-rc-step{display:flex;align-items:center;background:#1c1512;border-radius:12px;overflow:hidden;min-width:92px;justify-content:space-between}
+.pv-rc-step button{border:0;background:transparent;color:#fff;width:30px;height:40px;font-size:1.1rem;font-weight:800;cursor:pointer}
+.pv-rc-step span{color:#fff;font-weight:800}
 .pv-thumb{width:72px;height:72px;border-radius:14px;border:2px solid transparent;background:#FBF1DC;padding:6px;cursor:pointer;flex-shrink:0}
 .pv-thumb.on{border-color:var(--terracotta)}.pv-thumb img{width:100%;height:100%;object-fit:contain}
 .pv-eyebrow{font:800 .74rem ${font};letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta)}
@@ -889,7 +918,7 @@ const css = `
 @keyframes pvsk{to{background-position:-200% 0}}
 @keyframes pvspin{to{transform:rotate(360deg)}}
 @media (max-width:860px){
- .pv-grid{grid-template-columns:1fr}.pv-gallery{position:static}.pv-gal{grid-template-columns:1fr}.pv-thumbs{flex-direction:row;order:2;max-height:none;overflow-x:auto}.pv-rc{flex-basis:62%}.pv-arrow{width:38px;height:38px}
+ .pv-grid{grid-template-columns:1fr}.pv-gallery{position:static}.pv-gal{grid-template-columns:1fr}.pv-thumbs{flex-direction:row;order:2;max-height:none;overflow-x:auto}.pv-rc{flex-basis:80%}.pv-recs-arrow{display:none}.pv-arrow{width:38px;height:38px}
  .pv-rv-grid{grid-template-columns:1fr}.pv-rv-sum{position:static}.pv-rv-row{grid-template-columns:1fr}
  .pv-trust{grid-template-columns:1fr}
  .pv-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;box-shadow:0 -10px 30px rgba(61,31,10,.12)}
