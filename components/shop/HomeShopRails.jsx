@@ -147,7 +147,8 @@ export default function HomeShopRails({ top = false }) {
 
 const FALLBACK_CARDS = [
   { id: 'range', kind: 'categories', title: "Explore Amma's range", badge: 'Shop by category', theme: 'maroon', tiles: [] },
-  { id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Most loved', source: 'loved' }, { label: 'Best savings', source: 'deals' }] },
+  { id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Best savings', source: 'deals' }] },
+  { id: 'loved', kind: 'products', title: 'Most loved', badge: 'The love chart', theme: 'maroon', tabs: [{ label: 'Most loved', source: 'loved' }] },
   { id: 'feature', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
   { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
   { id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
@@ -189,6 +190,13 @@ function Rail({ children }) {
 }
 
 function CardHead({ c, t }) {
+  if (c.image) {
+    return (
+      <div className="hsr-banner" style={{ background: t.head }}>
+        <img src={c.image} alt={c.title || ''} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+      </div>
+    );
+  }
   return (
     <div className="hsr-chead" style={{ background: t.head, color: t.ink }}>
       <span className="hsr-glow" />
@@ -589,6 +597,7 @@ const CSS = `
 .hsr-top{padding-top:124px}
 .hsr-img img.half{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}.hsr-img img.half.b{left:auto;right:0;border-left:2px solid #fff}
 .hss-pic img.hss-pair{width:54%;height:54%;top:24%}.hss-pic img.hss-pair.a{left:6%}.hss-pic img.hss-pair.b{left:40%;top:30%}
+.hsr-banner{aspect-ratio:5/1;min-height:64px;overflow:hidden;flex:0 0 auto}.hsr-banner img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
 @media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
 @media (max-width:768px){
