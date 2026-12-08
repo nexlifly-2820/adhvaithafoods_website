@@ -85,8 +85,7 @@ export default function HomeShopRails({ top = false }) {
         {(cfg.heading || cfg.fallback) && (
           <div className="hsr-head">
             <div>
-              <span className="hsr-eyebrow">SHOP NOW</span>
-              <h2>{cfg.heading || "Shop Amma's kitchen"}</h2>
+                            <h2>{cfg.heading || "Shop Amma's kitchen"}</h2>
               {(cfg.subheading || cfg.fallback) && <p>{cfg.subheading || 'Small batches, made fresh and packed the week you order.'}</p>}
             </div>
             <Link href="/products" className="hsr-all">See all products →</Link>
@@ -163,7 +162,7 @@ function CardHead({ c, t }) {
 
 function ProductCard({ c, t, pick, web, cart }) {
   const tabs = (c.tabs || []).filter((x) => x.label);
-  const lists = tabs.map(pick);
+  const lists = tabs.map((tb) => pick(tb, 4));
   const first = Math.max(0, lists.findIndex((l) => l.length));
   const [i, setI] = useState(first);
   const idx = lists[i]?.length ? i : first;
@@ -436,7 +435,7 @@ const CSS = `
 .hsr-bar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;background:#1f3d2b;color:#fff;padding:10px 16px;font-weight:700;font-size:15px;text-decoration:none}
 .hsr-clock{display:inline-flex;align-items:center;gap:8px}.hsr-clock small{opacity:.85;font-weight:600}
 .hsr-clock b{background:#e53935;padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.hsr-wrap{max-width:1400px;margin:0 auto;padding:clamp(14px,2vw,24px) clamp(14px,3vw,32px) 0}
+.hsr-wrap{max-width:1400px;margin:0 auto;padding:10px clamp(14px,3vw,32px) 0}
 .hsr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .hsr-eyebrow{color:#c4603a;font-weight:900;letter-spacing:.2em;font-size:12px}
 .hsr-head h2{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(24px,2.6vw,36px);line-height:1;margin:4px 0 4px;color:#3b1408;text-transform:uppercase;letter-spacing:.01em}
@@ -451,7 +450,7 @@ const CSS = `
 .hsr-card{flex:0 0 calc((100% - 54px) / 4);min-width:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(90,26,18,.10);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease;animation:hsrIn .5s ease both}
 .hsr-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(90,26,18,.16)}
 @keyframes hsrIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hsr-chead{position:relative;padding:14px 18px 12px;overflow:hidden;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end}
+.hsr-chead{position:relative;padding:10px 16px 10px;overflow:hidden;min-height:64px;display:flex;flex-direction:column;justify-content:flex-end}
 .hsr-glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
 .hsr-chead h3{color:inherit;margin:6px 0 0;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(20px,1.7vw,25px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
 .hsr-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;position:relative}
@@ -459,10 +458,10 @@ const CSS = `
 .hsr-tabs::-webkit-scrollbar{display:none}
 .hsr-tabs button{flex:0 0 auto;border:1.5px solid #8b2a1c;color:#8b2a1c;background:#fff;border-radius:10px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer;transition:.2s}
 .hsr-tabs button.on{color:#fff}
-.hsr-list{list-style:none;margin:0;padding:6px 14px;flex:1}
-.hsr-row{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(139,42,28,.15)}
+.hsr-list{list-style:none;margin:0;padding:4px 14px;flex:1}
+.hsr-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed rgba(139,42,28,.15)}
 .hsr-row:last-child{border-bottom:0}
-.hsr-img{position:relative;width:60px;height:60px;border-radius:12px;overflow:hidden;background:#f6e8d4;display:block}
+.hsr-img{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#f6e8d4;display:block}
 .hsr-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .hsr-row:hover .hsr-img img{transform:scale(1.07)}
 .hsr-off{position:absolute;left:0;top:0;background:#c62828;color:#fff;font-size:10px;font-weight:900;padding:3px 6px;border-bottom-right-radius:8px}
@@ -486,13 +485,13 @@ const CSS = `
 .hsr-see:hover{text-decoration:underline}
 .hsr-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px;flex:1;align-content:start}
 .hsr-tiles.g2{grid-template-columns:repeat(2,1fr)}
-.hsr-tile{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#fde9cf,#f8d9b0);text-decoration:none;transition:transform .2s}
+.hsr-tile{display:flex;max-height:150px;flex-direction:column;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#fde9cf,#f8d9b0);text-decoration:none;transition:transform .2s}
 .hsr-tile:hover{transform:translateY(-3px)}
 .hsr-tl{padding:6px 6px 2px;text-align:center;color:#8b2a1c;font-weight:800;font-size:13px;line-height:1.15;min-height:28px;display:grid;place-items:center}
-.hsr-ti{aspect-ratio:4/3;overflow:hidden;display:block}
+.hsr-ti{flex:1;min-height:0;overflow:hidden;display:block}
 .hsr-ti img{width:100%;height:100%;object-fit:cover}
 .hsr-tn{background:#8b2a1c;color:#fff;text-align:center;font-size:11px;font-weight:800;padding:6px 4px}
-.hsr-feature{position:relative;min-height:440px;justify-content:flex-end}
+.hsr-feature{position:relative;min-height:380px;justify-content:flex-end}
 .hsr-feature>img,.hsr-feature>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .hsr-feature:hover>img,.hsr-feature:hover>video{transform:scale(1.04)}
 .hsr-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,10,4,.78) 100%)}
@@ -540,7 +539,7 @@ const CSS = `
 .hss-buy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid #f0dcc0;border-radius:14px}
 .hss-price{display:flex;align-items:baseline;gap:6px}.hss-price b{font-size:19px;color:#1c0d05}.hss-price s{font-size:13px;color:#9a8579}
 .hss-sold{font-size:12px;font-weight:800;color:#9a8579}
-.hsr-top{padding-top:120px}
+.hsr-top{padding-top:124px}
 @media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
 @media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
 @media (max-width:768px){
