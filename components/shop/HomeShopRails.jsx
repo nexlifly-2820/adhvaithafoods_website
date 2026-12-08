@@ -150,9 +150,11 @@ const FALLBACK_CARDS = [
   { image: '/images/home/bestsellers.jpg', id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Best savings', source: 'deals' }] },
   { image: '/images/home/poster.jpg', id: 'feature', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
   { image: '/images/home/loved.jpg', id: 'loved', kind: 'products', title: 'Most loved', badge: 'The love chart', theme: 'maroon', tabs: [{ label: 'Most loved', source: 'loved' }] },
+  { image: '/images/home/gongura.jpg', id: 'gongura', kind: 'feature', title: 'Gongura magic', badge: '', theme: 'green', link: '/products?q=gongura#shop', cta: 'Shop gongura' },
   { image: '/images/home/specials.jpg', id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
   { id: 'film', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
   { image: '/images/home/pairing.jpg', id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
+  { image: '/images/home/crunch.jpg', id: 'crunch', kind: 'feature', title: 'Crunch time', badge: '', theme: 'gold', link: '/products?category=Ready-to-eat%20savouries#shop', cta: 'Shop snacks' },
   { image: '/images/home/combo.jpg', id: 'combo', kind: 'products', title: "Amma's Combo Box", badge: 'Pick your jars, save more', theme: 'orange', tabs: [{ label: 'In the box', source: 'combo' }] },
 ];
 
