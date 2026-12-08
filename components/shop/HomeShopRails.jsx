@@ -37,12 +37,27 @@ function specialAsProduct(x) {
   };
 }
 
+
+// the cart line for a product / pairing couple
+function cartItem(p, v, web) {
+  const image = photoFor(web, p.name, p.image);
+  if (p.kind === 'pair') {
+    return { name: p.name, weight: v.label, price: v.price, category: 'Pairing', image: typeof window !== 'undefined' && image.startsWith('/') ? window.location.origin + image : image,
+      note: 'PAIR:' + JSON.stringify({ id: p.id, label: v.label, a: p.a.name, b: p.b.name }) };
+  }
+  return { name: p.name, weight: v.label, price: v.price, image, category: p.categoryName || '' };
+}
+
 let railsCache = null;
 let specialsCache = null;
+let sectionsCache = null;
+let bundlesCache = null;
 
 export default function HomeShopRails({ top = false }) {
   const [cfg, setCfg] = useState(railsCache);
   const [specials, setSpecials] = useState(specialsCache);
+  const [sections, setSections] = useState(sectionsCache);
+  const [bundles, setBundles] = useState(bundlesCache);
   const shop = useShop();
   const web = useWebProducts();
   const catalog = shop.catalog;
@@ -52,6 +67,8 @@ export default function HomeShopRails({ top = false }) {
     let on = true;
     if (!railsCache) api('shop/home-rails').then(({ ok, data }) => { railsCache = ok && data?.cards ? data : { enabled: true, fallback: true }; on && setCfg(railsCache); });
     if (!specialsCache) api('shop/specials').then(({ ok, data }) => { specialsCache = ok ? (data?.items || []) : []; on && setSpecials(specialsCache); });
+    if (!sectionsCache) api('shop/app-sections').then(({ ok, data }) => { sectionsCache = ok ? data : {}; on && setSections(sectionsCache); });
+    if (!bundlesCache) api('shop/bundles').then(({ ok, data }) => { bundlesCache = ok ? data : {}; on && setBundles(bundlesCache); });
     return () => { on = false; };
   }, []);
 
@@ -71,6 +88,26 @@ export default function HomeShopRails({ top = false }) {
     else if (tab.source === 'under') { const max = Number(tab.value) || 199; out = products.filter((p) => firstVar(p).price <= max).sort((a, b) => firstVar(a).price - firstVar(b).price); }
     else if (tab.source === 'category') { const c = String(tab.value || '').toLowerCase(); out = products.filter((p) => String(p.categoryName || '').toLowerCase() === c); }
     else if (tab.source === 'specials') out = (specials || []).map((x) => ({ ...specialAsProduct(x), href: findShopProduct(catalog, x.name) ? productHref(x) : `/products?q=${encodeURIComponent(x.name)}#shop` })).filter((p) => firstVar(p));
+    else if (tab.source === 'bestsellers' || tab.source === 'fresh' || tab.source === 'loved') {
+      const key = { bestsellers: 'bestSellers', fresh: 'freshPicks', loved: 'mostLoved' }[tab.source];
+      out = (sections?.[key] || []).map((x) => {
+        const c = findShopProduct(catalog, x.name);
+        if (c && firstVar(c)) return c; // same product as the shop → its real sizes and prices
+        return { name: x.name, categoryName: '', variants: x.variants || [], href: `/products?q=${encodeURIComponent(x.name)}#shop` };
+      }).filter((p) => firstVar(p));
+    } else if (tab.source === 'pairing') {
+      out = (bundles?.pairing?.couples || []).map((c) => ({
+        kind: 'pair', name: `${c.a.name} + ${c.b.name}`, title: c.name, a: c.a, b: c.b, id: c.id, href: '/pairing',
+        image: photoFor(web, c.a.name, c.a.image), image2: photoFor(web, c.b.name, c.b.image),
+        variants: (c.weights || []).map((w) => ({ ...w, inStock: true })),
+      })).filter((p) => firstVar(p));
+    } else if (tab.source === 'combo') {
+      const cb = bundles?.combo;
+      out = cb?.enabled === false ? [] : (cb?.products || []).map((x) => ({
+        kind: 'combo', name: x.name, image: photoFor(web, x.name, x.image), href: '/combo-box',
+        variants: (cb.sizes || []).map((sz) => ({ label: sz, ...(x.prices?.[sz] || {}) })).filter((v) => v.price > 0),
+      })).filter((p) => firstVar(p));
+    }
     else out = (tab.products || []).map((n) => findShopProduct(catalog, n)).filter((p) => p && firstVar(p));
     const seen = new Set();
     return out.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, limit);
@@ -110,9 +147,11 @@ export default function HomeShopRails({ top = false }) {
 
 const FALLBACK_CARDS = [
   { id: 'range', kind: 'categories', title: "Explore Amma's range", badge: 'Shop by category', theme: 'maroon', tiles: [] },
-  { id: 'deals', kind: 'products', title: 'Deals of the day', badge: 'Fresh savings', theme: 'cream', tabs: [{ label: 'Best savings', source: 'deals' }, { label: 'Under ₹199', source: 'under', value: '199' }, { label: 'Pickles', source: 'category', value: 'Pickles' }] },
-  { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's picks", source: 'specials' }, { label: 'Podis', source: 'category', value: 'Powders' }, { label: 'Sweets', source: 'category', value: 'Sweets' }] },
-  { id: 'snacks', kind: 'products', title: 'Tea-time snacks', badge: 'Crunchy & fresh', theme: 'green', tabs: [{ label: 'Snacks', source: 'category', value: 'Snacks' }, { label: 'Sweets', source: 'category', value: 'Sweets' }] },
+  { id: 'deals', kind: 'products', title: 'Best sellers', badge: 'Most ordered', theme: 'cream', tabs: [{ label: 'Best sellers', source: 'bestsellers' }, { label: 'Most loved', source: 'loved' }, { label: 'Best savings', source: 'deals' }] },
+  { id: 'feature', kind: 'feature', title: 'Straight from the kitchen', badge: 'Made this week', theme: 'orange', link: '/products', cta: 'Shop now' },
+  { id: 'specials', kind: 'products', title: 'Ambhujakshi Specials', badge: "Amma's special", theme: 'gold', tabs: [{ label: "Amma's specials", source: 'specials' }, { label: 'Fresh picks', source: 'fresh' }] },
+  { id: 'pairing', kind: 'products', title: 'The Art of Pairing', badge: 'Two jars, one meal', theme: 'green', tabs: [{ label: 'Pairs', source: 'pairing' }] },
+  { id: 'combo', kind: 'products', title: "Amma's Combo Box", badge: 'Pick your jars, save more', theme: 'orange', tabs: [{ label: 'In the box', source: 'combo' }] },
   { id: 'gifts', kind: 'gifts', title: 'The gift store', badge: 'Send a box of home', theme: 'maroon', tiles: [] },
 ];
 
@@ -168,7 +207,8 @@ function ProductCard({ c, t, pick, web, cart }) {
   const idx = lists[i]?.length ? i : first;
   const items = lists[idx] || [];
   if (!items.length) return null;
-  const link = tabs[idx]?.source === 'category' ? catHref(tabs[idx].value) : '/products';
+  const src = tabs[idx]?.source;
+  const link = src === 'category' ? catHref(tabs[idx].value) : src === 'pairing' ? '/pairing' : src === 'combo' ? '/combo-box' : '/products';
   return (
     <article className="hsr-card" style={{ background: t.body }}>
       <CardHead c={c} t={t} />
@@ -191,7 +231,7 @@ function Row({ p, web, cart }) {
   const vs = (p.variants || []).filter((v) => v.price > 0);
   const [open, setOpen] = useState(false);
   const v0 = firstVar(p);
-  const item = (v) => ({ name: p.name, weight: v.label, price: v.price, image: photoFor(web, p.name, p.image), category: p.categoryName || '' });
+  const item = (v) => cartItem(p, v, web);
   const inCart = vs.map((v) => cart.find((x) => lineKey(x) === lineKey(item(v)))).filter(Boolean);
   const qty = inCart.reduce((s, x) => s + x.qty, 0);
   const one = vs.filter((v) => v.inStock).length <= 1;
@@ -200,7 +240,8 @@ function Row({ p, web, cart }) {
   return (
     <li className="hsr-row">
       <Link href={href} className="hsr-img">
-        <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} className={p.image2 ? 'half' : ''} />
+        {p.image2 && <img src={p.image2} alt="" loading="lazy" className="half b" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
         {off > 0 && <span className="hsr-off">{off}% OFF</span>}
       </Link>
       <div className="hsr-info">
@@ -217,7 +258,9 @@ function Row({ p, web, cart }) {
         )}
       </div>
       <div className="hsr-act">
-        {one && inCart[0] ? (
+        {p.kind === 'combo' ? (
+          <Link href="/combo-box" className="hsr-add" style={{ textDecoration: 'none', textAlign: 'center' }}>BUILD</Link>
+        ) : one && inCart[0] ? (
           <div className="hsr-step">
             <button onClick={() => setQty(lineKey(inCart[0]), inCart[0].qty - 1)} aria-label="Less">−</button>
             <span>{inCart[0].qty}</span>
@@ -228,7 +271,7 @@ function Row({ p, web, cart }) {
             ADD{qty > 0 && <i>{qty}</i>}
           </button>
         )}
-        {!one && <small>{vs.length} options</small>}
+        {p.kind === 'combo' ? <small>in a box</small> : !one && <small>{vs.length} options</small>}
       </div>
     </li>
   );
@@ -319,10 +362,10 @@ const FALLBACK_SHOWCASE = {
   enabled: true,
   title: "Amma's Favourites",
   tabs: [
-    { label: 'Best deals', source: 'deals' }, { label: "Amma's specials", source: 'specials' },
-    { label: 'Under ₹199', source: 'under', value: '199' }, { label: 'Pickles', source: 'category', value: 'Pickles' },
-    { label: 'Podis', source: 'category', value: 'Powders' }, { label: 'Snacks', source: 'category', value: 'Snacks' },
-    { label: 'Sweets', source: 'category', value: 'Sweets' },
+    { label: 'Best sellers', source: 'bestsellers' }, { label: 'Fresh picks', source: 'fresh' }, { label: 'Most loved', source: 'loved' },
+    { label: "Amma's specials", source: 'specials' }, { label: 'Art of Pairing', source: 'pairing' }, { label: 'Under ₹199', source: 'under', value: '199' },
+    { label: 'Pickles', source: 'category', value: 'Pickles' }, { label: 'Podis', source: 'category', value: 'Powders' },
+    { label: 'Snacks', source: 'category', value: 'Snacks' }, { label: 'Sweets', source: 'category', value: 'Sweets' },
   ],
 };
 const PETAL_COLORS = ['#0f7a86', '#c4603a', '#2f7a52', '#8b2a1c', '#d4751a'];
@@ -337,7 +380,7 @@ function Showcase({ sc, pick, web, cart }) {
   const items = lists[idx] || [];
   if (!items.length) return null;
   const t = tabs[idx];
-  const seeAll = t?.source === 'category' ? catHref(t.value) : '/products#shop';
+  const seeAll = t?.source === 'category' ? catHref(t.value) : t?.source === 'pairing' ? '/pairing' : t?.source === 'combo' ? '/combo-box' : '/products#shop';
   return (
     <div className="hss">
       <h2 className="hss-title"><span>🎉</span>{sc.title || "Amma's Favourites"}<span>🎉</span></h2>
@@ -378,7 +421,7 @@ function BowlCard({ p, web, cart, color }) {
   const inStock = vs.filter((v) => v.inStock);
   const [sel, setSel] = useState((inStock[0] || vs[0]).label);
   const v = vs.find((x) => x.label === sel) || vs[0];
-  const item = { name: p.name, weight: v.label, price: v.price, image: photoFor(web, p.name, p.image), category: p.categoryName || '' };
+  const item = cartItem(p, v, web);
   const line = cart.find((x) => lineKey(x) === lineKey(item));
   const off = offPct(v);
   const href = p.href || productHref(p);
@@ -387,7 +430,12 @@ function BowlCard({ p, web, cart, color }) {
     <article className="hss-card" style={{ '--pc': color }}>
       <Link href={href} className="hss-pic">
         <Flower color={color} />
-        <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+        {p.image2 ? (
+          <>
+            <img src={p.image} alt={p.a?.name || ''} loading="lazy" className="hss-pair a" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+            <img src={p.image2} alt={p.b?.name || ''} loading="lazy" className="hss-pair b" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
+          </>
+        ) : <img src={photoFor(web, p.name, p.image)} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
         {off > 0 && <span className="hss-off">{off}% OFF</span>}
       </Link>
       <Link href={href} className="hss-name">{p.name}</Link>
@@ -399,7 +447,7 @@ function BowlCard({ p, web, cart, color }) {
       )}
       <div className="hss-buy">
         <div className="hss-price"><b>{rupees(v.price)}</b>{v.mrp > v.price && <s>{rupees(v.mrp)}</s>}</div>
-        {!v.inStock ? <span className="hss-sold">Sold out</span> : line ? (
+        {p.kind === 'combo' ? <Link href="/combo-box" className="hsr-add" style={{ textDecoration: 'none' }}>BUILD BOX</Link> : !v.inStock ? <span className="hss-sold">Sold out</span> : line ? (
           <div className="hsr-step">
             <button onClick={() => setQty(lineKey(line), line.qty - 1)} aria-label="Less">−</button>
             <span>{line.qty}</span>
@@ -540,6 +588,8 @@ const CSS = `
 .hss-price{display:flex;align-items:baseline;gap:6px}.hss-price b{font-size:19px;color:#1c0d05}.hss-price s{font-size:13px;color:#9a8579}
 .hss-sold{font-size:12px;font-weight:800;color:#9a8579}
 .hsr-top{padding-top:124px}
+.hsr-img img.half{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}.hsr-img img.half.b{left:auto;right:0;border-left:2px solid #fff}
+.hss-pic img.hss-pair{width:54%;height:54%;top:24%}.hss-pic img.hss-pair.a{left:6%}.hss-pic img.hss-pair.b{left:40%;top:30%}
 @media (max-width:1180px){.hsr-card{flex-basis:calc((100% - 36px) / 3)}}
 @media (max-width:900px){.hsr-card{flex-basis:calc((100% - 18px) / 2)}}
 @media (max-width:768px){
