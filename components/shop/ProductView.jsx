@@ -44,10 +44,22 @@ export default function ProductView({ slug }) {
   }, [product]);
   const variants = (shop?.variants || []).filter((v) => v.price > 0);
   const v = variants.find((x) => x.label === pick) || variants.find((x) => x.inStock) || variants[0];
-  const photos = useMemo(() => {
-    const arr = [...new Set([...(product?.images || []), product?.img].filter(Boolean))];
-    return arr.length ? arr : [FALLBACK_IMG];
+  const [extra, setExtra] = useState([]);
+  // more pictures of the same product that already exist on the site (Ambhujakshi Specials photo, home-banner jar)
+  useEffect(() => {
+    if (!product) return;
+    const k = slugify(product.name);
+    const jar = /avakaya|maagaya|mango/.test(k) ? 'mango-avakaya.png' : /gongura/.test(k) ? 'gongura-pachadi-bottle.png' : /lemon|nimma|usiri/.test(k) ? 'lemon.png' : /kandi/.test(k) ? 'kandi-podi.png' : '';
+    const cands = [`/images/specials/special_${k.replace(/-/g, '_')}.png`, jar && `/images/hero/${jar}`].filter(Boolean);
+    let on = true;
+    Promise.all(cands.map((src) => new Promise((ok) => { const im = new window.Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src; })))
+      .then((r) => on && setExtra(r.filter(Boolean)));
+    return () => { on = false; };
   }, [product]);
+  const photos = useMemo(() => {
+    const arr = [...new Set([...(product?.images || []), product?.img, ...extra].filter(Boolean))];
+    return arr.length ? arr : [FALLBACK_IMG];
+  }, [product, extra]);
   // optional product video (website product "video" / admin product "video" link) shown as the last thumbnail
   const video = String(product?.video || info?.video || '').trim();
   const media = useMemo(() => [...photos.map((src) => ({ type: 'img', src })), ...(/^(https:\/\/|\/)/.test(video) ? [{ type: 'video', src: video }] : [])], [photos, video]);
@@ -456,7 +468,26 @@ function NotifyMe({ product, size }) {
 }
 
 function Reviews({ product, data }) {
-  const { user } = useShop();
+  const { user, token, hydrated } = useShop();
+  const [bought, setBought] = useState(null); // null = checking / logged out, true / false
+  useEffect(() => {
+    if (!hydrated) return;
+    if (!token) { setBought(false); return; }
+    let on = true;
+    const n = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const me = n(product);
+    api('me/orders').then(({ ok, data: d }) => {
+      if (!on) return;
+      const orders = Array.isArray(d) ? d : d?.orders || d?.items || [];
+      const has = ok && orders.some((o) => !/cancel/i.test(String(o?.status || '')) && (o?.items || o?.lines || []).some((it) => {
+        const m = n(it?.name);
+        return m && (m === me || (m.length >= 5 && me.length >= 5 && (m.includes(me) || me.includes(m))));
+      }));
+      setBought(!!has);
+    });
+    return () => { on = false; };
+  }, [hydrated, token, product]);
+  const canReview = bought === true;
   const [open, setOpen] = useState(false);
   const [stars, setStars] = useState(5);
   const [name, setName] = useState('');
@@ -484,8 +515,8 @@ function Reviews({ product, data }) {
   return (
     <section className="pv-section" id="reviews" style={{ scrollMarginTop: 130 }}>
       <div className="pv-rv-head">
-        <h2 className="pv-h2" style={{ marginBottom: 0 }}>Customer reviews</h2>
-        {!open && <button type="button" className="pv-btn pv-dark" style={{ flex: '0 0 auto', height: 44 }} onClick={() => { setOpen(true); setDone(''); }}>Write a review</button>}
+        <h2 className="pv-h2" style={{ marginBottom: 0 }}>Rating and reviews</h2>
+        {!open && canReview && data.count > 0 && <button type="button" className="pv-btn pv-dark" style={{ flex: '0 0 auto', height: 44 }} onClick={() => { setOpen(true); setDone(''); }}>Write a review</button>}
       </div>
       {done && <p className="pv-notify-ok" style={{ marginTop: '.8rem' }}>✓ {done}</p>}
       {open && (
@@ -510,7 +541,29 @@ function Reviews({ product, data }) {
         </form>
       )}
       {data.count === 0 ? (
-        !open && !done && <p className="pv-rv-empty">No reviews yet — tried it? Be the first to tell others what you think.</p>
+        !open && !done && (
+          <div className="pv-rv-box">
+            <svg viewBox="0 0 200 110" className="pv-rv-art" aria-hidden="true">
+              <g fill="#F3E6D3">{[18, 34, 50, 66, 82].map((y, i) => <rect key={y} x={i % 2 ? 10 : 30} y={y} width={i % 2 ? 180 : 140} height="8" rx="4" />)}</g>
+              <g stroke="#B48C6A" strokeWidth="3" strokeLinecap="round"><path d="M86 22l-5-7" /><path d="M100 18v-9" /><path d="M114 22l5-7" /><path d="M74 30l-8-4" /><path d="M126 30l8-4" /></g>
+              <rect x="56" y="38" width="88" height="36" rx="8" fill="#fff" stroke="#8B5E3C" strokeWidth="2.5" />
+              <path d="M94 74l6 9 6-9" fill="#fff" stroke="#8B5E3C" strokeWidth="2.5" strokeLinejoin="round" />
+              <g fill="#E8A820">{[70, 85, 100, 115, 130].map((x) => <path key={x} transform={`translate(${x} 56)`} d="M0-6l1.8 3.8 4.2.5-3.1 2.9.8 4.1L0 3.3-3.7 5.3l.8-4.1L-6-1.7l4.2-.5z" />)}</g>
+            </svg>
+            <p className="pv-rv-q">Want to rate this product?</p>
+            {canReview ? (
+              <>
+                <p className="pv-rv-a">You bought this from us — tell others what you think.</p>
+                <button type="button" className="pv-btn pv-primary" style={{ flex: '0 0 auto', marginTop: '.8rem' }} onClick={() => { setOpen(true); setDone(''); }}>Write a review</button>
+              </>
+            ) : (
+              <>
+                <p className="pv-rv-a">You can rate or review this product only after buying it from Adhvaitha Foods.</p>
+                {!token && <Link href="/account" className="pv-rv-login">Already bought it? Log in</Link>}
+              </>
+            )}
+          </div>
+        )
       ) : (
         <div className="pv-rv-grid">
           <div className="pv-rv-sum">
@@ -538,6 +591,7 @@ function Reviews({ product, data }) {
                 {r.photo && <img src={r.photo} alt="" className="pv-rv-photo" />}
               </article>
             ))}
+            {!canReview && <p className="pv-dnote">Only customers who bought this product can write a review.</p>}
             {data.items.length > 4 && <button type="button" className="pv-more" onClick={() => setMore(!more)}>{more ? 'Show less' : `Show all ${data.items.length} reviews`}</button>}
           </div>
         </div>
@@ -698,6 +752,11 @@ const css = `
 .pv-rv-pick{display:flex;gap:2px}
 .pv-rv-pick button{border:none;background:none;font-size:1.9rem;line-height:1;cursor:pointer;color:rgba(139,94,60,.25);padding:0 2px;transition:transform .15s}
 .pv-rv-pick button.on{color:#E8A820}.pv-rv-pick button:hover{transform:scale(1.15)}
+.pv-rv-box{margin-top:1rem;background:#fff;border:1px solid rgba(139,94,60,.16);border-radius:18px;padding:1.6rem 1rem 1.8rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pv-rv-art{width:200px;height:110px}
+.pv-rv-q{font:500 .95rem ${font};color:#8a7768;margin:.6rem 0 .3rem}
+.pv-rv-a{font:500 1.05rem ${font};color:#3d2b1f;max-width:440px;line-height:1.5;margin:0}
+.pv-rv-login{margin-top:.8rem;font:800 .9rem ${font};color:var(--terracotta);text-decoration:none}
 .pv-rv-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.4rem;margin-top:1.2rem;align-items:start}
 .pv-rv-sum{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:20px;padding:1.3rem;border:1px solid rgba(139,94,60,.12);position:sticky;top:130px}
 .pv-rv-sum>b{font:900 3rem 'Playfair Display',serif;color:var(--rich-brown);line-height:1}
