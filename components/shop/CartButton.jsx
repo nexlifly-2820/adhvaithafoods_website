@@ -1,18 +1,26 @@
 'use client';
+import { useCallback, useState } from 'react';
 import Link from 'next/link';
-import { ShoppingBag, User, Heart } from 'lucide-react';
+import { ShoppingBag, User, Heart, Search } from 'lucide-react';
 import { useShop, cartCount } from './shopStore';
+import SearchOverlay from './SearchOverlay';
 
-// Cart + My Orders icons for the navbar. Hidden when the shop is switched off and the cart is empty.
+// Search + account + wishlist + cart icons for the navbar. Hidden when the shop is switched off and the cart is empty.
 export default function CartButton({ color }) {
   const { cart, wish, catalog, hydrated, token } = useShop();
+  const [searching, setSearching] = useState(false);
+  const close = useCallback(() => setSearching(false), []);
   const n = cartCount(cart);
   if (!hydrated || (catalog?.shopEnabled === false && !n && !token)) return null;
-  const icon = { color, display: 'inline-flex', alignItems: 'center', position: 'relative', padding: '0.4rem', transition: 'transform .2s ease' };
+  const icon = { color, display: 'inline-flex', alignItems: 'center', position: 'relative', padding: '0.4rem', transition: 'transform .2s ease', background: 'none', border: 'none', cursor: 'pointer' };
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginRight: '0.35rem' }}>
-      <Link href="/my-orders" aria-label="My orders" title="My orders" style={icon}>
+      <button type="button" onClick={() => setSearching(true)} aria-label="Search products" title="Search" style={icon}>
+        <Search size={22} />
+      </button>
+      <Link href="/account" aria-label={token ? 'My account' : 'Log in'} title={token ? 'My account' : 'Log in'} style={icon}>
         <User size={22} />
+        {token && <span style={{ position: 'absolute', bottom: 4, right: 4, width: 8, height: 8, borderRadius: '50%', background: '#2D5A27', boxShadow: '0 0 0 2px #fff' }} />}
       </Link>
       <Link href="/wishlist" aria-label={`Wishlist, ${wish.length} items`} title="Wishlist" style={icon}>
         <Heart size={22} />
@@ -30,6 +38,7 @@ export default function CartButton({ color }) {
           </span>
         )}
       </Link>
+      <SearchOverlay open={searching} onClose={close} />
     </div>
   );
 }

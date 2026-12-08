@@ -8,12 +8,14 @@
 'use client';
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FaqAccordion from '@/components/FaqAccordion';
 import AddToCart from '@/components/shop/AddToCart';
 import WishHeart from '@/components/shop/WishHeart';
+import { productHref } from '@/components/shop/shopKit';
 
 // Constants extracted to avoid magic strings and improve maintainability
 const FILTER_ALL = 'All';
@@ -147,6 +149,7 @@ const getBustedUrl = (url) => {
 };
 
 function ProductCard({ product, index }) {
+  const router = useRouter();
   const [isHovered, setIsHovered] = useState(false);
   const [imgSrc, setImgSrc] = useState(getBustedUrl(product.img));
   const bgColor = CARD_BG_COLORS[index % CARD_BG_COLORS.length];
@@ -174,6 +177,7 @@ function ProductCard({ product, index }) {
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={() => router.push(productHref(product))}
     >
       {/* Product Image Stage with Rolling Background Design */}
       <div
@@ -263,7 +267,7 @@ function ProductCard({ product, index }) {
           letterSpacing: '-0.01em',
         }}
       >
-        {product.name}
+        <Link href={productHref(product)} onClick={(e) => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link>
       </h3>
 
       {/* Stats Pill / Badge */}
@@ -573,10 +577,16 @@ function ProductsContent() {
   console.log("ProductsPage re-rendering with new SVG coordinates...");
   const searchParams = useSearchParams();
   const queryCategory = searchParams.get('category');
+  const queryText = searchParams.get('q') || '';
   
   const [activeCategory, setActiveCategory] = useState(queryCategory && CATEGORIES.includes(queryCategory) ? queryCategory : FILTER_ALL);
   const [sortBy, setSortBy] = useState('Default');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(queryText);
+
+  // search from the navbar → /products?q=…
+  useEffect(() => {
+    setSearchQuery(queryText);
+  }, [queryText]);
   const [dietaryFilters, setDietaryFilters] = useState([]);
 
   // Sync category state when URL changes
@@ -898,6 +908,24 @@ function ProductsContent() {
 
             {/* ── Main Products Grid ── */}
             <div className="products-main-content" style={{ flex: 1 }}>
+              {/* More ways to shop: combo box, pairings, offers */}
+              <div className="shop-ways" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '2rem' }}>
+                {[
+                  { href: '/combo-box', emoji: '🎁', title: "Amma's Combo Box", sub: 'Pick your jars · save more', bg: 'linear-gradient(135deg,#2D5A27,#1e3d1a)', fg: '#fff' },
+                  { href: '/pairing', emoji: '💞', title: 'The Art of Pairing', sub: 'Two jars made for each other', bg: 'linear-gradient(135deg,#C4603A,#a34e2e)', fg: '#fff' },
+                  { href: '/offers', emoji: '🏷️', title: 'Offers & coupons', sub: 'Codes you can use today', bg: 'linear-gradient(135deg,#F6C66A,#E8A820)', fg: '#3D1F0A' },
+                ].map((w) => (
+                  <Link key={w.href} href={w.href} className="shop-way" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '1rem 1.1rem', borderRadius: '18px', background: w.bg, color: w.fg, textDecoration: 'none', boxShadow: '0 14px 30px -20px rgba(61,31,10,.7)', transition: 'transform .2s ease' }}>
+                    <span style={{ fontSize: '1.8rem', lineHeight: 1 }}>{w.emoji}</span>
+                    <span style={{ display: 'flex', flexDirection: 'column', fontFamily: '"Inter", system-ui, sans-serif' }}>
+                      <b style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.08rem', fontWeight: 900 }}>{w.title}</b>
+                      <small style={{ fontWeight: 600, opacity: 0.85, fontSize: '0.8rem' }}>{w.sub}</small>
+                    </span>
+                    <span style={{ marginLeft: 'auto', fontWeight: 900 }}>→</span>
+                  </Link>
+                ))}
+                <style>{`.shop-way:hover{transform:translateY(-3px)}`}</style>
+              </div>
               {/* Toolbar matching reference screenshot */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
                 <p

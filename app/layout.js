@@ -1,4 +1,5 @@
 import './globals.css';
+import WhatsAppFab from '@/components/shop/WhatsAppFab';
 
 // Fonts are loaded from Google Fonts in the browser (not downloaded during the build),
 // so a Google Fonts hiccup on Vercel can no longer break the deploy. Same fonts, same CSS variables.
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
       </head>
       <body style={fontVars}>
         {children}
+        <WhatsAppFab />
       </body>
     </html>
   );

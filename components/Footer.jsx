@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useShopSettings } from '@/components/shop/shopKit';
 
 // ── Crisp Monochrome Vector Icons ──────────────────────────────────────────
 
@@ -71,6 +72,7 @@ const WhatsAppIcon = () => (
 
 export default function Footer() {
   const [contactData, setContactData] = useState(null);
+  const shopSettings = useShopSettings();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -773,6 +775,7 @@ export default function Footer() {
           <div className="sp-fssai-title">
             <ShieldCheckIcon />
             <span>FSSAI REGISTERED FOOD CATEGORIES</span>
+            {shopSettings?.fssai && <span style={{ marginLeft: '0.6rem', opacity: 0.9 }}>· LIC. NO. {shopSettings.fssai}</span>}
           </div>
           <div className="sp-fssai-badges">
             {fssaiCategories.map((cat, i) => (

@@ -146,7 +146,7 @@ export function addToCart(item, qty = 1) {
   const cart = [...state.cart];
   const i = cart.findIndex((x) => lineKey(x) === k);
   if (i >= 0) cart[i] = { ...cart[i], qty: Math.min(50, cart[i].qty + qty), price: item.price };
-  else cart.unshift({ name: item.name, weight: item.weight, price: item.price, image: item.image || '', category: item.category || '', qty: Math.min(50, qty) });
+  else cart.unshift({ name: item.name, weight: item.weight, price: item.price, image: item.image || '', category: item.category || '', qty: Math.min(50, qty), ...(item.note ? { note: String(item.note) } : {}) });
   saveCart(cart);
 }
 

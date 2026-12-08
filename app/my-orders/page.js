@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import LoginBox from '@/components/shop/LoginBox';
-import { useShop, api, logout, rupees, imgSrc } from '@/components/shop/shopStore';
+import { useShop, api, logout, rupees, imgSrc, addToCart } from '@/components/shop/shopStore';
+import { useRouter } from 'next/navigation';
 
 const STEPS = ['Placed', 'Preparing', 'Packed', 'Shipped', 'Out for delivery', 'Delivered'];
 function stage(s) {
@@ -49,6 +50,9 @@ function OrderCard({ o, onChanged }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const [stars, setStars] = useState(Number(o.rating) || 0);
+  const [hover, setHover] = useState(0);
+  const router = useRouter();
   const st = stage(o.status);
   const cancelled = st === -1;
   const deliveredAt = o.deliveredAt ? new Date(o.deliveredAt).getTime() : 0;
@@ -73,6 +77,22 @@ function OrderCard({ o, onChanged }) {
     if (!ok) { setErr(data?.error || 'Could not send. Please try again.'); return; }
     setMode(''); setMsg(data?.message || 'Thanks, we will contact you soon.'); onChanged();
   };
+
+  const rate = async (n) => {
+    const before = stars;
+    setStars(n); setErr('');
+    const { ok, data } = await api(`orders/${encodeURIComponent(o.id)}/rate`, { method: 'POST', body: { stars: n } });
+    if (!ok) { setStars(before); setErr(data?.error || 'Could not save your rating.'); return; }
+    setMsg('Thank you! Amma got your rating 💛');
+  };
+
+  // same jars again (bundles are rebuilt on their own pages, so they are skipped here)
+  const buyAgain = () => {
+    const plain = (o.items || []).filter((it) => !it.combo && !it.pair && it.name && it.weight);
+    plain.forEach((it) => addToCart({ name: it.name, weight: it.weight, price: it.price, image: it.image, category: it.category || '' }, it.qty || 1));
+    router.push('/cart');
+  };
+  const trackHref = o.trackingUrl || (o.trackingId ? `https://shiprocket.co/tracking/${encodeURIComponent(o.trackingId)}` : '');
 
   const refundLine = cancelled
     ? cod || o.refundStatus === 'none' ? 'No money was taken (Cash on Delivery).'
@@ -113,11 +133,23 @@ function OrderCard({ o, onChanged }) {
       {o.rejectionReason && cancelled && <p style={{ ...ui.muted, fontSize: '0.82rem' }}>{o.rejectionReason}</p>}
       {o.trackingId && !cancelled && <p style={ui.muted}>🚚 {o.courierName || 'Courier'} · AWB {o.trackingId}{o.courierStatus ? ` · ${o.courierStatus}` : ''}</p>}
       {o.issue && <p style={{ ...ui.muted, color: 'var(--forest-green)' }}>📷 Damage report received — our team will contact you.</p>}
+      {st === 5 && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.6rem', padding: '0.7rem 0.9rem', borderRadius: 12, background: '#FFFBF0', border: '1px solid rgba(232,168,32,.3)' }}>
+          <span style={{ ...ui.muted, color: 'var(--rich-brown)', fontWeight: 700 }}>{stars ? 'Your rating' : 'How was everything?'}</span>
+          <span role="radiogroup" aria-label="Rate this order" style={{ display: 'inline-flex' }} onMouseLeave={() => setHover(0)}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onMouseEnter={() => setHover(n)} onClick={() => rate(n)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', lineHeight: 1, padding: '0 2px', color: n <= (hover || stars) ? '#E8A820' : 'rgba(139,94,60,.3)', transform: n <= hover ? 'scale(1.15)' : 'none', transition: 'transform .15s' }}>★</button>
+            ))}
+          </span>
+        </div>
+      )}
       {msg && <p style={{ ...ui.muted, color: 'var(--forest-green)', fontWeight: 700 }}>{msg}</p>}
 
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.8rem' }}>
         <button style={ui.btnOutline} onClick={() => setOpen(!open)}>{open ? 'Hide bill' : 'View bill'}</button>
-        {o.trackingUrl && !cancelled && st < 5 && <a href={o.trackingUrl} target="_blank" rel="noreferrer" style={ui.btnOutline}>Track parcel</a>}
+        {trackHref && !cancelled && st < 5 && <a href={trackHref} target="_blank" rel="noreferrer" style={{ ...ui.btnOutline, background: 'var(--forest-green)', color: '#fff', borderColor: 'var(--forest-green)' }}>🚚 Track parcel</a>}
+        {(st === 5 || cancelled) && (o.items || []).some((it) => !it.combo && !it.pair) && <button style={ui.btnOutline} onClick={buyAgain}>↻ Buy again</button>}
         {o.canCancel && <button style={{ ...ui.btnOutline, color: '#B3261E', borderColor: '#B3261E' }} onClick={() => setMode(mode === 'cancel' ? '' : 'cancel')}>Cancel order</button>}
         {canReport && <button style={ui.btnOutline} onClick={() => setMode(mode === 'report' ? '' : 'report')}>Report damage</button>}
       </div>

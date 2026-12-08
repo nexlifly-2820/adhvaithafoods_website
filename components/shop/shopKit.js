@@ -1,0 +1,103 @@
+'use client';
+// Shared helpers for the shop pages: product links, the website product list, bundles, shop settings.
+import { useEffect, useState } from 'react';
+import { api } from './shopStore';
+
+export const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+export const productHref = (p) => `/products/${slugify(p?.name)}`;
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+export const FALLBACK_IMG = '/images/products/mango-pickle-real.jpg';
+
+// ---- website products (same list the Products page shows) ----
+let webPromise = null;
+let webCache = null;
+export function loadWebProducts() {
+  if (webCache) return Promise.resolve(webCache);
+  if (!webPromise) {
+    webPromise = fetch('/api/web-products', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        webCache = (Array.isArray(list) ? list : []).map((p) => {
+          const name = p.productName || p.name || '';
+          const img = (Array.isArray(p.images) && p.images[0]) || p.img || p.image_url || FALLBACK_IMG;
+          return { ...p, name, img, desc: p.productDescription || p.desc || p.description || '' };
+        }).filter((p) => p.name);
+        return webCache;
+      })
+      .catch(() => { webPromise = null; return []; });
+  }
+  return webPromise;
+}
+export function useWebProducts() {
+  const [list, setList] = useState(webCache);
+  useEffect(() => { let on = true; loadWebProducts().then((l) => on && setList(l)); return () => { on = false; }; }, []);
+  return list;
+}
+
+/** A real website photo for a product name (app pictures don't exist on the website). */
+export function photoFor(list, name, given) {
+  if (given && /^(https?:)?\/\//.test(given)) return given;
+  if (given && given.startsWith('/')) return given;
+  const n = norm(name);
+  const all = list || [];
+  const hit = all.find((p) => norm(p.name) === n)
+    || all.find((p) => { const m = norm(p.name); return n.length >= 4 && m.length >= 4 && (m.includes(n) || n.includes(m)); });
+  return hit?.img || FALLBACK_IMG;
+}
+
+// ---- Combo Box + Art of Pairing ----
+let bundlesPromise = null;
+export function useBundles() {
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let on = true;
+    if (!bundlesPromise) {
+      bundlesPromise = api('shop/bundles').then(({ ok, data }) => {
+        if (!ok) { bundlesPromise = null; throw new Error(data?.error || 'Could not load. Please try again.'); }
+        return data;
+      });
+    }
+    bundlesPromise.then((d) => on && setData(d)).catch((e) => on && setErr(e.message));
+    return () => { on = false; };
+  }, []);
+  return { data, err };
+}
+
+// ---- Admin → App → Shop Settings (delivery days, gift option, popular searches) ----
+let settingsPromise = null;
+export function useShopSettings() {
+  const [s, setS] = useState(null);
+  useEffect(() => {
+    let on = true;
+    if (!settingsPromise) settingsPromise = api('shop-settings').then(({ ok, data }) => (ok ? data : null)).catch(() => null);
+    settingsPromise.then((d) => on && setS(d || { minDays: 3, maxDays: 5, giftEnabled: true, popularSearches: [] }));
+    return () => { on = false; };
+  }, []);
+  return s;
+}
+
+export const dayLabel = (days) => new Date(Date.now() + days * 86400000).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
+/** Pincode → { deliverable, cod, minDays, maxDays, fromDate, toDate, place, note } or { error } */
+export async function checkPincode(pin) {
+  const p = String(pin || '').replace(/\D/g, '');
+  if (!/^[1-9]\d{5}$/.test(p)) return { error: 'Enter a valid 6-digit pincode' };
+  const { ok, data } = await api(`delivery/check?pincode=${p}`);
+  if (!ok) return { error: data?.error || 'Could not check right now. Please try again.' };
+  return data;
+}
+
+/** India Post lookup → { city, state } for address forms */
+export async function pinPlace(pin) {
+  try {
+    const r = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+    const j = await r.json();
+    const po = Array.isArray(j) ? j[0] : null;
+    const f = po?.PostOffice?.[0];
+    if (!f) return null;
+    return { city: f.District || f.Block || '', state: f.State || '' };
+  } catch { return null; }
+}
+
+export const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };

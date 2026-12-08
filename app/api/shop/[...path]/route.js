@@ -4,10 +4,13 @@ export const dynamic = 'force-dynamic';
 const ADMIN = (process.env.ADMIN_API_URL || 'https://admin.adhvaithafoods.in').replace(/\/$/, '');
 const ALLOW = [
   /^auth\/otp\/(send|verify)$/,
-  /^shop\/catalog$/,
+  /^shop\/(catalog|bundles|reviews|stock-alert)$/,
+  /^reviews\/submit$/,
+  /^shop-settings$/,
+  /^delivery\/check$/,
   /^checkout\/(coupons|cod|pay-init|pay-verify|pay-failed)$/,
   /^me\/(cart|addresses|orders|wishlist)$/,
-  /^orders\/[A-Za-z0-9_-]{3,60}\/(cancel|report-issue)$/,
+  /^orders\/[A-Za-z0-9_-]{3,60}\/(cancel|report-issue|rate|rate-items)$/,
 ];
 
 async function handle(request, { params }) {

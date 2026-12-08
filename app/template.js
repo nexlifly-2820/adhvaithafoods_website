@@ -14,10 +14,15 @@ export default function Template({ children }) {
     '/checkout',
     '/my-orders',
     '/wishlist',
-    '/addresses'
+    '/addresses',
+    '/account',
+    '/offers',
+    '/combo-box',
+    '/pairing',
+    '/order-placed'
   ];
 
-  const shouldHideLoader = hideLoaderRoutes.includes(pathname);
+  const shouldHideLoader = hideLoaderRoutes.includes(pathname) || String(pathname || '').startsWith('/products/');
 
   return (
     <>

@@ -7,6 +7,7 @@ import ShopShell, { ui } from '@/components/shop/ShopShell';
 import BillBox from '@/components/shop/BillBox';
 import LoginBox from '@/components/shop/LoginBox';
 import { useShop, api, loadCatalog, clearCart, cartCount, rupees, bundleFields } from '@/components/shop/shopStore';
+import { useShopSettings, checkPincode, pinPlace, fmtDate } from '@/components/shop/shopKit';
 
 const COUPON_KEY = 'aj_web_coupon';
 const EMPTY = { name: '', phone: '', house: '', road: '', city: '', state: 'Telangana', pincode: '' };
@@ -36,6 +37,9 @@ export default function CheckoutPage() {
   const [bill, setBill] = useState(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const settings = useShopSettings();
+  const [pinInfo, setPinInfo] = useState(null);
+  const [gift, setGift] = useState({ on: false, message: '', from: '', hidePrices: true });
 
   useEffect(() => {
     try { setCoupon(sessionStorage.getItem(COUPON_KEY) || ''); } catch {}
@@ -55,6 +59,26 @@ export default function CheckoutPage() {
   }, [token]);
 
   const address = pick === 'new' ? form : (addresses.find((a, i) => (a.id || String(i)) === pick) || form);
+  const pin = String(address.pincode || '');
+
+  // delivery + Cash on Delivery for this pincode (Admin → Shop Settings / Shiprocket); fill city & state for a new address
+  useEffect(() => {
+    if (!/^\d{6}$/.test(pin)) { setPinInfo(null); return; }
+    let on = true;
+    checkPincode(pin).then((r) => {
+      if (!on) return;
+      setPinInfo(r.error ? null : r);
+      if (!r.error && (!r.deliverable || !r.cod)) setMethod((m) => (m === 'cod' ? 'online' : m));
+    });
+    if (pick === 'new') {
+      pinPlace(pin).then((pl) => {
+        if (!on || !pl) return;
+        setForm((f) => (f.pincode !== pin ? f : { ...f, city: f.city?.trim() ? f.city : pl.city, state: STATES.includes(pl.state) ? pl.state : f.state }));
+      });
+    }
+    return () => { on = false; };
+  }, [pin, pick]);
+  const codOk = catalog?.codEnabled !== false && pinInfo?.cod !== false;
 
   const priceIt = useCallback(async () => {
     if (!cart.length) return null;
@@ -79,6 +103,8 @@ export default function CheckoutPage() {
     if (!a.house?.trim() || !a.road?.trim()) return 'Please enter the full address (house and street / area).';
     if (!a.city?.trim()) return 'Please enter the city.';
     if (!/^\d{6}$/.test(String(a.pincode || ''))) return 'Please enter a 6-digit pincode.';
+    if (pinInfo && !pinInfo.deliverable) return pinInfo.note || `Sorry, we don't deliver to ${a.pincode} yet. Please use another address.`;
+    if (method === 'cod' && !codOk) return 'Cash on Delivery is not available for this pincode. Please pay online.';
     return '';
   };
 
@@ -105,6 +131,7 @@ export default function CheckoutPage() {
         deliveryFee: b.delivery,
         discount: b.discount,
         source: 'web',
+        ...(settings?.giftEnabled !== false && gift.on ? { gift: { on: true, message: gift.message.trim(), from: gift.from.trim(), hidePrices: gift.hidePrices } } : {}),
       };
 
       if (method === 'cod') {
@@ -161,7 +188,7 @@ export default function CheckoutPage() {
   const done = (id) => {
     clearCart();
     try { sessionStorage.removeItem(COUPON_KEY); } catch {}
-    router.push(`/my-orders?placed=${encodeURIComponent(id || '')}`);
+    router.push(id ? `/order-placed?id=${encodeURIComponent(id)}` : '/my-orders');
   };
 
   if (!hydrated) return <ShopShell><p style={ui.muted}>Loading…</p></ShopShell>;
@@ -229,6 +256,13 @@ export default function CheckoutPage() {
                 </label>
               </div>
             )}
+            {pinInfo && (
+              <div style={{ marginTop: '0.8rem', padding: '0.75rem 0.9rem', borderRadius: 12, fontFamily: '"Inter", system-ui, sans-serif', fontSize: '0.88rem', background: pinInfo.deliverable ? '#EEF6EA' : '#FDECEA', color: pinInfo.deliverable ? 'var(--forest-green)' : '#B3261E' }}>
+                {pinInfo.deliverable
+                  ? <>🚚 <b>Arrives {pinInfo.minDays === pinInfo.maxDays ? `by ${fmtDate(pinInfo.toDate)}` : `${fmtDate(pinInfo.fromDate)} – ${fmtDate(pinInfo.toDate)}`}</b>{pinInfo.place ? ` · ${pinInfo.place}` : ''}{!pinInfo.cod ? ' · Pay online for this pincode' : ''}</>
+                  : <>⚠️ {pinInfo.note || `Sorry, we don't deliver to ${pin} yet.`}</>}
+              </div>
+            )}
           </div>
 
           <div style={ui.card}>
@@ -237,13 +271,38 @@ export default function CheckoutPage() {
               <input type="radio" checked={method === 'online'} onChange={() => setMethod('online')} style={{ marginTop: 4 }} />
               <span><b>Pay online</b><br /><span style={ui.muted}>UPI, cards, net banking, wallets · secured by Razorpay</span></span>
             </label>
-            {catalog?.codEnabled !== false && (
+            {catalog?.codEnabled !== false && !codOk && (
+              <p style={{ ...ui.muted, fontSize: '0.84rem' }}>Cash on Delivery isn’t available for pincode {pin}.</p>
+            )}
+            {codOk && (
               <label style={choice(method === 'cod')}>
                 <input type="radio" checked={method === 'cod'} onChange={() => setMethod('cod')} style={{ marginTop: 4 }} />
                 <span><b>Cash on Delivery</b><br /><span style={ui.muted}>Pay when your order arrives</span></span>
               </label>
             )}
           </div>
+
+          {settings?.giftEnabled !== false && (
+            <div style={{ ...ui.card, border: gift.on ? '1.5px solid #F2B8C6' : ui.card.border, background: gift.on ? '#FFF6F8' : '#fff', transition: 'all .2s' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', cursor: 'pointer' }}>
+                <span style={{ fontSize: '1.7rem' }}>🎁</span>
+                <span style={{ flex: 1 }}>
+                  <b style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.15rem', color: 'var(--rich-brown)' }}>Send as a gift</b>
+                  <span style={{ ...ui.muted, display: 'block', fontSize: '0.84rem' }}>Add a note · we leave the bill out of the box</span>
+                </span>
+                <input type="checkbox" checked={gift.on} onChange={(e) => setGift({ ...gift, on: e.target.checked })} style={{ width: 20, height: 20, accentColor: '#C4603A' }} />
+              </label>
+              {gift.on && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.9rem' }}>
+                  <textarea style={{ ...ui.input, minHeight: 84, resize: 'vertical' }} maxLength={200} placeholder="Your message, e.g. Happy Diwali Amma! 🪔" value={gift.message} onChange={(e) => setGift({ ...gift, message: e.target.value })} />
+                  <input style={ui.input} maxLength={60} placeholder="From (your name)" value={gift.from} onChange={(e) => setGift({ ...gift, from: e.target.value })} />
+                  <label style={{ ...ui.muted, display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <input type="checkbox" checked={gift.hidePrices} onChange={(e) => setGift({ ...gift, hidePrices: e.target.checked })} /> Don’t show prices in the parcel
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div style={{ ...ui.card, position: 'sticky', top: 140 }}>
