@@ -300,44 +300,8 @@ export default function ProductView({ slug }) {
 
       {info?.about && <About text={info.about} />}
 
-      {info && (info.ingredients?.length > 0 || info.shelfLife || info.storage || info.origin || info.process) && (
-        <section className="pv-section" id="inside" style={{ scrollMarginTop: 130 }}>
-          <h2 className="pv-h2">Inside the jar</h2>
-          <div className="pv-details">
-            {info.ingredients?.length > 0 && (
-              <div className="pv-detail wide">
-                <div className="pv-dhead"><Leaf size={18} /> Ingredients</div>
-                <div className="pv-ings">{info.ingredients.map((g) => <span key={g}>{g}</span>)}</div>
-                {info.highlight && <p className="pv-dnote">Made with {info.highlight}.</p>}
-              </div>
-            )}
-            {(info.process || info.processText) && (
-              <div className="pv-detail">
-                <div className="pv-dhead"><Sun size={18} /> {info.process || 'How it’s made'}</div>
-                {info.processText && <p>{info.processText}</p>}
-              </div>
-            )}
-            {info.origin && (
-              <div className="pv-detail">
-                <div className="pv-dhead"><Home size={18} /> Recipe from</div>
-                <p>{info.origin}</p>
-              </div>
-            )}
-            {info.shelfLife && (
-              <div className="pv-detail">
-                <div className="pv-dhead"><Clock size={18} /> Shelf life</div>
-                <p>{info.shelfLife}</p>
-              </div>
-            )}
-            {info.storage && (
-              <div className="pv-detail">
-                <div className="pv-dhead"><PackageCheck size={18} /> How to store</div>
-                <p>{info.storage}</p>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+      {info && <Difference product={product} info={info} />}
+      {info && <Quality product={product} info={info} />}
 
       <Faqs product={product} info={info} variants={variants} pairs={pairs} settings={settings} />
 
@@ -444,6 +408,100 @@ function Recommends({ items, catalog, cart, list }) {
         <button type="button" className="pv-recs-arrow r" onClick={() => scroll(1)} aria-label="Scroll right"><ChevronRight size={20} /></button>
       </div>
       {opt && <OptionsModal p={{ name: opt.p.name, image: photoFor(list, opt.p.name, opt.p.img) }} vs={opt.vs.map((x) => ({ ...x, inStock: x.inStock !== false }))} item={itemOf(opt)} cart={cart} web={list} onClose={() => setOpt(null)} />}
+    </section>
+  );
+}
+
+// "THE ADHVAITHA Difference" — what you get with this product
+const FEAT_DESC = [
+  [/preserv/, 'Nothing artificial — salt, oil and spices do the work.'],
+  [/sun/, 'Cured slowly under the sun, the traditional Andhra way.'],
+  [/cold|oil/, 'Cold-pressed oil for a real, rich flavour.'],
+  [/natural/, 'Only real ingredients you would find in Amma’s kitchen.'],
+  [/tradition|recipe|amma/, 'The same recipe, passed down through generations.'],
+  [/hand/, 'Mixed and packed by hand, never rushed.'],
+  [/fresh/, 'Made fresh in small batches every week.'],
+];
+function Chilli() {
+  return (
+    <svg viewBox="0 0 40 40" className="pv-dif-ic" aria-hidden="true">
+      <path d="M24 9c2-3 5-4 7-3-1 1-2 3-2 5" fill="none" stroke="#1d5b2e" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M27 12c3 3 2 9-3 14-5 6-12 8-17 7 4-2 8-6 10-11 2-6 6-12 10-10z" fill="#2f7a3e" stroke="#123f1f" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 17c-1 3-3 6-6 9" fill="none" stroke="#7fc08b" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+function Difference({ product, info }) {
+  const items = [];
+  for (const f of (info.features || []).slice(0, 3)) {
+    const hit = FEAT_DESC.find(([re]) => re.test(f.toLowerCase()));
+    items.push({ t: f, d: hit ? hit[1] : 'Made the way Amma makes it at home.' });
+  }
+  if (info.process || info.processText) items.push({ t: info.process || 'Handmade', d: info.processText || 'Made in small batches with care.' });
+  if (info.origin) items.push({ t: 'Amma’s recipe', d: `A traditional recipe from ${info.origin}.` });
+  if (info.shelfLife) items.push({ t: 'Stays fresh', d: `${info.shelfLife}.${info.storage ? ' ' + info.storage : ''}` });
+  const extra = [
+    { t: 'Small batches', d: 'Cooked in small quantities so every jar tastes homemade.' },
+    { t: 'Sealed & safe', d: 'Leak-proof sealed jars, packed with care for the journey.' },
+    { t: 'Real spices', d: 'Whole spices, roasted and ground in our own kitchen.' },
+  ];
+  for (const e of extra) if (items.length < 6) items.push(e);
+  return (
+    <section className="pv-section pv-dif">
+      <h2 className="pv-duo"><span className="pv-duo-a">The Adhvaitha</span><span className="pv-duo-b">Difference</span></h2>
+      <div className="pv-dif-card">
+        <span className="pv-dif-tag">★ WHAT YOU GET ★</span>
+        <div className="pv-dif-grid">
+          {items.slice(0, 6).map((it, i) => (
+            <div key={i} className="pv-dif-item">
+              <Chilli />
+              <div><h3>{it.t}</h3><p>{it.d}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// "QUALITY Ingredients" — what goes into the jar
+function Seal({ top, big }) {
+  return (
+    <div className="pv-seal">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d={Array.from({ length: 24 }).map((_, k) => { const a = (k / 24) * Math.PI * 2; const r = k % 2 ? 52 : 59; return `${k ? 'L' : 'M'}${(60 + r * Math.cos(a)).toFixed(1)} ${(60 + r * Math.sin(a)).toFixed(1)}`; }).join(' ') + 'Z'} />
+      </svg>
+      <span><b>{big}</b>{top && <small>{top}</small>}</span>
+    </div>
+  );
+}
+function Quality({ product, info }) {
+  const ings = info.ingredients || [];
+  const feats = info.features || [];
+  const f = feats.map((x) => x.toLowerCase());
+  const seals = [];
+  if (f.some((x) => x.includes('preserv'))) seals.push({ big: 'NO', top: 'PRESERVATIVES' });
+  if (f.some((x) => x.includes('sun'))) seals.push({ big: 'SUN', top: 'CURED' });
+  if (f.some((x) => x.includes('oil') || x.includes('cold'))) seals.push({ big: 'COLD', top: 'PRESSED OIL' });
+  for (const d of [{ big: 'HAND', top: 'MADE' }, { big: 'SMALL', top: 'BATCH' }, { big: 'AMMA’S', top: 'RECIPE' }, { big: '100%', top: 'VEG' }]) if (seals.length < 4) seals.push(d);
+  const text = ings.length
+    ? `We start with ${ings.slice(0, -1).join(', ')}${ings.length > 1 ? ' and ' : ''}${ings[ings.length - 1]}${info.highlight ? `, made with ${info.highlight}` : ''}. ${info.processText || 'Cooked slowly in small batches, the way Amma does it at home.'}`
+    : (info.about ? info.about.split(/(?<=\.)\s/).slice(0, 2).join(' ') : `${product.name} is made in small batches with real ingredients, the way Amma does it at home.`);
+  return (
+    <section className="pv-section pv-qual" id="inside" style={{ scrollMarginTop: 130 }}>
+      <h2 className="pv-duo"><span className="pv-duo-a">Quality</span><span className="pv-duo-b">Ingredients</span></h2>
+      <div className="pv-qual-card">
+        <div className="pv-qual-l">
+          <h3>Real ingredients. Amma’s recipe.</h3>
+          <p>{text}</p>
+          {ings.length > 0 && <div className="pv-qual-pills">{ings.slice(0, 8).map((g) => <span key={g}>{g}</span>)}</div>}
+          {feats.length > 0 && <div className="pv-qual-pills feat">{feats.slice(0, 3).map((g) => <span key={g}>{g}</span>)}</div>}
+          <Link href="/how-we-make-it" className="pv-qual-link">See how we make it</Link>
+        </div>
+        <div className="pv-qual-r">
+          {seals.slice(0, 4).map((x, i) => <Seal key={i} big={x.big} top={x.top} />)}
+        </div>
+      </div>
     </section>
   );
 }
@@ -753,7 +811,7 @@ function Skeleton() {
 }
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Yellowtail&display=swap');
 .pv-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:${font};font-size:.82rem;color:var(--aged-wood);margin-bottom:1.4rem}
 .pv-crumbs a{color:var(--aged-wood);text-decoration:none}.pv-crumbs a:hover{color:var(--terracotta)}
 .pv-crumbs span{color:var(--rich-brown);font-weight:700}
@@ -765,6 +823,35 @@ const css = `
 .pv-stage:hover .pv-hero{transform:scale(1.05) rotate(-1deg)}
 .pv-badge{position:absolute;top:18px;left:18px;background:var(--forest-green);color:#fff;font:800 .72rem ${font};letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
 .pv-off{position:absolute;top:18px;right:18px;background:var(--terracotta);color:#fff;font:800 .74rem ${font};padding:.4rem .7rem;border-radius:999px}
+.pv-duo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em .45em;margin:0 0 clamp(1.4rem,3vw,2.4rem);text-align:center}
+.pv-duo-a{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.6rem,6vw,5rem);line-height:.9;letter-spacing:-.01em;color:#111;transform:scaleY(1.08)}
+.pv-duo-b{font-family:'Yellowtail','Pacifico',cursive;font-size:clamp(2.6rem,6vw,5rem);line-height:1;color:#1f7a3a;transform:rotate(-4deg) translateY(.08em)}
+.pv-dif{background:#EEF7E1;border-radius:28px;padding:clamp(1.6rem,4vw,3rem) clamp(1rem,3vw,2.4rem)}
+.pv-dif-card{position:relative;background:#fff;border:2px solid #111;border-radius:22px;box-shadow:0 5px 0 #111;padding:clamp(2.2rem,4vw,3rem) clamp(1.2rem,4vw,3.5rem) clamp(1.6rem,3vw,2.4rem)}
+.pv-dif-tag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#D7143A;color:#fff;font:900 clamp(.85rem,1.4vw,1.1rem) ${font};letter-spacing:.02em;padding:.55rem 1.2rem;border:2px solid #111;white-space:nowrap}
+.pv-dif-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,2.6rem) clamp(1.2rem,3vw,2.6rem)}
+.pv-dif-item{display:flex;gap:.9rem;align-items:flex-start}
+.pv-dif-ic{flex:0 0 auto;width:46px;height:46px}
+.pv-dif-item h3{margin:0 0 .4rem;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1;letter-spacing:-.01em;color:#111}
+.pv-dif-item p{margin:0;font:500 clamp(.95rem,1.3vw,1.15rem) ${font};line-height:1.6;color:#333}
+.pv-qual{background:#F6DFA0;border-radius:28px;padding:clamp(1.6rem,4vw,3rem) clamp(1rem,3vw,2.4rem)}
+.pv-qual-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center;background:#25793D;border:2px solid #111;border-radius:26px;box-shadow:0 5px 0 #111;padding:clamp(1.4rem,4vw,3.2rem)}
+.pv-qual-l h3{margin:0 0 1.1rem;font:900 clamp(1.7rem,3.2vw,2.8rem) ${font};text-transform:uppercase;letter-spacing:.01em;line-height:1.1;color:#fff}
+.pv-qual-l p{margin:0 0 1.3rem;font:500 clamp(1rem,1.4vw,1.2rem) ${font};line-height:1.65;color:#fff}
+.pv-qual-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.7rem}
+.pv-qual-pills span{background:#EEF7E1;color:#1f6b35;border:2px solid #111;border-radius:999px;padding:.5rem 1.1rem;font:900 clamp(.78rem,1.1vw,.95rem) ${font};text-transform:uppercase;letter-spacing:.02em}
+.pv-qual-pills.feat span{background:#F5C451;color:#3b1408}
+.pv-qual-link{display:inline-block;margin-top:.8rem;color:#fff;font:800 clamp(1rem,1.4vw,1.2rem) ${font};text-decoration:underline;text-underline-offset:5px}
+.pv-qual-r{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2rem);background:#fff;border:2px solid #111;border-radius:22px;padding:clamp(1.2rem,3vw,2.4rem);justify-items:center}
+.pv-seal{position:relative;width:min(100%,170px);aspect-ratio:1/1;display:grid;place-items:center;transition:transform .3s}
+.pv-seal:hover{transform:rotate(-8deg) scale(1.05)}
+.pv-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.pv-seal svg path{fill:#8CC63F;stroke:#D8EEC0;stroke-width:5;paint-order:stroke}
+.pv-seal span{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1}
+.pv-seal b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;font-size:clamp(1.9rem,3.4vw,2.8rem);color:#111}
+.pv-seal small{font:900 clamp(.6rem,.95vw,.82rem) ${font};color:#111;letter-spacing:.02em;margin-top:.25rem;max-width:90%}
+@media (max-width:900px){.pv-dif-grid{grid-template-columns:1fr 1fr}.pv-qual-card{grid-template-columns:1fr}}
+@media (max-width:560px){.pv-dif-grid{grid-template-columns:1fr}.pv-dif-tag{font-size:.8rem}}
 .pv-faq{background:#EFE4D6;border-radius:28px;padding:clamp(1.4rem,3vw,2.4rem) clamp(1rem,3vw,2.2rem)}
 .pv-faq-title{text-align:center;font-family:'Archivo Black','Oswald','Bebas Neue',system-ui,sans-serif;font-weight:900;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.02em;color:#000;margin:0 0 clamp(1.2rem,3vw,2rem)}
 .pv-faq-list{display:flex;flex-direction:column;gap:10px}
