@@ -343,7 +343,8 @@ function FilterSidebar({
 
   return (
     <aside style={{ width: '280px', flexShrink: 0 }} className="sidebar-hide-mobile">
-      <div className="sidebar-sticky" style={{ position: 'sticky', top: '100px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto', scrollbarWidth: 'thin', paddingBottom: '1rem' }}>
+      <div className="sidebar-sticky" style={{ position: 'sticky', top: '136px', maxHeight: 'calc(100vh - 150px)', overflowY: 'auto', scrollbarWidth: 'none', paddingBottom: '1rem' }}>
+        <style>{`.sidebar-sticky::-webkit-scrollbar{display:none}`}</style>
         {/* Search Box */}
         <div
           style={{
@@ -914,72 +915,64 @@ function ProductsContent() {
               {/* phones: Ambhujakshi Specials as a swipe row */}
               <SpecialsSidebar variant="strip" />
               {/* More ways to shop: combo box, pairings, offers */}
-              <div className="shop-ways" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '2rem' }}>
+              <div className="shop-ways">
                 {[
-                  { href: '/combo-box', emoji: '🎁', title: "Amma's Combo Box", sub: 'Pick your jars · save more', bg: 'linear-gradient(135deg,#2D5A27,#1e3d1a)', fg: '#fff' },
+                  { href: '/combo-box', emoji: '🎁', title: "Amma's Combo Box", sub: 'Pick your jars, save more', bg: 'linear-gradient(135deg,#2D5A27,#1e3d1a)', fg: '#fff' },
                   { href: '/pairing', emoji: '💞', title: 'The Art of Pairing', sub: 'Two jars made for each other', bg: 'linear-gradient(135deg,#C4603A,#a34e2e)', fg: '#fff' },
-                  { href: '/offers', emoji: '🏷️', title: 'Offers & coupons', sub: 'Codes you can use today', bg: 'linear-gradient(135deg,#F6C66A,#E8A820)', fg: '#3D1F0A' },
+                  { href: '/offers', emoji: '🏷️', title: 'Offers & Coupons', sub: 'Codes you can use today', bg: 'linear-gradient(135deg,#F6C66A,#E8A820)', fg: '#3D1F0A' },
                 ].map((w) => (
-                  <Link key={w.href} href={w.href} className="shop-way" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '1rem 1.1rem', borderRadius: '18px', background: w.bg, color: w.fg, textDecoration: 'none', boxShadow: '0 14px 30px -20px rgba(61,31,10,.7)', transition: 'transform .2s ease' }}>
-                    <span style={{ fontSize: '1.8rem', lineHeight: 1 }}>{w.emoji}</span>
-                    <span style={{ display: 'flex', flexDirection: 'column', fontFamily: '"Inter", system-ui, sans-serif' }}>
-                      <b style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.08rem', fontWeight: 900 }}>{w.title}</b>
-                      <small style={{ fontWeight: 600, opacity: 0.85, fontSize: '0.8rem' }}>{w.sub}</small>
-                    </span>
-                    <span style={{ marginLeft: 'auto', fontWeight: 900 }}>→</span>
+                  <Link key={w.href} href={w.href} className="shop-way" style={{ background: w.bg, color: w.fg }}>
+                    <span className="shop-way-ic">{w.emoji}</span>
+                    <span className="shop-way-tx"><b>{w.title}</b><small>{w.sub}</small></span>
+                    <span className="shop-way-go" aria-hidden>→</span>
                   </Link>
                 ))}
-                <style>{`.shop-way:hover{transform:translateY(-3px)}`}</style>
               </div>
-              {/* Toolbar matching reference screenshot */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-                <p
-                  style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: '0.95rem',
-                    fontWeight: 800,
-                    color: '#141414',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    margin: 0,
-                  }}
-                >
-                  Showing {filteredProducts.length} Items
-                </p>
 
-                {/* Pill buttons: Default, A - Z, Most Popular */}
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+              {/* wide filter bar */}
+              <div className="shop-bar">
+                <div className="shop-bar-l">
+                  <span className="shop-count"><b>{filteredProducts.length}</b> {filteredProducts.length === 1 ? 'item' : 'items'}</span>
+                  {activeCategory !== FILTER_ALL && <button type="button" className="shop-chip" onClick={() => setActiveCategory(FILTER_ALL)}>{activeCategory} <i>×</i></button>}
+                  {dietaryFilters.map((d) => <button key={d} type="button" className="shop-chip" onClick={() => setDietaryFilters(dietaryFilters.filter((x) => x !== d))}>{d} <i>×</i></button>)}
+                  {searchQuery && <button type="button" className="shop-chip" onClick={() => setSearchQuery('')}>“{searchQuery}” <i>×</i></button>}
+                </div>
+                <div className="shop-sort" role="group" aria-label="Sort">
+                  <span className="shop-sort-l">Sort</span>
                   {[
-                    { id: 'Default', label: 'Default' },
-                    { id: 'A - Z', label: 'A - Z' },
-                    { id: 'Most Popular', label: 'Most Popular' },
+                    { id: 'Default', label: 'Featured' },
+                    { id: 'A - Z', label: 'A – Z' },
+                    { id: 'Most Popular', label: 'Most popular' },
                   ].map((opt) => {
                     const isActive = (sortBy === opt.id) || (opt.id === 'Default' && sortBy === SORT_FEATURED);
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setSortBy(opt.id)}
-                        style={{
-                          background: isActive ? '#141414' : '#FFFFFF',
-                          color: isActive ? '#FFFFFF' : '#141414',
-                          border: isActive ? 'none' : '1.8px solid #141414',
-                          borderRadius: '8px',
-                          padding: '0.6rem 1.35rem',
-                          fontFamily: "'Outfit', sans-serif",
-                          fontWeight: 700,
-                          fontSize: '0.92rem',
-                          cursor: 'pointer',
-                          boxShadow: isActive ? '0 4px 12px rgba(0,0,0,0.12)' : 'none',
-                          transition: 'all 0.18s ease',
-                        }}
-                      >
-                        {opt.label}
-                      </button>
-                    );
+                    return <button key={opt.id} type="button" aria-pressed={isActive} onClick={() => setSortBy(opt.id)} className={isActive ? 'on' : ''}>{opt.label}</button>;
                   })}
                 </div>
               </div>
+              <style>{`
+                .shop-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:1.4rem}
+                .shop-way{display:flex;align-items:center;gap:14px;min-height:92px;padding:1rem 1.1rem;border-radius:20px;text-decoration:none;box-shadow:0 14px 30px -20px rgba(61,31,10,.7);transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}
+                .shop-way:hover{transform:translateY(-3px);box-shadow:0 20px 36px -20px rgba(61,31,10,.8)}
+                .shop-way-ic{flex:0 0 52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.6rem}
+                .shop-way-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-family:"Inter",system-ui,sans-serif}
+                .shop-way-tx b{font-family:'Playfair Display',serif;font-weight:900;font-size:1.08rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                .shop-way-tx small{font-weight:600;font-size:.8rem;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                .shop-way-go{flex:0 0 34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+                .shop-way:hover .shop-way-go{transform:translateX(3px)}
+                .shop-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:18px;padding:.7rem .8rem .7rem 1.2rem;margin-bottom:2.4rem;box-shadow:0 10px 24px -20px rgba(61,31,10,.5)}
+                .shop-bar-l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
+                .shop-count{font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;color:#6b5547;margin-right:.4rem}
+                .shop-count b{color:#141414;font-size:1.05rem}
+                .shop-chip{display:inline-flex;align-items:center;gap:6px;border:0;background:#F5EFE0;color:#3b1408;border-radius:999px;padding:.35rem .5rem .35rem .8rem;font:700 .8rem 'Outfit',sans-serif;cursor:pointer}
+                .shop-chip i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#3b1408;color:#fff;display:grid;place-items:center;font-size:.75rem}
+                .shop-sort{display:flex;align-items:center;gap:4px;background:#F5EFE0;border-radius:12px;padding:4px}
+                .shop-sort-l{font:700 .78rem 'Outfit',sans-serif;color:#8a6a5a;letter-spacing:.08em;text-transform:uppercase;padding:0 .6rem 0 .5rem}
+                .shop-sort button{border:0;background:transparent;border-radius:9px;padding:.55rem 1rem;font:700 .88rem 'Outfit',sans-serif;color:#3b1408;cursor:pointer;transition:background .15s,color .15s}
+                .shop-sort button.on{background:#141414;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+                .shop-sort button:not(.on):hover{background:rgba(255,255,255,.7)}
+                @media (max-width:1100px){.shop-ways{grid-template-columns:1fr 1fr 1fr}.shop-way{min-height:80px;padding:.8rem}.shop-way-ic{flex-basis:42px;height:42px;font-size:1.3rem}.shop-way-go{display:none}}
+                @media (max-width:760px){.shop-ways{grid-template-columns:1fr}.shop-way-go{display:grid}.shop-bar{padding:.7rem}.shop-sort{width:100%;justify-content:space-between}.shop-sort-l{display:none}.shop-sort button{flex:1}}
+              `}</style>
 
               {/* Grid */}
               <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '3rem' }}>
