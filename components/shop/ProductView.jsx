@@ -166,7 +166,7 @@ export default function ProductView({ slug }) {
             )}
             <div className="pv-stage">
               <div className="pv-ring" aria-hidden />
-              <span className="pv-blob" aria-hidden />
+              <svg className="pv-blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M189.5 100.0C189.8 106.3 168.0 110.8 166.3 119.1C164.6 127.4 182.8 144.6 179.2 149.9C175.5 155.1 151.3 144.9 144.5 150.4C137.7 155.8 144.1 179.2 138.4 182.5C132.7 185.7 118.7 169.8 110.3 170.0C101.8 170.1 94.6 183.9 87.8 183.2C80.9 182.6 76.5 169.4 69.2 166.1C61.9 162.7 49.1 167.9 44.0 163.3C38.9 158.8 42.9 145.3 38.5 138.7C34.1 132.1 18.6 130.2 17.5 123.7C16.4 117.3 32.5 108.1 31.7 100.0C30.9 91.9 12.4 81.8 12.7 74.9C13.1 68.0 28.8 64.9 33.9 58.4C39.0 51.8 37.0 39.2 43.2 35.8C49.4 32.3 63.6 41.9 70.9 37.5C78.1 33.0 79.9 11.6 86.7 9.0C93.4 6.5 102.8 20.8 111.4 22.1C120.1 23.5 132.7 13.0 138.7 17.0C144.7 21.0 140.1 41.1 147.5 46.3C154.9 51.4 180.1 41.9 183.0 47.7C185.9 53.6 163.8 72.6 164.9 81.3C166.0 90.0 189.3 93.7 189.5 100.0Z" /></svg>
               {['s1', 's2', 's3', 's4'].map((k) => <span key={k} className={`pv-spark ${k}`} aria-hidden>✦</span>)}
               {stamp && <span className="pv-stamp" aria-hidden><svg viewBox="0 0 120 120"><defs><path id="pvc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#pvc">{`${stamp.ring} • ${stamp.ring} • `}</textPath></text><g><text x="60" y="58" textAnchor="middle" className="big">{stamp.big}</text><text x="60" y="76" textAnchor="middle" className="sm">{stamp.small}</text></g></svg></span>}
               {media[img]?.type === 'video' ? (
@@ -358,7 +358,6 @@ function RecFlower({ color }) {
     <svg viewBox="0 0 200 200" className="pv-rf" aria-hidden="true" style={{ '--rf': color }}>
       {Array.from({ length: 12 }).map((_, k) => <ellipse key={k} cx="100" cy="36" rx="23" ry="42" transform={`rotate(${k * 30} 100 100)`} />)}
       <circle cx="100" cy="100" r="64" />
-      <circle cx="100" cy="100" r="86" fill="none" className="pv-rf-dash" />
     </svg>
   );
 }
@@ -965,8 +964,9 @@ const css = `
 .pv-band .pv-note{background:rgba(255,255,255,.92)}
 .pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible;aspect-ratio:1/1}
 .pv-band .pv-ring{display:none}
-.pv-blob{position:absolute;width:86%;aspect-ratio:1/1;background:var(--bg2);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:pvBlob 16s ease-in-out infinite}
-@keyframes pvBlob{50%{border-radius:58% 42% 38% 62% / 57% 36% 64% 43%;transform:rotate(14deg)}}
+.pv-blob{position:absolute;width:96%;height:96%;overflow:visible;animation:pvBlob 40s linear infinite}
+.pv-blob path{fill:var(--bg2);filter:drop-shadow(0 0 0 transparent)}
+@keyframes pvBlob{to{transform:rotate(360deg)}}
 .pv-band .pv-hero{width:84%;height:84%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
 .pv-band .pv-stage:hover .pv-hero{transform:scale(1.04)}
 .pv-spark{position:absolute;color:#fff;font-size:34px;animation:pvTw 2.8s ease-in-out infinite;pointer-events:none;z-index:2}
