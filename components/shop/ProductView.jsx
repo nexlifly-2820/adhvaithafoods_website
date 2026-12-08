@@ -222,6 +222,8 @@ export default function ProductView({ slug }) {
         </div>
       </section>
 
+      {info?.about && <About text={info.about} />}
+
       {info && (info.ingredients?.length > 0 || info.shelfLife || info.storage || info.origin || info.process) && (
         <section className="pv-section" id="inside" style={{ scrollMarginTop: 130 }}>
           <h2 className="pv-h2">Inside the jar</h2>
@@ -351,6 +353,20 @@ function Recommends({ items, catalog, cart, list }) {
         })}
       </div>
       {opt && <OptionsModal p={{ name: opt.p.name, image: photoFor(list, opt.p.name, opt.p.img) }} vs={opt.vs.map((x) => ({ ...x, inStock: x.inStock !== false }))} item={itemOf(opt)} cart={cart} web={list} onClose={() => setOpt(null)} />}
+    </section>
+  );
+}
+
+// "About the product" (Admin → Shop catalogue → product → About)
+function About({ text }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <section className="pv-section pv-about">
+      <button type="button" className="pv-about-h" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <h2 className="pv-h2" style={{ margin: 0 }}>About the product</h2>
+        <span aria-hidden="true">{open ? '−' : '+'}</span>
+      </button>
+      {open && <div className="pv-about-b">{String(text).split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div>}
     </section>
   );
 }
@@ -557,6 +573,11 @@ const css = `
 .pv-stage:hover .pv-hero{transform:scale(1.05) rotate(-1deg)}
 .pv-badge{position:absolute;top:18px;left:18px;background:var(--forest-green);color:#fff;font:800 .72rem ${font};letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
 .pv-off{position:absolute;top:18px;right:18px;background:var(--terracotta);color:#fff;font:800 .74rem ${font};padding:.4rem .7rem;border-radius:999px}
+.pv-about{background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:22px;padding:1.2rem 1.4rem}
+.pv-about-h{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;cursor:pointer;padding:0;text-align:left;color:var(--rich-brown)}
+.pv-about-h span{font:400 1.8rem ${font};line-height:1;color:var(--rich-brown)}
+.pv-about-b{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(139,94,60,.25)}
+.pv-about-b p{font-family:${font};color:#4a3a2e;font-size:1rem;line-height:1.8;margin:0 0 .8rem;max-width:80ch}.pv-about-b p:last-child{margin:0}
 .pv-gal{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
 .pv-gal:has(.pv-stage:only-child){grid-template-columns:1fr}
 .pv-thumbs{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none}
