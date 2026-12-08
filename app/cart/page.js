@@ -68,254 +68,291 @@ export default function CartPage() {
   const saved = cart.reduce((s, x) => { const m = lineInfo(x).mrp; return s + (m > x.price ? (m - x.price) * x.qty : 0); }, 0) + (bill?.discount || 0);
   const okOffers = offers.filter((o) => o.ok);
   const lockedOffers = offers.filter((o) => !o.ok);
-  const shownOffers = showAll ? [...okOffers, ...lockedOffers] : [...okOffers, ...lockedOffers].slice(0, 2);
+  const shownOffers = showAll ? [...okOffers, ...lockedOffers] : [...okOffers, ...lockedOffers].slice(0, 3);
 
   if (!hydrated) return <ShopShell><p style={{ fontFamily: sans, color: MUTED }}>Loading…</p></ShopShell>;
 
+  const n = cartCount(cart);
+  const pct = free > 0 ? Math.min(100, (itemsTotal / free) * 100) : 100;
+
   return (
     <ShopShell>
-      <div className="ajc">
-        <div className="ajc-head">
+      <div className="kc">
+        {/* header */}
+        <header className="kc-head">
           <div>
-            <div className="ajc-eyebrow">AMMA&apos;S BASKET</div>
-            <h1 className="ajc-title">Your Cart</h1>
+            <span className="kc-kick">Amma&apos;s basket</span>
+            <h1>Your cart{n > 0 && <em>{n} {n > 1 ? 'items' : 'item'}</em>}</h1>
           </div>
-          {cart.length > 0 && <div className="ajc-count">{cartCount(cart)} item{cartCount(cart) > 1 ? 's' : ''}</div>}
-        </div>
+          {cart.length > 0 && (
+            <ol className="kc-steps" aria-label="Checkout steps">
+              <li className="on"><i>1</i>Cart</li>
+              <li><i>2</i>Address</li>
+              <li><i>3</i>Payment</li>
+            </ol>
+          )}
+        </header>
 
-        {catalog?.notice && <div className="ajc-notice">📢 {catalog.notice}</div>}
+        {catalog?.notice && <div className="kc-notice">{catalog.notice}</div>}
 
         {!cart.length ? (
-          <div className="ajc-card ajc-empty">
-            <div style={{ fontSize: '3.2rem' }}>🏺</div>
-            <h2 className="ajc-h2">Your basket is empty</h2>
-            <p className="ajc-muted">Pick something fresh from Amma&apos;s kitchen.</p>
-            <Link href="/products#shop" className="ajc-btn">Browse products</Link>
+          <div className="kc-empty">
+            <img src="/images/home/poster.jpg" alt="" />
+            <div>
+              <h2>Your basket is empty</h2>
+              <p>Amma has fresh pickles, podis and sweets waiting for you.</p>
+              <Link href="/" className="kc-cta">Start shopping</Link>
+            </div>
           </div>
         ) : (
-          <div className="ajc-grid">
-            {/* LEFT: items */}
-            <div>
+          <div className="kc-grid">
+            <section>
               {free > 0 && (
-                <div className="ajc-card ajc-free">
-                  <div className="ajc-free-text">
-                    {toFree > 0 ? <>Add <b>{rupees(toFree)}</b> more for <b>FREE delivery</b> 🚚</> : <>🎉 You&apos;ve unlocked <b>FREE delivery</b></>}
+                <div className={`kc-free ${toFree > 0 ? '' : 'done'}`}>
+                  <div className="kc-free-top">
+                    <span>{toFree > 0 ? <>You&apos;re <b>{rupees(toFree)}</b> away from free delivery</> : <><b>Free delivery</b> unlocked on this order</>}</span>
+                    <span className="kc-free-goal">{rupees(free)}</span>
                   </div>
-                  <div className="ajc-bar"><div style={{ width: `${Math.min(100, (itemsTotal / free) * 100)}%` }} /></div>
+                  <div className="kc-track"><div style={{ width: `${pct}%` }}><i /></div></div>
                 </div>
               )}
 
-              <div className="ajc-card" style={{ padding: '0.4rem 0' }}>
+              <div className="kc-list">
                 {cart.map((x) => {
                   const k = lineKey(x);
                   const { out, mrp, combo } = lineInfo(x);
+                  const off = mrp > x.price ? Math.round((1 - x.price / mrp) * 100) : 0;
                   return (
-                    <div key={k} className={`ajc-line ${out ? 'is-out' : ''}`}>
-                      <div className="ajc-thumb">
+                    <article key={k} className={`kc-line ${out ? 'out' : ''}`}>
+                      <div className="kc-pic">
                         <img src={imgSrc(x.image)} alt="" onError={(e) => { e.currentTarget.src = '/images/products/mango-pickle-real.jpg'; }} />
+                        {off > 0 && <span>-{off}%</span>}
                       </div>
-                      <div className="ajc-info">
-                        <div className="ajc-name">{x.name}</div>
-                        <div className="ajc-meta">
-                          <span className="ajc-size">{x.weight}</span>
-                          <span>{rupees(x.price)}</span>
-                          {mrp > x.price && <span className="ajc-mrp">{rupees(mrp)}</span>}
-                          {mrp > x.price && <span className="ajc-off">{Math.round((1 - x.price / mrp) * 100)}% off</span>}
+                      <div className="kc-mid">
+                        <h3>{x.name}</h3>
+                        <div className="kc-meta">
+                          <span className="kc-size">{x.weight}</span>
+                          <span className="kc-unit">{rupees(x.price)} each</span>
                         </div>
-                        {combo && <div className="ajc-combo">🎁 {(combo.jars || []).join(' · ')}</div>}
-                        {out && <div className="ajc-out">Not available right now — please remove</div>}
-                        <div className="ajc-actions">
-                          <div className="ajc-qty">
+                        {combo && <div className="kc-combo">{(combo.jars || []).join(' · ')}</div>}
+                        {out && <div className="kc-oos">Not available right now — please remove</div>}
+                        <div className="kc-ctrl">
+                          <div className="kc-qty">
                             <button aria-label="Less" onClick={() => setQty(k, x.qty - 1)}>−</button>
                             <span>{x.qty}</span>
                             <button aria-label="More" onClick={() => setQty(k, x.qty + 1)} disabled={out}>+</button>
                           </div>
-                          <button className="ajc-remove" onClick={() => removeLine(k)}>Remove</button>
+                          <button className="kc-rm" onClick={() => removeLine(k)}>Remove</button>
                         </div>
                       </div>
-                      <div className="ajc-price">
-                        {rupees(x.price * x.qty)}
-                        {mrp > x.price && <small>Saved {rupees((mrp - x.price) * x.qty)}</small>}
+                      <div className="kc-amt">
+                        <b>{rupees(x.price * x.qty)}</b>
+                        {mrp > x.price && <s>{rupees(mrp * x.qty)}</s>}
                       </div>
-                    </div>
+                    </article>
                   );
                 })}
-                <Link href="/products#shop" className="ajc-more">+ Add more items</Link>
+                <Link href="/" className="kc-more"><span>+</span> Add more from Amma&apos;s kitchen</Link>
               </div>
-              <div className="ajc-trust">
-                <div><span>🥘</span><b>Made fresh</b><small>Cooked in small batches</small></div>
-                <div><span>🚚</span><b>{free > 0 ? `Free over ${rupees(free)}` : 'Fast delivery'}</b><small>Packed with care</small></div>
-                <div><span>🔒</span><b>Secure payment</b><small>UPI · cards · COD</small></div>
-              </div>
-            </div>
 
-            {/* RIGHT: coupons + bill */}
-            <div className="ajc-side">
-              <div className="ajc-card ajc-bill">
-                <div className="ajc-section">🧾 Bill details</div>
-                {!bill ? <div className="ajc-muted">{busy ? 'Working out your bill…' : ''}</div> : (
-                  <>
-                    <Row l={`Items (${cartCount(cart)})`} r={rupees(bill.itemsTotal)} />
-                    <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <span style={{ color: GREEN, fontWeight: 800 }}>FREE</span>} />
-                    {bill.packing > 0 && <Row l="Packing" r={rupees(bill.packing)} />}
-                    {bill.gst > 0 && <Row l="GST" r={rupees(bill.gst)} />}
-                    {bill.discount > 0 && <Row l={`Coupon ${bill.coupon || ''}`} r={`−${rupees(bill.discount)}`} green />}
-                    <div className="ajc-dash" />
-                    <div className="ajc-total"><span>To pay</span><span>{rupees(bill.total)}</span></div>
-                    {saved > 0 && <div className="ajc-saved">🎉 You&apos;re saving {rupees(saved)} on this order</div>}
-                  </>
-                )}
-                <button className="ajc-btn ajc-checkout" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
-                  {stockProblem ? 'Remove unavailable items' : <>Proceed to checkout <span>{bill ? rupees(bill.total) : ''} →</span></>}
-                </button>
-                <div className="ajc-safe">🔒 Secure payments · UPI, cards, net banking{catalog?.codEnabled !== false ? ' · Cash on Delivery' : ''}</div>
-              </div>
-              <div className="ajc-card">
-                <div className="ajc-section">🎟️ Coupons & offers</div>
+              <ul className="kc-promise">
+                <li><b>Small batches</b><span>Cooked the week you order</span></li>
+                <li><b>No preservatives</b><span>Cold-pressed oils, real spices</span></li>
+                <li><b>Leak-proof packing</b><span>Sealed jars, safe delivery</span></li>
+              </ul>
+            </section>
+
+            <aside className="kc-side">
+              <div className="kc-receipt">
+                <div className="kc-rhead">
+                  <span>Order summary</span>
+                  {busy && <i className="kc-spin" aria-label="Updating" />}
+                </div>
+
                 {applied ? (
-                  <div className="ajc-applied">
-                    <div>
-                      <div className="ajc-applied-code">{applied} applied</div>
-                      {bill?.discount > 0 && <div className="ajc-applied-save">You save {rupees(bill.discount)} on this order</div>}
-                    </div>
+                  <div className="kc-applied">
+                    <div><b>{applied}</b><span>{bill?.discount > 0 ? `− ${rupees(bill.discount)} saved` : 'applied'}</span></div>
                     <button onClick={() => apply('')}>Remove</button>
                   </div>
                 ) : (
-                  <form className="ajc-code" onSubmit={(e) => { e.preventDefault(); if (code.trim()) apply(code); }}>
-                    <input placeholder="Enter coupon code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
+                  <form className="kc-code" onSubmit={(e) => { e.preventDefault(); if (code.trim()) apply(code); }}>
+                    <input placeholder="Coupon code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label="Coupon code" />
                     <button disabled={!code.trim()}>Apply</button>
                   </form>
                 )}
-                {err && <div className="ajc-err">{err}</div>}
+                {err && <div className="kc-err">{err}</div>}
 
-                <div className="ajc-tickets">
-                  {shownOffers.map((o) => (
-                    <div key={o.code} className={`ajc-ticket ${o.ok ? '' : 'is-locked'} ${applied === o.code ? 'is-on' : ''}`}>
-                      <div className="ajc-stub">
-                        <div className="ajc-stub-title">{o.title || o.code}</div>
-                      </div>
-                      <div className="ajc-ticket-body">
-                        <div className="ajc-ticket-sub">{o.sub}</div>
-                        <div className="ajc-ticket-row">
-                          <span className="ajc-chip">{o.code}</span>
-                          {applied === o.code ? <span className="ajc-tick">✓ Applied</span>
-                            : o.ok ? <button className="ajc-apply" onClick={() => apply(o.code)}>Apply</button>
-                            : <span className="ajc-lock">🔒</span>}
-                        </div>
-                        {!o.ok && o.reason && <div className="ajc-reason">{o.reason}</div>}
-                      </div>
-                    </div>
-                  ))}
+                {shownOffers.length > 0 && !applied && (
+                  <div className="kc-offers">
+                    {shownOffers.map((o) => (
+                      <button key={o.code} type="button" disabled={!o.ok} onClick={() => o.ok && apply(o.code)} className={`kc-offer ${o.ok ? '' : 'locked'}`} title={o.reason || ''}>
+                        <span className="kc-ocode">{o.code}</span>
+                        <span className="kc-otext">{o.ok ? (o.title || o.sub) : (o.reason || o.sub)}</span>
+                        <span className="kc-oact">{o.ok ? 'Apply' : 'Locked'}</span>
+                      </button>
+                    ))}
+                    {offers.length > 2 && <button type="button" className="kc-all" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer offers' : `See all ${offers.length} offers`}</button>}
+                  </div>
+                )}
+                {!token && <div className="kc-hint">First-order coupons unlock after you log in at checkout.</div>}
+
+                <div className="kc-rows">
+                  {!bill ? <div className="kc-hint">{busy ? 'Working out your bill…' : ''}</div> : (
+                    <>
+                      <Row l={`Items (${n})`} r={rupees(bill.itemsTotal)} />
+                      <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <em className="kc-free-tag">FREE</em>} />
+                      {bill.packing > 0 && <Row l="Packing" r={rupees(bill.packing)} />}
+                      {bill.gst > 0 && <Row l="GST" r={rupees(bill.gst)} />}
+                      {bill.discount > 0 && <Row l={`Coupon ${bill.coupon || ''}`} r={`− ${rupees(bill.discount)}`} green />}
+                    </>
+                  )}
                 </div>
-                {offers.length > 2 && <button className="ajc-link" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show less' : `View all ${offers.length} offers`}</button>}
-                {!token && <div className="ajc-hint">First-order coupons unlock after you log in at checkout.</div>}
+                {bill && (
+                  <div className="kc-total">
+                    <span>To pay</span>
+                    <b>{rupees(bill.total)}</b>
+                  </div>
+                )}
+                {bill && saved > 0 && <div className="kc-saved">You save <b>{rupees(saved)}</b> on this order</div>}
+                <button className="kc-cta kc-go" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
+                  {stockProblem ? 'Remove unavailable items' : 'Proceed to checkout'}
+                  {!stockProblem && <span aria-hidden="true">→</span>}
+                </button>
+                <div className="kc-pay">
+                  <span>UPI</span><span>Cards</span><span>Net banking</span>{catalog?.codEnabled !== false && <span>COD</span>}
+                </div>
+                <div className="kc-zig" aria-hidden="true" />
               </div>
-
-            </div>
+            </aside>
           </div>
         )}
+
         {cart.length > 0 && bill && (
-          <div className="ajc-mbar">
+          <div className="kc-mbar">
             <div><small>To pay</small><b>{rupees(bill.total)}</b></div>
-            <button className="ajc-btn" disabled={stockProblem} onClick={() => router.push('/checkout')}>{stockProblem ? 'Remove unavailable' : 'Checkout →'}</button>
+            <button className="kc-cta" disabled={stockProblem} onClick={() => router.push('/checkout')}>{stockProblem ? 'Remove unavailable' : 'Checkout →'}</button>
           </div>
         )}
       </div>
 
       <style>{`
-        .ajc { font-family: ${sans}; color: ${INK}; }
-        .ajc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
-        .ajc-eyebrow { font-size: .72rem; letter-spacing: .22em; font-weight: 800; color: ${MAROON}; }
-        .ajc-title { font-family: ${serif}; font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: ${INK}; line-height: 1.05; margin: .2rem 0 0; }
-        .ajc-count { background: ${INK}; color: #fff; border-radius: 999px; padding: .35rem .9rem; font-size: .78rem; font-weight: 800; white-space: nowrap; }
-        .ajc-card { background: #fff; border-radius: 20px; border: 1px solid rgba(139,94,60,.14); box-shadow: 0 12px 30px rgba(61,31,10,.06); padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
-        .ajc-notice { background: #FFF3D6; border: 1px solid ${GOLD}; border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
-        .ajc-empty { text-align: center; padding: 3rem 1.5rem; }
-        .ajc-h2 { font-family: ${serif}; font-weight: 800; font-size: 1.4rem; margin: .4rem 0; }
-        .ajc-muted { color: ${MUTED}; font-size: .92rem; margin-bottom: 1.2rem; }
-        .ajc-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: ${MAROON}; color: #fff; border: none; border-radius: 999px; padding: .95rem 1.6rem; font-weight: 800; font-size: .95rem; letter-spacing: .02em; cursor: pointer; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 10px 22px rgba(122,20,38,.25); }
-        .ajc-btn:hover:not(:disabled) { transform: translateY(-1px); }
-        .ajc-btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
-        .ajc-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-        .ajc-side { position: sticky; top: 140px; }
-        .ajc-free { padding: .9rem 1.2rem; background: linear-gradient(135deg, #FFF8EC, #FDF0DA); }
-        .ajc-free-text { font-size: .9rem; margin-bottom: .55rem; }
-        .ajc-bar { height: 8px; border-radius: 8px; background: rgba(139,94,60,.15); overflow: hidden; }
-        .ajc-bar > div { height: 100%; background: linear-gradient(90deg, ${GOLD}, ${GREEN}); border-radius: 8px; transition: width .4s ease; }
-        .ajc-line { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px dashed rgba(139,94,60,.2); }
-        .ajc-line.is-out { background: #FFF6F5; }
-        .ajc-thumb { width: 92px; height: 92px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #FFFDF7, #F6E9D2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .ajc-thumb img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
-        .ajc-info { flex: 1; min-width: 0; }
-        .ajc-name { font-family: ${serif}; font-weight: 900; font-size: 1.12rem; color: #111; line-height: 1.2; }
-        .ajc-meta { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; font-size: .88rem; color: ${MUTED}; flex-wrap: wrap; }
-        .ajc-size { background: ${CREAM}; border: 1px solid rgba(217,164,65,.6); color: ${MAROON}; font-weight: 800; font-size: .72rem; padding: .15rem .55rem; border-radius: 999px; }
-        .ajc-mrp { text-decoration: line-through; opacity: .7; }
-        .ajc-combo { font-size: .8rem; color: ${MAROON}; margin-top: .3rem; line-height: 1.35; }
-        .ajc-out { color: #B3261E; font-size: .78rem; font-weight: 700; margin-top: .25rem; }
-        .ajc-actions { display: flex; align-items: center; gap: .8rem; margin-top: .55rem; }
-        .ajc-qty { display: inline-flex; align-items: center; background: ${INK}; border-radius: 999px; overflow: hidden; }
-        .ajc-qty button { width: 34px; height: 32px; border: none; background: transparent; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
-        .ajc-qty button:disabled { opacity: .4; }
-        .ajc-qty span { color: #fff; min-width: 24px; text-align: center; font-weight: 800; font-size: .9rem; }
-        .ajc-remove { background: none; border: none; color: ${MUTED}; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-        .ajc-price { font-weight: 900; font-size: 1.1rem; white-space: nowrap; align-self: flex-start; padding-top: .2rem; text-align: right; display: flex; flex-direction: column; gap: .2rem; } .ajc-price small { font-size: .72rem; font-weight: 800; color: ${GREEN}; background: #EEF6EA; padding: .15rem .5rem; border-radius: 999px; } .ajc-off { color: ${GREEN}; font-weight: 800; font-size: .78rem; }
-        .ajc-more { display: block; padding: .9rem 1.25rem; color: ${MAROON}; font-weight: 800; text-decoration: none; font-size: .9rem; } .ajc-more:hover { background: ${CREAM}; }
-        .ajc-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: 1rem; }
-        .ajc-trust > div { background: #fff; border: 1px solid rgba(139,94,60,.14); border-radius: 16px; padding: .8rem .9rem; display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; }
-        .ajc-trust span { grid-row: span 2; font-size: 1.5rem; } .ajc-trust b { font-size: .85rem; } .ajc-trust small { font-size: .74rem; color: ${MUTED}; }
-        .ajc-mbar { display: none; }
-        .ajc-section { font-weight: 900; font-size: 1rem; margin-bottom: .8rem; }
-        .ajc-code { display: flex; border: 1.5px dashed ${GOLD}; border-radius: 14px; overflow: hidden; background: ${CREAM}; }
-        .ajc-code input { flex: 1; min-width: 0; border: none; background: transparent; padding: .75rem .9rem; font-size: .95rem; font-weight: 700; letter-spacing: .06em; outline: none; color: ${INK}; }
-        .ajc-code button { border: none; background: ${INK}; color: #fff; font-weight: 800; padding: 0 1.1rem; cursor: pointer; }
-        .ajc-code button:disabled { opacity: .4; }
-        .ajc-applied { display: flex; justify-content: space-between; align-items: center; gap: .6rem; background: #EEF6EA; border: 1.5px solid rgba(45,90,39,.35); border-radius: 14px; padding: .75rem .9rem; }
-        .ajc-applied-code { font-weight: 900; color: ${GREEN}; }
-        .ajc-applied-save { font-size: .82rem; color: ${GREEN}; }
-        .ajc-applied button { background: none; border: none; color: #B3261E; font-weight: 800; cursor: pointer; }
-        .ajc-err { color: #B3261E; background: #FDECEA; border-radius: 10px; padding: .55rem .8rem; font-size: .85rem; margin-top: .6rem; }
-        .ajc-tickets { display: flex; flex-direction: column; gap: .65rem; margin-top: .9rem; }
-        .ajc-ticket { display: flex; border-radius: 14px; overflow: hidden; border: 1px solid rgba(122,20,38,.18); background: #fff; position: relative; }
-        .ajc-ticket.is-on { border-color: ${GREEN}; box-shadow: 0 0 0 2px rgba(45,90,39,.15); }
-        .ajc-ticket.is-locked { opacity: .75; } .ajc-ticket.is-locked .ajc-chip { opacity: .7; }
-        .ajc-stub { width: 96px; flex-shrink: 0; background: linear-gradient(160deg, ${MAROON}, #4A0A14); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: .6rem; position: relative; }
-        .ajc-stub::after { content: ''; position: absolute; right: -7px; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle at 7px 7px, #fff 5px, transparent 5.5px) 0 0 / 14px 14px repeat-y; }
-        .ajc-ticket.is-locked .ajc-stub { background: linear-gradient(160deg, #8F8278, #5E544D); }
-        .ajc-stub-title { font-family: ${serif}; font-weight: 900; font-size: .9rem; line-height: 1.15; color: ${GOLD}; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; text-transform: uppercase; letter-spacing: .02em; }
-        .ajc-ticket-body { flex: 1; min-width: 0; padding: .65rem .8rem .65rem 1.1rem; }
-        .ajc-ticket-sub { font-size: .82rem; color: ${INK}; line-height: 1.35; }
-        .ajc-ticket-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .45rem; }
-        .ajc-chip { border: 1.5px dashed ${GOLD}; color: ${MAROON}; background: ${CREAM}; font-weight: 900; font-size: .74rem; letter-spacing: .08em; padding: .18rem .55rem; border-radius: 8px; }
-        .ajc-apply { background: none; border: none; color: ${MAROON}; font-weight: 900; font-size: .85rem; cursor: pointer; letter-spacing: .04em; }
-        .ajc-tick { color: ${GREEN}; font-weight: 900; font-size: .82rem; }
-        .ajc-reason { font-size: .74rem; color: #8A5A00; margin-top: .3rem; }
-        .ajc-link { background: none; border: none; color: ${MAROON}; font-weight: 800; font-size: .85rem; cursor: pointer; margin-top: .7rem; padding: 0; }
-        .ajc-hint { font-size: .78rem; color: ${MUTED}; margin-top: .6rem; }
-        .ajc-row { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem 0; font-size: .93rem; }
-        .ajc-dash { border-top: 1.5px dashed rgba(139,94,60,.35); margin: .65rem 0; }
-        .ajc-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 1.35rem; color: #111; }
-        .ajc-saved { margin-top: .7rem; background: #EEF6EA; color: ${GREEN}; font-weight: 800; font-size: .85rem; padding: .55rem .8rem; border-radius: 10px; text-align: center; }
-        .ajc-checkout { width: 100%; margin-top: 1rem; justify-content: space-between; }
-        .ajc-checkout span { opacity: .9; }
-        .ajc-safe { text-align: center; font-size: .76rem; color: ${MUTED}; margin-top: .7rem; }
-        .ajc-bill { border: 1.5px solid rgba(122,20,38,.18); background: linear-gradient(180deg, #fff, #FFFBF4); }
-        @media (max-width: 900px) {
-          .ajc-grid { grid-template-columns: 1fr; }
-          .ajc-side { position: static; display: flex; flex-direction: column-reverse; }
-          .ajc { padding-bottom: 84px; }
-          .ajc-mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid rgba(139,94,60,.2); box-shadow: 0 -8px 24px rgba(0,0,0,.08); padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 1rem; }
-          .ajc-mbar small { display: block; font-size: .72rem; color: ${MUTED}; } .ajc-mbar b { font-size: 1.2rem; }
-          .ajc-mbar .ajc-btn { padding: .8rem 1.4rem; }
+        .kc { --ink:#2b1308; --maroon:#7A1426; --brick:#8b2a1c; --gold:#D9A441; --cream:#fff8ec; --paper:#fffdf8; --muted:#7a6457; --green:#1f5a3d; font-family:${sans}; color:var(--ink); }
+        .kc-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; padding-bottom:1.1rem; margin-bottom:1.3rem; border-bottom:2px solid rgba(139,42,28,.12); }
+        .kc-kick { font-size:.72rem; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:#c4603a; }
+        .kc-head h1 { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:clamp(2rem,4vw,3rem); line-height:1; margin:.3rem 0 0; color:#3b1408; display:flex; align-items:center; gap:.8rem; letter-spacing:.01em; }
+        .kc-head h1 em { font-style:normal; font-family:${sans}; text-transform:none; font-size:.85rem; font-weight:800; letter-spacing:0; color:var(--brick); background:#f8e6cf; padding:.35rem .75rem; border-radius:999px; }
+        .kc-steps { display:flex; gap:.4rem; list-style:none; margin:0; padding:0; font-size:.82rem; font-weight:700; color:#a48b7c; }
+        .kc-steps li { display:flex; align-items:center; gap:.45rem; }
+        .kc-steps li + li::before { content:''; width:28px; height:2px; background:#e6d3bf; margin-right:.2rem; }
+        .kc-steps i { font-style:normal; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:2px solid #e6d3bf; font-size:.75rem; }
+        .kc-steps li.on { color:var(--brick); } .kc-steps li.on i { background:var(--brick); border-color:var(--brick); color:#fff; }
+        .kc-notice { background:#fff3d6; border-left:4px solid var(--gold); border-radius:10px; padding:.75rem 1rem; margin-bottom:1rem; font-size:.92rem; }
+        .kc-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr); gap:clamp(1rem,2.5vw,2rem); align-items:start; }
+
+        .kc-free { background:linear-gradient(120deg,#3b1408,#7A1426); color:#fff; border-radius:18px; padding:1rem 1.2rem 1.1rem; margin-bottom:1rem; box-shadow:0 14px 30px -18px rgba(122,20,38,.8); }
+        .kc-free.done { background:linear-gradient(120deg,#1f5a3d,#2f7a52); }
+        .kc-free-top { display:flex; justify-content:space-between; gap:1rem; font-size:.93rem; margin-bottom:.7rem; }
+        .kc-free-top b { color:#F5C451; } .kc-free.done .kc-free-top b { color:#fff; }
+        .kc-free-goal { font-weight:800; opacity:.8; font-size:.85rem; }
+        .kc-track { height:10px; border-radius:99px; background:rgba(255,255,255,.18); overflow:visible; }
+        .kc-track > div { position:relative; height:100%; border-radius:99px; background:linear-gradient(90deg,#F5A623,#F5C451); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+        .kc-track i { position:absolute; right:-9px; top:50%; width:18px; height:18px; transform:translateY(-50%); border-radius:50%; background:#fff; border:4px solid #F5A623; box-shadow:0 0 0 4px rgba(245,166,35,.25); }
+
+        .kc-list { background:var(--paper); border:1px solid #efdfcb; border-radius:20px; overflow:hidden; }
+        .kc-line { display:grid; grid-template-columns:104px 1fr auto; gap:1.1rem; align-items:center; padding:1.1rem 1.2rem; border-bottom:1px solid #f1e4d4; transition:background .2s; }
+        .kc-line:hover { background:#fffaf2; }
+        .kc-line.out { background:#fff4f2; }
+        .kc-pic { position:relative; width:104px; height:104px; border-radius:16px; background:radial-gradient(circle at 50% 42%,#fffaf0 0%,#f5e2c4 100%); display:grid; place-items:center; }
+        .kc-pic img { width:88%; height:88%; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(80,40,10,.22)); }
+        .kc-pic span { position:absolute; top:6px; left:6px; background:#c62828; color:#fff; font-size:.68rem; font-weight:900; padding:.15rem .4rem; border-radius:6px; }
+        .kc-mid { min-width:0; }
+        .kc-mid h3 { margin:0; font-family:'Playfair Display',Georgia,serif; font-weight:800; font-size:1.2rem; color:#1c0d05; line-height:1.2; }
+        .kc-meta { display:flex; gap:.6rem; align-items:center; margin-top:.35rem; flex-wrap:wrap; }
+        .kc-size { font-size:.75rem; font-weight:800; color:var(--brick); border:1.5px solid #e9cfa8; background:var(--cream); padding:.12rem .55rem; border-radius:7px; }
+        .kc-unit { font-size:.85rem; color:var(--muted); }
+        .kc-combo { font-size:.8rem; color:var(--brick); margin-top:.35rem; }
+        .kc-oos { color:#b3261e; font-size:.8rem; font-weight:700; margin-top:.3rem; }
+        .kc-ctrl { display:flex; align-items:center; gap:1rem; margin-top:.7rem; }
+        .kc-qty { display:inline-flex; align-items:center; border:1.5px solid #e2cdb3; border-radius:12px; background:#fff; overflow:hidden; }
+        .kc-qty button { width:36px; height:34px; border:0; background:transparent; font-size:1.15rem; font-weight:800; color:var(--brick); cursor:pointer; transition:background .15s; }
+        .kc-qty button:hover:not(:disabled) { background:#fbeee0; } .kc-qty button:disabled { opacity:.35; }
+        .kc-qty span { min-width:30px; text-align:center; font-weight:800; }
+        .kc-rm { border:0; background:none; color:#9a8579; font-size:.82rem; font-weight:700; cursor:pointer; padding:0; }
+        .kc-rm:hover { color:#b3261e; }
+        .kc-amt { text-align:right; align-self:start; padding-top:.15rem; display:flex; flex-direction:column; gap:.15rem; }
+        .kc-amt b { font-size:1.2rem; color:#1c0d05; } .kc-amt s { font-size:.82rem; color:#a8968a; }
+        .kc-more { display:flex; align-items:center; gap:.6rem; padding:1rem 1.2rem; font-weight:800; color:var(--brick); text-decoration:none; font-size:.92rem; }
+        .kc-more span { width:26px; height:26px; border-radius:50%; border:2px dashed #d9a441; display:grid; place-items:center; }
+        .kc-more:hover { background:#fff6ea; }
+
+        .kc-promise { list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid #efdfcb; border-radius:16px; overflow:hidden; background:var(--paper); }
+        .kc-promise li { padding:.9rem 1rem; display:flex; flex-direction:column; gap:.15rem; border-left:1px solid #f1e4d4; }
+        .kc-promise li:first-child { border-left:0; }
+        .kc-promise b { font-size:.85rem; color:var(--brick); text-transform:uppercase; letter-spacing:.06em; } .kc-promise span { font-size:.8rem; color:var(--muted); }
+
+        .kc-side { position:sticky; top:140px; }
+        .kc-receipt { position:relative; background:var(--paper); border:1px solid #efdfcb; border-radius:20px 20px 6px 6px; padding:1.3rem 1.3rem 1.6rem; box-shadow:0 24px 50px -30px rgba(61,31,10,.45); }
+        .kc-zig { position:absolute; left:0; right:0; bottom:-10px; height:12px; background:linear-gradient(-45deg,transparent 6px,var(--paper) 0) 0 0/12px 12px repeat-x, linear-gradient(45deg,transparent 6px,var(--paper) 0) 0 0/12px 12px repeat-x; filter:drop-shadow(0 2px 0 #efdfcb); }
+        .kc-rhead { display:flex; justify-content:space-between; align-items:center; font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:1.35rem; color:#3b1408; letter-spacing:.02em; margin-bottom:.9rem; }
+        .kc-spin { width:16px; height:16px; border-radius:50%; border:2px solid #e6d3bf; border-top-color:var(--brick); animation:kcSpin .7s linear infinite; }
+        @keyframes kcSpin { to { transform:rotate(360deg); } }
+        .kc-code { display:flex; border:1.5px solid #e2cdb3; border-radius:12px; overflow:hidden; background:#fff; transition:border-color .2s; }
+        .kc-code:focus-within { border-color:var(--brick); }
+        .kc-code input { flex:1; min-width:0; border:0; padding:.75rem .9rem; font-size:.92rem; font-weight:700; letter-spacing:.08em; outline:none; background:transparent; color:var(--ink); }
+        .kc-code button { border:0; background:var(--brick); color:#fff; font-weight:800; padding:0 1.2rem; cursor:pointer; }
+        .kc-code button:disabled { background:#d9c6b4; cursor:not-allowed; }
+        .kc-applied { display:flex; justify-content:space-between; align-items:center; gap:.6rem; border:1.5px dashed #2f7a52; background:#eef6ef; border-radius:12px; padding:.65rem .9rem; }
+        .kc-applied b { display:block; color:var(--green); letter-spacing:.08em; } .kc-applied span { font-size:.8rem; color:var(--green); }
+        .kc-applied button { border:0; background:none; color:#b3261e; font-weight:800; cursor:pointer; }
+        .kc-err { margin-top:.5rem; color:#b3261e; font-size:.83rem; }
+        .kc-offers { display:flex; flex-direction:column; gap:.45rem; margin-top:.75rem; }
+        .kc-offer { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; text-align:left; border:1px solid #eedcc6; background:#fff; border-radius:12px; padding:.55rem .7rem; cursor:pointer; transition:border-color .2s, transform .15s; font-family:inherit; }
+        .kc-offer:hover:not(:disabled) { border-color:var(--gold); transform:translateY(-1px); }
+        .kc-offer.locked { cursor:default; opacity:.7; }
+        .kc-ocode { font-weight:900; font-size:.72rem; letter-spacing:.08em; color:var(--brick); background:var(--cream); border:1.5px dashed var(--gold); border-radius:7px; padding:.2rem .45rem; }
+        .kc-otext { font-size:.8rem; color:var(--ink); line-height:1.3; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+        .kc-oact { font-size:.78rem; font-weight:900; color:var(--brick); } .kc-offer.locked .kc-oact { color:#a8968a; }
+        .kc-all { border:0; background:none; color:var(--brick); font-weight:800; font-size:.82rem; cursor:pointer; text-align:left; padding:.2rem 0; }
+        .kc-hint { font-size:.78rem; color:var(--muted); margin-top:.6rem; }
+        .kc-rows { margin-top:1.1rem; padding-top:1rem; border-top:1.5px dashed #e6d3bf; }
+        .ajc-row { display:flex; justify-content:space-between; gap:1rem; padding:.3rem 0; font-size:.93rem; color:#5d4537; }
+        .ajc-row span:last-child { color:var(--ink); font-weight:700; }
+        .kc-free-tag { font-style:normal; color:var(--green); font-weight:900; letter-spacing:.06em; }
+        .kc-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:.8rem; padding-top:.9rem; border-top:1.5px dashed #e6d3bf; }
+        .kc-total span { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:1.1rem; color:#3b1408; letter-spacing:.03em; }
+        .kc-total b { font-size:1.7rem; color:#1c0d05; }
+        .kc-saved { margin-top:.6rem; font-size:.85rem; color:var(--green); background:#eef6ef; border-radius:10px; padding:.5rem .75rem; text-align:center; }
+        .kc-cta { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; background:var(--brick); color:#fff; border:0; border-radius:14px; padding:1rem 1.5rem; font-weight:800; font-size:1rem; letter-spacing:.02em; cursor:pointer; text-decoration:none; transition:transform .15s, box-shadow .15s, background .2s; box-shadow:0 12px 24px -12px rgba(139,42,28,.9); }
+        .kc-cta:hover:not(:disabled) { background:#6f1f14; transform:translateY(-1px); }
+        .kc-cta:disabled { background:#cdb8a6; box-shadow:none; cursor:not-allowed; }
+        .kc-go { width:100%; margin-top:1rem; justify-content:space-between; }
+        .kc-go span { font-size:1.2rem; transition:transform .2s; } .kc-go:hover span { transform:translateX(4px); }
+        .kc-pay { display:flex; justify-content:center; gap:.4rem; flex-wrap:wrap; margin-top:.8rem; }
+        .kc-pay span { font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8a6a5a; border:1px solid #eadac7; border-radius:6px; padding:.2rem .5rem; background:#fff; }
+
+        .kc-empty { display:grid; grid-template-columns:minmax(0,320px) 1fr; gap:2rem; align-items:center; background:var(--paper); border:1px solid #efdfcb; border-radius:24px; padding:1.5rem; }
+        .kc-empty img { width:100%; border-radius:18px; }
+        .kc-empty h2 { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:2rem; margin:0 0 .4rem; color:#3b1408; }
+        .kc-empty p { color:var(--muted); margin:0 0 1.2rem; }
+        .kc-mbar { display:none; }
+
+        @media (max-width:980px) {
+          .kc-grid { grid-template-columns:1fr; }
+          .kc-side { position:static; }
+          .kc { padding-bottom:86px; }
+          .kc-mbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #eadac7; box-shadow:0 -10px 26px rgba(0,0,0,.08); padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items:center; justify-content:space-between; gap:1rem; }
+          .kc-mbar small { display:block; font-size:.72rem; color:var(--muted); } .kc-mbar b { font-size:1.25rem; }
+          .kc-mbar .kc-cta { padding:.8rem 1.4rem; }
         }
-        @media (max-width: 520px) {
-          .ajc-line { padding: .9rem .9rem; gap: .75rem; }
-          .ajc-thumb { width: 68px; height: 68px; }
-          .ajc-name { font-size: 1rem; }
-          .ajc-card { padding: 1rem; border-radius: 18px; }
-          .ajc-stub { width: 80px; }
-          .ajc-trust { grid-template-columns: 1fr; }
-          .ajc-trust > div { padding: .6rem .8rem; }
+        @media (max-width:600px) {
+          .kc-steps { display:none; }
+          .kc-line { grid-template-columns:78px 1fr; gap:.8rem; padding:.95rem; }
+          .kc-pic { width:78px; height:78px; }
+          .kc-amt { grid-column:2; flex-direction:row; align-items:baseline; gap:.5rem; text-align:left; padding:0; }
+          .kc-mid h3 { font-size:1.05rem; }
+          .kc-promise { grid-template-columns:1fr; } .kc-promise li { border-left:0; border-top:1px solid #f1e4d4; } .kc-promise li:first-child { border-top:0; }
+          .kc-empty { grid-template-columns:1fr; text-align:center; }
+          .kc-empty img { max-width:260px; margin:0 auto; }
         }
       `}</style>
     </ShopShell>
