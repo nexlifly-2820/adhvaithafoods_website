@@ -68,7 +68,7 @@ export default function CartPage() {
   const saved = cart.reduce((s, x) => { const m = lineInfo(x).mrp; return s + (m > x.price ? (m - x.price) * x.qty : 0); }, 0) + (bill?.discount || 0);
   const okOffers = offers.filter((o) => o.ok);
   const lockedOffers = offers.filter((o) => !o.ok);
-  const shownOffers = showAll ? [...okOffers, ...lockedOffers] : [...okOffers, ...lockedOffers].slice(0, 3);
+  const shownOffers = showAll ? [...okOffers, ...lockedOffers] : [...okOffers, ...lockedOffers].slice(0, 2);
 
   if (!hydrated) return <ShopShell><p style={{ fontFamily: sans, color: MUTED }}>Loading…</p></ShopShell>;
 
@@ -120,6 +120,7 @@ export default function CartPage() {
                           <span className="ajc-size">{x.weight}</span>
                           <span>{rupees(x.price)}</span>
                           {mrp > x.price && <span className="ajc-mrp">{rupees(mrp)}</span>}
+                          {mrp > x.price && <span className="ajc-off">{Math.round((1 - x.price / mrp) * 100)}% off</span>}
                         </div>
                         {combo && <div className="ajc-combo">🎁 {(combo.jars || []).join(' · ')}</div>}
                         {out && <div className="ajc-out">Not available right now — please remove</div>}
@@ -132,16 +133,43 @@ export default function CartPage() {
                           <button className="ajc-remove" onClick={() => removeLine(k)}>Remove</button>
                         </div>
                       </div>
-                      <div className="ajc-price">{rupees(x.price * x.qty)}</div>
+                      <div className="ajc-price">
+                        {rupees(x.price * x.qty)}
+                        {mrp > x.price && <small>Saved {rupees((mrp - x.price) * x.qty)}</small>}
+                      </div>
                     </div>
                   );
                 })}
                 <Link href="/products#shop" className="ajc-more">+ Add more items</Link>
               </div>
+              <div className="ajc-trust">
+                <div><span>🥘</span><b>Made fresh</b><small>Cooked in small batches</small></div>
+                <div><span>🚚</span><b>{free > 0 ? `Free over ${rupees(free)}` : 'Fast delivery'}</b><small>Packed with care</small></div>
+                <div><span>🔒</span><b>Secure payment</b><small>UPI · cards · COD</small></div>
+              </div>
             </div>
 
             {/* RIGHT: coupons + bill */}
             <div className="ajc-side">
+              <div className="ajc-card ajc-bill">
+                <div className="ajc-section">🧾 Bill details</div>
+                {!bill ? <div className="ajc-muted">{busy ? 'Working out your bill…' : ''}</div> : (
+                  <>
+                    <Row l={`Items (${cartCount(cart)})`} r={rupees(bill.itemsTotal)} />
+                    <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <span style={{ color: GREEN, fontWeight: 800 }}>FREE</span>} />
+                    {bill.packing > 0 && <Row l="Packing" r={rupees(bill.packing)} />}
+                    {bill.gst > 0 && <Row l="GST" r={rupees(bill.gst)} />}
+                    {bill.discount > 0 && <Row l={`Coupon ${bill.coupon || ''}`} r={`−${rupees(bill.discount)}`} green />}
+                    <div className="ajc-dash" />
+                    <div className="ajc-total"><span>To pay</span><span>{rupees(bill.total)}</span></div>
+                    {saved > 0 && <div className="ajc-saved">🎉 You&apos;re saving {rupees(saved)} on this order</div>}
+                  </>
+                )}
+                <button className="ajc-btn ajc-checkout" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
+                  {stockProblem ? 'Remove unavailable items' : <>Proceed to checkout <span>{bill ? rupees(bill.total) : ''} →</span></>}
+                </button>
+                <div className="ajc-safe">🔒 Secure payments · UPI, cards, net banking{catalog?.codEnabled !== false ? ' · Cash on Delivery' : ''}</div>
+              </div>
               <div className="ajc-card">
                 <div className="ajc-section">🎟️ Coupons & offers</div>
                 {applied ? (
@@ -179,39 +207,26 @@ export default function CartPage() {
                     </div>
                   ))}
                 </div>
-                {offers.length > 3 && <button className="ajc-link" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show less' : `View all ${offers.length} offers`}</button>}
+                {offers.length > 2 && <button className="ajc-link" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show less' : `View all ${offers.length} offers`}</button>}
                 {!token && <div className="ajc-hint">First-order coupons unlock after you log in at checkout.</div>}
               </div>
 
-              <div className="ajc-card ajc-bill">
-                <div className="ajc-section">🧾 Bill details</div>
-                {!bill ? <div className="ajc-muted">{busy ? 'Working out your bill…' : ''}</div> : (
-                  <>
-                    <Row l={`Items (${cartCount(cart)})`} r={rupees(bill.itemsTotal)} />
-                    <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <span style={{ color: GREEN, fontWeight: 800 }}>FREE</span>} />
-                    {bill.packing > 0 && <Row l="Packing" r={rupees(bill.packing)} />}
-                    {bill.gst > 0 && <Row l="GST" r={rupees(bill.gst)} />}
-                    {bill.discount > 0 && <Row l={`Coupon ${bill.coupon || ''}`} r={`−${rupees(bill.discount)}`} green />}
-                    <div className="ajc-dash" />
-                    <div className="ajc-total"><span>To pay</span><span>{rupees(bill.total)}</span></div>
-                    {saved > 0 && <div className="ajc-saved">🎉 You&apos;re saving {rupees(saved)} on this order</div>}
-                  </>
-                )}
-                <button className="ajc-btn ajc-checkout" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
-                  {stockProblem ? 'Remove unavailable items' : <>Proceed to checkout <span>{bill ? rupees(bill.total) : ''} →</span></>}
-                </button>
-                <div className="ajc-safe">🔒 Secure payments · UPI, cards, net banking{catalog?.codEnabled !== false ? ' · Cash on Delivery' : ''}</div>
-              </div>
             </div>
+          </div>
+        )}
+        {cart.length > 0 && bill && (
+          <div className="ajc-mbar">
+            <div><small>To pay</small><b>{rupees(bill.total)}</b></div>
+            <button className="ajc-btn" disabled={stockProblem} onClick={() => router.push('/checkout')}>{stockProblem ? 'Remove unavailable' : 'Checkout →'}</button>
           </div>
         )}
       </div>
 
       <style>{`
         .ajc { font-family: ${sans}; color: ${INK}; }
-        .ajc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+        .ajc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
         .ajc-eyebrow { font-size: .72rem; letter-spacing: .22em; font-weight: 800; color: ${MAROON}; }
-        .ajc-title { font-family: ${serif}; font-weight: 900; font-size: clamp(2rem, 4.5vw, 2.8rem); color: ${INK}; line-height: 1.05; margin: .2rem 0 0; }
+        .ajc-title { font-family: ${serif}; font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: ${INK}; line-height: 1.05; margin: .2rem 0 0; }
         .ajc-count { background: ${INK}; color: #fff; border-radius: 999px; padding: .35rem .9rem; font-size: .78rem; font-weight: 800; white-space: nowrap; }
         .ajc-card { background: #fff; border-radius: 20px; border: 1px solid rgba(139,94,60,.14); box-shadow: 0 12px 30px rgba(61,31,10,.06); padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
         .ajc-notice { background: #FFF3D6; border: 1px solid ${GOLD}; border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
@@ -229,7 +244,7 @@ export default function CartPage() {
         .ajc-bar > div { height: 100%; background: linear-gradient(90deg, ${GOLD}, ${GREEN}); border-radius: 8px; transition: width .4s ease; }
         .ajc-line { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px dashed rgba(139,94,60,.2); }
         .ajc-line.is-out { background: #FFF6F5; }
-        .ajc-thumb { width: 84px; height: 84px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #FFFDF7, #F6E9D2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ajc-thumb { width: 92px; height: 92px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #FFFDF7, #F6E9D2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ajc-thumb img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
         .ajc-info { flex: 1; min-width: 0; }
         .ajc-name { font-family: ${serif}; font-weight: 900; font-size: 1.12rem; color: #111; line-height: 1.2; }
@@ -244,8 +259,12 @@ export default function CartPage() {
         .ajc-qty button:disabled { opacity: .4; }
         .ajc-qty span { color: #fff; min-width: 24px; text-align: center; font-weight: 800; font-size: .9rem; }
         .ajc-remove { background: none; border: none; color: ${MUTED}; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-        .ajc-price { font-weight: 900; font-size: 1.05rem; white-space: nowrap; align-self: flex-start; padding-top: .2rem; }
-        .ajc-more { display: block; padding: .9rem 1.25rem; color: ${MAROON}; font-weight: 800; text-decoration: none; font-size: .9rem; }
+        .ajc-price { font-weight: 900; font-size: 1.1rem; white-space: nowrap; align-self: flex-start; padding-top: .2rem; text-align: right; display: flex; flex-direction: column; gap: .2rem; } .ajc-price small { font-size: .72rem; font-weight: 800; color: ${GREEN}; background: #EEF6EA; padding: .15rem .5rem; border-radius: 999px; } .ajc-off { color: ${GREEN}; font-weight: 800; font-size: .78rem; }
+        .ajc-more { display: block; padding: .9rem 1.25rem; color: ${MAROON}; font-weight: 800; text-decoration: none; font-size: .9rem; } .ajc-more:hover { background: ${CREAM}; }
+        .ajc-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: 1rem; }
+        .ajc-trust > div { background: #fff; border: 1px solid rgba(139,94,60,.14); border-radius: 16px; padding: .8rem .9rem; display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; }
+        .ajc-trust span { grid-row: span 2; font-size: 1.5rem; } .ajc-trust b { font-size: .85rem; } .ajc-trust small { font-size: .74rem; color: ${MUTED}; }
+        .ajc-mbar { display: none; }
         .ajc-section { font-weight: 900; font-size: 1rem; margin-bottom: .8rem; }
         .ajc-code { display: flex; border: 1.5px dashed ${GOLD}; border-radius: 14px; overflow: hidden; background: ${CREAM}; }
         .ajc-code input { flex: 1; min-width: 0; border: none; background: transparent; padding: .75rem .9rem; font-size: .95rem; font-weight: 700; letter-spacing: .06em; outline: none; color: ${INK}; }
@@ -259,11 +278,11 @@ export default function CartPage() {
         .ajc-tickets { display: flex; flex-direction: column; gap: .65rem; margin-top: .9rem; }
         .ajc-ticket { display: flex; border-radius: 14px; overflow: hidden; border: 1px solid rgba(122,20,38,.18); background: #fff; position: relative; }
         .ajc-ticket.is-on { border-color: ${GREEN}; box-shadow: 0 0 0 2px rgba(45,90,39,.15); }
-        .ajc-ticket.is-locked { opacity: .62; }
-        .ajc-stub { width: 92px; flex-shrink: 0; background: linear-gradient(160deg, ${MAROON}, #4A0A14); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: .6rem; position: relative; }
+        .ajc-ticket.is-locked { opacity: .75; } .ajc-ticket.is-locked .ajc-chip { opacity: .7; }
+        .ajc-stub { width: 96px; flex-shrink: 0; background: linear-gradient(160deg, ${MAROON}, #4A0A14); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: .6rem; position: relative; }
         .ajc-stub::after { content: ''; position: absolute; right: -7px; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle at 7px 7px, #fff 5px, transparent 5.5px) 0 0 / 14px 14px repeat-y; }
         .ajc-ticket.is-locked .ajc-stub { background: linear-gradient(160deg, #8F8278, #5E544D); }
-        .ajc-stub-title { font-family: ${serif}; font-weight: 900; font-size: 1.05rem; line-height: 1.1; color: ${GOLD}; }
+        .ajc-stub-title { font-family: ${serif}; font-weight: 900; font-size: .9rem; line-height: 1.15; color: ${GOLD}; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; text-transform: uppercase; letter-spacing: .02em; }
         .ajc-ticket-body { flex: 1; min-width: 0; padding: .65rem .8rem .65rem 1.1rem; }
         .ajc-ticket-sub { font-size: .82rem; color: ${INK}; line-height: 1.35; }
         .ajc-ticket-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .45rem; }
@@ -275,21 +294,28 @@ export default function CartPage() {
         .ajc-hint { font-size: .78rem; color: ${MUTED}; margin-top: .6rem; }
         .ajc-row { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem 0; font-size: .93rem; }
         .ajc-dash { border-top: 1.5px dashed rgba(139,94,60,.35); margin: .65rem 0; }
-        .ajc-total { display: flex; justify-content: space-between; font-weight: 900; font-size: 1.25rem; }
+        .ajc-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 1.35rem; color: #111; }
         .ajc-saved { margin-top: .7rem; background: #EEF6EA; color: ${GREEN}; font-weight: 800; font-size: .85rem; padding: .55rem .8rem; border-radius: 10px; text-align: center; }
         .ajc-checkout { width: 100%; margin-top: 1rem; justify-content: space-between; }
         .ajc-checkout span { opacity: .9; }
         .ajc-safe { text-align: center; font-size: .76rem; color: ${MUTED}; margin-top: .7rem; }
+        .ajc-bill { border: 1.5px solid rgba(122,20,38,.18); background: linear-gradient(180deg, #fff, #FFFBF4); }
         @media (max-width: 900px) {
           .ajc-grid { grid-template-columns: 1fr; }
-          .ajc-side { position: static; }
+          .ajc-side { position: static; display: flex; flex-direction: column-reverse; }
+          .ajc { padding-bottom: 84px; }
+          .ajc-mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid rgba(139,94,60,.2); box-shadow: 0 -8px 24px rgba(0,0,0,.08); padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 1rem; }
+          .ajc-mbar small { display: block; font-size: .72rem; color: ${MUTED}; } .ajc-mbar b { font-size: 1.2rem; }
+          .ajc-mbar .ajc-btn { padding: .8rem 1.4rem; }
         }
         @media (max-width: 520px) {
           .ajc-line { padding: .9rem .9rem; gap: .75rem; }
           .ajc-thumb { width: 68px; height: 68px; }
           .ajc-name { font-size: 1rem; }
           .ajc-card { padding: 1rem; border-radius: 18px; }
-          .ajc-stub { width: 78px; }
+          .ajc-stub { width: 80px; }
+          .ajc-trust { grid-template-columns: 1fr; }
+          .ajc-trust > div { padding: .6rem .8rem; }
         }
       `}</style>
     </ShopShell>
