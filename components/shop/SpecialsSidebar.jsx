@@ -8,6 +8,8 @@ import { useWebProducts, photoFor, slugify, productHref, FALLBACK_IMG } from './
 
 const font = '"Inter", system-ui, sans-serif';
 let cache = null;
+// shown until the admin server answers (or if it can't be reached): the app's built-in specials, priced from the website list
+const BUILT_IN = ['Gongura Pickle', 'Tomato Pickle', 'Kandi Podi', 'Chekkalu', 'Ariselu', 'Kaju Mixture'];
 
 export default function SpecialsSidebar({ variant = 'sidebar' }) {
   const list = useWebProducts();
@@ -15,24 +17,38 @@ export default function SpecialsSidebar({ variant = 'sidebar' }) {
   useEffect(() => {
     if (cache) return;
     let on = true;
-    api('shop/specials').then(({ ok, data: d }) => { if (ok) { cache = d; if (on) setData(d); } });
+    api('shop/specials').then(({ ok, data: d }) => {
+      if (ok && d?.items?.length) { cache = d; if (on) setData(d); }
+      else if (on) setData({ fallback: true });
+    });
     return () => { on = false; };
   }, []);
-  if (!data?.settings?.enabled || !data.items?.length) return null;
+  let view = data;
+  if (data?.fallback) {
+    const items = BUILT_IN.map((n) => {
+      const p = (list || []).find((x) => slugify(x.name) === slugify(n)) || (list || []).find((x) => slugify(x.name).includes(slugify(n)));
+      if (!p) return null;
+      const vs = (p.variants || []).filter((v) => v.price > 0);
+      return { id: n, name: p.name, image: p.img, features: [], variants: vs.length ? [vs[0]] : [] };
+    }).filter(Boolean);
+    view = { settings: { enabled: true, title: 'AMBHUJAKSHI', subtitle: 'SPECIALS', tagline: 'Seen through the Lotus Eye' }, items };
+  }
+  if (!view?.settings?.enabled || !view.items?.length) return null;
+  const d0 = view;
 
   const hrefFor = (name) => {
     const hit = (list || []).find((p) => slugify(p.name) === slugify(name));
     return hit ? productHref(hit) : `/products?q=${encodeURIComponent(name)}#shop`;
   };
-  const items = data.items;
+  const items = d0.items;
 
   return (
     <section className={`asp asp-${variant}`} aria-label="Ambhujakshi Specials">
       <div className="asp-head">
         <span className="asp-lotus" aria-hidden>❀</span>
         <div>
-          <div className="asp-title">{data.settings.title} <em>{data.settings.subtitle}</em></div>
-          {data.settings.tagline && <div className="asp-tag">{data.settings.tagline}</div>}
+          <div className="asp-title">{d0.settings.title} <em>{d0.settings.subtitle}</em></div>
+          {d0.settings.tagline && <div className="asp-tag">{d0.settings.tagline}</div>}
         </div>
       </div>
       <div className="asp-list">
@@ -56,7 +72,7 @@ export default function SpecialsSidebar({ variant = 'sidebar' }) {
       </div>
       <style>{`
         .asp{font-family:${font}}
-        .asp-sidebar{margin-top:1.5rem;border-radius:18px;overflow:hidden;background:linear-gradient(170deg,#4A0B1D 0%,#2A0610 100%);color:#fff;box-shadow:0 18px 40px -26px rgba(74,11,29,.9)}
+        .asp-sidebar{margin:0 0 1.5rem;border-radius:18px;overflow:hidden;background:linear-gradient(170deg,#4A0B1D 0%,#2A0610 100%);color:#fff;box-shadow:0 18px 40px -26px rgba(74,11,29,.9)}
         .asp-head{display:flex;align-items:center;gap:10px;padding:1rem 1.1rem .8rem}
         .asp-lotus{width:38px;height:38px;border-radius:50%;background:rgba(232,168,32,.18);color:#F0BC40;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
         .asp-title{font:900 1.02rem 'Playfair Display',serif;letter-spacing:.06em}

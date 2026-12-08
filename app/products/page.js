@@ -389,6 +389,9 @@ function FilterSidebar({
           </svg>
         </div>
 
+        {/* Ambhujakshi Specials — same as the app */}
+        <SpecialsSidebar variant="sidebar" />
+
         {/* Product Type Header Card */}
         <div
           style={{
@@ -522,8 +525,6 @@ function FilterSidebar({
           </button>
         </div>
 
-        {/* Ambhujakshi Specials — same as the app */}
-        <SpecialsSidebar variant="sidebar" />
       </div>
     </aside>
   );
