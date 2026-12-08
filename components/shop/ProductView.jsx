@@ -169,7 +169,7 @@ export default function ProductView({ slug }) {
       <nav aria-label="Breadcrumb" className="pv-crumbs">
         <Link href="/">Home</Link><ChevronRight size={14} />
         <Link href="/products#shop">Products</Link><ChevronRight size={14} />
-        {product.category && <><Link href={`/products?category=${encodeURIComponent(product.category)}#shop`}>{product.category}</Link><ChevronRight size={14} /></>}
+        {product.category && <><Link href={`/products?category=${encodeURIComponent(product.category)}#shop`}>{({ "Prepared Foods": "Pickles", "Salts, spices, soups": "Podis & Powders", "Ready-to-eat savouries": "Snacks", "Indian Sweets & Snacks": "Sweets" })[product.category] || product.category}</Link><ChevronRight size={14} /></>}
         <span aria-current="page">{product.name}</span>
       </nav>
 

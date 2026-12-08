@@ -20,6 +20,8 @@ import SpecialsSidebar from '@/components/shop/SpecialsSidebar';
 
 // Constants extracted to avoid magic strings and improve maintainability
 const FILTER_ALL = 'All';
+// our category names for the website's product groups
+const CAT_LABEL = { 'Prepared Foods': 'Pickles', 'Salts, spices, soups': 'Podis & Powders', 'Ready-to-eat savouries': 'Snacks', 'Indian Sweets & Snacks': 'Sweets' };
 const SORT_FEATURED = 'Featured';
 const SORT_TOP_RATED = 'Top Rated';
 const DISPLAY_WEIGHT = 'min 250g - 2kg';
@@ -390,8 +392,6 @@ function FilterSidebar({
           </svg>
         </div>
 
-        {/* Ambhujakshi Specials — same as the app */}
-        <SpecialsSidebar variant="sidebar" />
 
         {/* Product Type Header Card */}
         <div
@@ -419,10 +419,10 @@ function FilterSidebar({
         {/* Checkbox Options: The Four Types of Products */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem', padding: '0.2rem 0.5rem 1.75rem' }}>
           {[
-            { id: 'Prepared Foods', label: 'Prepared Foods' },
-            { id: 'Salts, spices, soups', label: 'Salts, Spices, Soups' },
-            { id: 'Ready-to-eat savouries', label: 'Ready-to-eat Savouries' },
-            { id: 'Indian Sweets & Snacks', label: 'Indian Sweets & Snacks' },
+            { id: 'Prepared Foods', label: 'Pickles' },
+            { id: 'Salts, spices, soups', label: 'Podis & Powders' },
+            { id: 'Ready-to-eat savouries', label: 'Snacks' },
+            { id: 'Indian Sweets & Snacks', label: 'Sweets' },
           ].map((item) => {
             const isChecked = dietaryFilters.includes(item.id);
             return (
@@ -526,6 +526,8 @@ function FilterSidebar({
           </button>
         </div>
 
+        {/* Ambhujakshi Specials — below the filters */}
+        <div style={{ marginTop: '1.5rem' }}><SpecialsSidebar variant="sidebar" /></div>
       </div>
     </aside>
   );
@@ -844,7 +846,7 @@ function ProductsContent() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#7E1D3B" style={{ flexShrink: 0 }}>
                   <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
                 </svg>
-                <span>Prepared Foods</span>
+                <span>Pickles</span>
               </button>
 
               {/* Tab 3: Ready-to-eat savouries with Cyan Starburst */}
@@ -860,7 +862,7 @@ function ProductsContent() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#00A3C4" style={{ flexShrink: 0 }}>
                   <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
                 </svg>
-                <span>Savouries</span>
+                <span>Snacks</span>
               </button>
 
               {/* Tab 4: Salts, spices, soups with Orange Starburst */}
@@ -876,7 +878,7 @@ function ProductsContent() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#E85D04" style={{ flexShrink: 0 }}>
                   <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
                 </svg>
-                <span>Spices & Soups</span>
+                <span>Podis & Powders</span>
               </button>
 
               {/* Tab 5: Indian Sweets & Snacks with Tan Starburst */}
@@ -892,7 +894,7 @@ function ProductsContent() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#C49767" style={{ flexShrink: 0 }}>
                   <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
                 </svg>
-                <span>Sweets & Snacks</span>
+                <span>Sweets</span>
               </button>
             </div>
           </div>
@@ -933,8 +935,8 @@ function ProductsContent() {
               <div className="shop-bar">
                 <div className="shop-bar-l">
                   <span className="shop-count"><b>{filteredProducts.length}</b> {filteredProducts.length === 1 ? 'item' : 'items'}</span>
-                  {activeCategory !== FILTER_ALL && <button type="button" className="shop-chip" onClick={() => setActiveCategory(FILTER_ALL)}>{activeCategory} <i>×</i></button>}
-                  {dietaryFilters.map((d) => <button key={d} type="button" className="shop-chip" onClick={() => setDietaryFilters(dietaryFilters.filter((x) => x !== d))}>{d} <i>×</i></button>)}
+                  {activeCategory !== FILTER_ALL && <button type="button" className="shop-chip" onClick={() => setActiveCategory(FILTER_ALL)}>{CAT_LABEL[activeCategory] || activeCategory} <i>×</i></button>}
+                  {dietaryFilters.map((d) => <button key={d} type="button" className="shop-chip" onClick={() => setDietaryFilters(dietaryFilters.filter((x) => x !== d))}>{CAT_LABEL[d] || d} <i>×</i></button>)}
                   {searchQuery && <button type="button" className="shop-chip" onClick={() => setSearchQuery('')}>“{searchQuery}” <i>×</i></button>}
                 </div>
                 <div className="shop-sort" role="group" aria-label="Sort">
@@ -953,11 +955,11 @@ function ProductsContent() {
                 .shop-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:1.4rem}
                 .shop-way{display:flex;align-items:center;gap:14px;min-height:92px;padding:1rem 1.1rem;border-radius:20px;text-decoration:none;box-shadow:0 14px 30px -20px rgba(61,31,10,.7);transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}
                 .shop-way:hover{transform:translateY(-3px);box-shadow:0 20px 36px -20px rgba(61,31,10,.8)}
-                .shop-way-ic{flex:0 0 52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.6rem}
+                .shop-way-ic{flex:0 0 46px;height:46px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.6rem}
                 .shop-way-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-family:"Inter",system-ui,sans-serif}
-                .shop-way-tx b{font-family:'Playfair Display',serif;font-weight:900;font-size:1.08rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-                .shop-way-tx small{font-weight:600;font-size:.8rem;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-                .shop-way-go{flex:0 0 34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+                .shop-way-tx b{font-family:'Playfair Display',serif;font-weight:900;font-size:1.02rem;line-height:1.15}
+                .shop-way-tx small{font-weight:600;font-size:.78rem;opacity:.88;line-height:1.3}
+                .shop-way-go{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:900;transition:transform .2s}
                 .shop-way:hover .shop-way-go{transform:translateX(3px)}
                 .shop-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:18px;padding:.7rem .8rem .7rem 1.2rem;margin-bottom:2.4rem;box-shadow:0 10px 24px -20px rgba(61,31,10,.5)}
                 .shop-bar-l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
