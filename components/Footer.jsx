@@ -552,8 +552,8 @@ export default function Footer() {
               }}
             >
               <img
-                src="/images/logo.svg"
-                alt="Adhvaitha Foods"
+                src="/images/brand/ambhujakshi-logo-900.png"
+                alt="Ambhujakshi — by Adhvaitha Foods"
                 style={{
                   height: '52px',
                   width: 'auto',
@@ -729,7 +729,7 @@ export default function Footer() {
                   marginBottom: '1.75rem',
                 }}
               >
-                <span>🎉</span> Thank you for subscribing to Adhvaitha Foods!
+                <span>🎉</span> Thank you for subscribing to Ambhujakshi!
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="sp-newsletter-form">
@@ -789,7 +789,7 @@ export default function Footer() {
         {/* ── Bottom Row: Copyright, Secure Payment Guarantee, ADA Badge & Payment Badges ── */}
         <div className="sp-footer-bottom">
           <div>
-            © 2026 Adhvaitha Foods. All Rights Reserved.
+            © 2026 Adhvaitha Foods. Ambhujakshi™ is a brand manufactured & marketed by Adhvaitha Foods. All Rights Reserved.
           </div>
 
           <div style={{ opacity: 0.95 }}>

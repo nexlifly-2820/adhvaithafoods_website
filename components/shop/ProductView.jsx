@@ -280,7 +280,7 @@ export default function ProductView({ slug }) {
       <section className="pv-service">
         <div className="pv-service-l">
           {v && !shopOff && <PinCheck />}
-          {settings?.fssai && <p className="pv-fssai"><BadgeCheck size={16} /> FSSAI Lic. No. {settings.fssai}</p>}
+          <p className="pv-fssai"><BadgeCheck size={16} /> Ambhujakshi™ — manufactured &amp; marketed by Adhvaitha Foods{settings?.fssai ? ` · FSSAI Lic. No. ${settings.fssai}` : ''}</p>
         </div>
         <div className="pv-service-r">
           <ul className="pv-trust">
@@ -448,7 +448,7 @@ function Difference({ product, info }) {
   for (const e of extra) if (items.length < 6) items.push(e);
   return (
     <section className="pv-section pv-dif">
-      <h2 className="pv-duo"><span className="pv-duo-a">The Adhvaitha</span><span className="pv-duo-b">Difference</span></h2>
+      <h2 className="pv-duo"><span className="pv-duo-a">The Ambhujakshi</span><span className="pv-duo-b">Difference</span></h2>
       <div className="pv-dif-card">
         <span className="pv-dif-tag">★ WHAT YOU GET ★</span>
         <div className="pv-dif-grid">
@@ -582,7 +582,7 @@ function Faqs({ product, info, variants, pairs }) {
 function Share({ name }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
-  const text = `${name} from Adhvaitha Foods — homemade, small batch`;
+  const text = `${name} by Ambhujakshi — homemade, small batch`;
   const e = encodeURIComponent;
   const copy = async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {} };
   return (
@@ -753,7 +753,7 @@ function Reviews({ product, data }) {
               </>
             ) : (
               <>
-                <p className="pv-rv-a">You can rate or review this product only after buying it from Adhvaitha Foods.</p>
+                <p className="pv-rv-a">You can rate or review this product only after buying it from Ambhujakshi.</p>
                 {!token && <Link href="/account" className="pv-rv-login">Already bought it? Log in</Link>}
               </>
             )}

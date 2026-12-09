@@ -150,7 +150,7 @@ export default function CheckoutPage() {
           key: data.key,
           amount: data.amountPaise,
           currency: 'INR',
-          name: 'Adhvaitha Foods',
+          name: 'Ambhujakshi · Adhvaitha Foods',
           description: `Order ${data.orderId}`,
           image: '/images/logo.svg',
           order_id: data.razorpayOrderId,

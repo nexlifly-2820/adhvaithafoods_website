@@ -14,11 +14,11 @@ const fontVars = {
 };
 
 export const metadata = {
-  title: 'Adhvaitha Foods — Straight From Grandmother\'s Kitchen | Authentic Indian Pickles',
+  title: 'Ambhujakshi — Our Traditional Flavour in Every Home | Authentic Andhra Pickles by Adhvaitha Foods',
   description: 'Handcrafted Indian pickles made with pure, natural ingredients and traditional recipes since 1970. No preservatives, no shortcuts. Mango Avakaya, Gongura, Lemon, and more. Pan India delivery.',
   keywords: 'Indian pickles, mango avakaya, gongura pickle, lemon pickle, traditional pickles, homemade pickles, Andhra pickles, natural pickles, no preservatives',
   openGraph: {
-    title: 'Adhvaitha Foods — Authentic Indian Pickles Since 1970',
+    title: 'Ambhujakshi — Authentic Andhra Pickles, Podis & Sweets',
     description: 'Handcrafted pickles made with grandmother\'s recipes. Pure, natural, traditional.',
     type: 'website',
   },
@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/images/logo.svg" />
+        <link rel="icon" href="/images/brand/ambhujakshi-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400..700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;700;800;900&family=Yellowtail&family=Lilita+One&display=swap" rel="stylesheet" />

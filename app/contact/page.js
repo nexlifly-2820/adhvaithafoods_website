@@ -122,7 +122,7 @@ const RightJarDoodle = () => (
           letterSpacing="0.08em"
           transform="rotate(-5 120 166)"
         >
-          ADHVAITHA
+          AMBHUJAKSHI
         </text>
 
         <circle cx="120" cy="195" r="14" fill="none" stroke="#1E6B3E" strokeWidth="2.2" />
@@ -614,7 +614,7 @@ export default function ContactPage() {
               </div>
               <h2 className="success-title">Message Received!</h2>
               <p className="success-desc">
-                Thank you for reaching out to Adhvaitha Foods. Our team and kitchen family will get back to your inquiry promptly.
+                Thank you for reaching out to Ambhujakshi (Adhvaitha Foods). Our team and kitchen family will get back to your inquiry promptly.
               </p>
               <button
                 onClick={() => {
@@ -632,7 +632,7 @@ export default function ContactPage() {
         {/* Direct Contact Pills Bar */}
         <div className="direct-contact-strip">
           <a
-            href={`https://wa.me/${contactData?.whatsapp ? contactData.whatsapp.replace(/\D/g, '') : '919393934200'}?text=Hello%20Adhvaitha%20Foods!`}
+            href={`https://wa.me/${contactData?.whatsapp ? contactData.whatsapp.replace(/\D/g, '') : '919393934200'}?text=Hello%20Ambhujakshi!`}
             target="_blank"
             rel="noopener noreferrer"
             className="contact-pill-item"

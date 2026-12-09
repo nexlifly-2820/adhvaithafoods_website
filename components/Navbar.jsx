@@ -125,7 +125,7 @@ export default function Navbar() {
             <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
               <div
                 style={{
-                  width: '110px',
+                  width: 'clamp(150px, 15vw, 220px)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -135,7 +135,7 @@ export default function Navbar() {
                 onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
                 onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
               >
-                <img src="/images/logo.svg" alt="Adhvaitha Foods Logo" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                <img src="/images/brand/ambhujakshi-logo-900.png" alt="Ambhujakshi — by Adhvaitha Foods" style={{ width: '100%', height: 'auto', display: 'block' }} />
               </div>
             </Link>
 
@@ -228,7 +228,7 @@ export default function Navbar() {
                                       src={cat.img}
                                       alt={cat.title}
                                       style={{ width: '85%', height: '85%', objectFit: 'contain', borderRadius: '10px' }}
-                                      onError={(e) => { e.target.onerror = null; e.target.src = '/images/logo.svg'; }}
+                                      onError={(e) => { e.target.onerror = null; e.target.src = '/images/brand/ambhujakshi-logo-900.png'; }}
                                     />
                                   </div>
                                   <div>
@@ -543,7 +543,7 @@ export default function Navbar() {
                             <img 
                               src={cat.img} 
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                              onError={(e) => { e.target.onerror = null; e.target.src = '/images/logo.svg'; }} 
+                              onError={(e) => { e.target.onerror = null; e.target.src = '/images/brand/ambhujakshi-logo-900.png'; }} 
                               alt={cat.title} 
                             />
                           </div>

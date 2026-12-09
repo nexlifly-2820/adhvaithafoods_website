@@ -305,11 +305,11 @@ export default function HowWeMakeItScrapbook() {
         <div className={styles.bigShot}>
           <img
             src="/images/Second_Generation.png"
-            alt="Adhvaitha Kitchen Spread"
+            alt="Ambhujakshi kitchen spread"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
           <div className={styles.cap} style={{ fontSize: '14px', marginTop: '12px' }}>
-            The Adhvaitha feast spread — Grandma’s age-old recipe crafted for generations
+            The Ambhujakshi feast spread — Grandma’s age-old recipe crafted for generations
           </div>
         </div>
       </section>
@@ -529,7 +529,7 @@ export default function HowWeMakeItScrapbook() {
         <h2 className={`${styles.cond} ${styles.outline}`}>WANT SOME PICKLE?</h2>
 
         <div className={`${styles.cond} ${styles.footBig}`}>
-          ADHVAITHA FOODS · STRAIGHT FROM GRANDMOTHER&apos;S KITCHEN
+          AMBHUJAKSHI · STRAIGHT FROM GRANDMOTHER&apos;S KITCHEN
         </div>
 
         <div className={styles.footSmall} style={{ maxWidth: '520px', marginTop: '12px', lineHeight: 1.6 }}>

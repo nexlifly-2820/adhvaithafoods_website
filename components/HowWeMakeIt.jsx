@@ -364,7 +364,7 @@ export default function HowWeMakeIt() {
                       <StarSpark style={{ position: "absolute", left: "-14px", top: "105px" }} size={16} />
                       <StarSpark style={{ position: "absolute", right: "-30px", top: "20px" }} size={22} />
                       <StarSpark style={{ position: "absolute", right: "-16px", bottom: "35px" }} size={18} />
-                      <img src={st.cut} alt="Adhvaitha Pickle Jar" className={s.presentRoll} />
+                      <img src={st.cut} alt="Ambhujakshi pickle jar" className={s.presentRoll} />
                     </div>
                   </div>
                 </section>
@@ -465,7 +465,7 @@ export default function HowWeMakeIt() {
       {/* ═════ 6 · ORANGE photo + TRADITIONAL PREPARATION ═════ */}
       <section className={s.orange} data-p>
         <div className={s.bigShot}>
-          <img src="/images/process/heritage-spread.jpg" alt="Adhvaitha Kitchen Spread" />
+          <img src="/images/process/heritage-spread.jpg" alt="Ambhujakshi kitchen spread" />
           <HollowStar style={{ position: "absolute", left: -46, top: "35%" }} size={38} />
           <HollowStar style={{ position: "absolute", left: -22, top: "52%" }} size={16} />
           <HollowStar style={{ position: "absolute", right: -46, top: "25%" }} size={42} />
@@ -689,7 +689,7 @@ export default function HowWeMakeIt() {
         <div className={s.footInner}>
           <div className={s.footMain}>
             <h2 className={`${s.cond} ${s.outline}`}>WANT SOME PICKLE?</h2>
-            <div className={`${s.cond} ${s.footBig}`}>ADHVAITHA FOODS · SINCE 1970</div>
+            <div className={`${s.cond} ${s.footBig}`}>AMBHUJAKSHI · BY ADHVAITHA FOODS · SINCE 1970</div>
             <p className={s.footSmall}>North East Colony, Yadadri Bhuvanagiri 508284 · Mon–Sun 9AM–6PM</p>
             <nav className={`${s.links} ${s.cond}`}>
               <Link href="/products">SHOP</Link>
@@ -702,7 +702,7 @@ export default function HowWeMakeIt() {
             <div className={s.footPol}>
               <img src="/images/grandmother_kitchen.png" alt="Ammayya's Kitchen" className={s.footPolImg} />
             </div>
-            <img src="/images/cutouts/jar.png" alt="Adhvaitha Pickle Jar" className={s.footCut} />
+            <img src="/images/cutouts/jar.png" alt="Ambhujakshi pickle jar" className={s.footCut} />
           </div>
         </div>
       </section>

@@ -189,7 +189,7 @@ export default function HeroCarousel() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       role="region"
-      aria-label="Adhvaitha Foods Hero Showcase"
+      aria-label="Ambhujakshi showcase"
     >
       {/* ══ BRAR'S BACKGROUND SYSTEM (.backgrounds) ══ */}
       <div className={styles.backgrounds}>

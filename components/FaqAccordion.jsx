@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const FAQ_DATA = [
   {
-    question: "Are Adhvaitha's products vegetarian?",
+    question: "Are Ambhujakshi products vegetarian?",
     answer: "Yes, all of our products are 100% vegetarian and made with pure, plant-based ingredients.",
     color: "#C1B4E5"
   },
@@ -15,7 +15,7 @@ const FAQ_DATA = [
     color: "#FFCE35"
   },
   {
-    question: "Where are Adhvaitha's products made?",
+    question: "Where are Ambhujakshi products made?",
     answer: "Our products are proudly handcrafted in India, following authentic regional recipes passed down through generations.",
     color: "#FF4B12"
   },
@@ -56,7 +56,7 @@ const FAQ_DATA = [
   },
   {
     question: "Do you ship across India?",
-    answer: "Yes, we proudly offer pan-India shipping. No matter where you are, you can enjoy the authentic taste of Adhvaitha Foods.",
+    answer: "Yes, we proudly offer pan-India shipping. No matter where you are, you can enjoy the authentic taste of Ambhujakshi.",
     color: "#EAE0BA"
   },
   {

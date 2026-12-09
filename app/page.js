@@ -1803,7 +1803,7 @@ export default function HomePage() {
             <div className="cauldron-img-col">
               <img
                 src="/images/app_banner_bowls.png"
-                alt="Adhvaitha Foods Authentic Pickles and Traditional Snacks"
+                alt="Ambhujakshi authentic pickles and traditional snacks"
               />
             </div>
 

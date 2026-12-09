@@ -322,7 +322,7 @@ export default function OurStoryPage() {
                 & WOMEN OF ANDHRA
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Adhvaitha Foods is more than just a brand; it’s a community. By partnering directly with local farmers and employing skilled women from our villages, we ensure fair trade and support the rural economy while bringing you the most authentic flavors.
+                Ambhujakshi, made by Adhvaitha Foods, is more than just a brand; it’s a community. By partnering directly with local farmers and employing skilled women from our villages, we ensure fair trade and support the rural economy while bringing you the most authentic flavors.
               </p>
             </div>
           </div>

@@ -26,7 +26,7 @@ export default function WhatsAppFab() {
   // keep out of the way of checkout and the admin pages
   if (!num || path.startsWith('/checkout') || path.startsWith('/dashboard') || path.startsWith('/website')) return null;
   const lifted = path.startsWith('/products/') || path.startsWith('/combo-box');
-  const text = encodeURIComponent(path.startsWith('/products/') ? `Hi! I have a question about ${document.title.split('|')[0].trim()}` : 'Hi! I have a question about Adhvaitha Foods');
+  const text = encodeURIComponent(path.startsWith('/products/') ? `Hi! I have a question about ${document.title.split('|')[0].trim()}` : 'Hi! I have a question about Ambhujakshi products');
 
   return (
     <>

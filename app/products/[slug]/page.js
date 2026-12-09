@@ -21,11 +21,11 @@ async function findProduct(slug) {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = await findProduct(slug);
-  if (!p) return { title: 'Product | Adhvaitha Foods' };
-  const desc = (p.description || `${p.name} — homemade by Amma, Adhvaitha Foods.`).slice(0, 160);
+  if (!p) return { title: 'Product | Ambhujakshi' };
+  const desc = (p.description || `${p.name} — homemade by Amma — Ambhujakshi by Adhvaitha Foods.`).slice(0, 160);
   const img = /^https?:\/\//.test(p.web?.image || '') ? p.web.image : /^https?:\/\//.test(p.image || '') ? p.image : undefined;
   return {
-    title: `${p.name} | Adhvaitha Foods`,
+    title: `${p.name} | Ambhujakshi`,
     description: desc,
     alternates: { canonical: `${SITE}/products/${slug}` },
     openGraph: { title: p.name, description: desc, url: `${SITE}/products/${slug}`, type: 'website', ...(img ? { images: [img] } : {}) },
@@ -42,7 +42,8 @@ export default async function ProductPage({ params }) {
         '@type': 'Product',
         name: p.name,
         description: p.description || undefined,
-        brand: { '@type': 'Brand', name: 'Adhvaitha Foods' },
+        brand: { '@type': 'Brand', name: 'Ambhujakshi' },
+        manufacturer: { '@type': 'Organization', name: 'Adhvaitha Foods' },
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'INR',

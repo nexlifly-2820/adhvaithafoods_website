@@ -1,33 +1,5 @@
 'use client';
-import PageLoader from '@/components/PageLoader';
-import { usePathname } from 'next/navigation';
-
+// The full-screen "Mixing…" page loader is switched off — pages open straight away.
 export default function Template({ children }) {
-  const pathname = usePathname();
-  
-  const hideLoaderRoutes = [
-    '/terms-and-conditions',
-    '/privacy-policy',
-    '/refund-policy',
-    '/shipping-policy',
-    '/cart',
-    '/checkout',
-    '/my-orders',
-    '/wishlist',
-    '/addresses',
-    '/account',
-    '/offers',
-    '/combo-box',
-    '/pairing',
-    '/order-placed'
-  ];
-
-  const shouldHideLoader = hideLoaderRoutes.includes(pathname) || String(pathname || '').startsWith('/products/');
-
-  return (
-    <>
-      {!shouldHideLoader && <PageLoader />}
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

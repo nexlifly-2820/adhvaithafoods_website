@@ -89,7 +89,7 @@ const JarDoodle = () => (
           fontSize="18"
           letterSpacing="0.08em"
         >
-          ADHVAITHA
+          AMBHUJAKSHI
         </text>
         <line x1="44" y1="120" x2="116" y2="120" stroke="#1E6B3E" strokeWidth="1.6" />
         <text
@@ -571,7 +571,7 @@ export default function AboutPage() {
                 <span className="headline-row">
                   YOU LIKE{' '}
                   <span className="brand-green-highlight">
-                    ADHVAITHA FOODS<span className="tm">™</span>
+                    AMBHUJAKSHI<span className="tm">™</span>
                     {/* Brush underline flourish */}
                     <svg className="brush-underline" viewBox="0 0 360 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path
@@ -587,7 +587,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="hero-intro-text">
-                In 1970, Ammayya, the Founder & Master Blender of Adhvaitha Foods, said “see ya later” to everyday commercial compromises to don the heirloom kitchen apron for her family, handcrafting sun-cured pickles in traditional ceramic Bharanis with zero chemical preservatives and pure cold-pressed oils.
+                In 1970, Ammayya, the Founder & Master Blender behind Ambhujakshi, said “see ya later” to everyday commercial compromises to don the heirloom kitchen apron for her family, handcrafting sun-cured pickles in traditional ceramic Bharanis with zero chemical preservatives and pure cold-pressed oils.
               </p>
             </div>
 
@@ -596,7 +596,7 @@ export default function AboutPage() {
               <MegaphoneDoodle />
               <img
                 src="/images/cutouts/strongman.png"
-                alt="Adhvaitha Flavor Strongman"
+                alt="Ambhujakshi flavour"
                 className="strongman-img"
               />
             </div>
