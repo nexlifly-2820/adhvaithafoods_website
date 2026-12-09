@@ -158,7 +158,22 @@ export default function CartPage() {
                     <div className="kc-free-t">
                       {toFree > 0 ? <>Add <b>{rupees(toFree)}</b> for <b>free delivery</b></> : <><b>Free delivery</b> unlocked</>}
                     </div>
-                    <div className="kc-bar"><i style={{ width: `${pct}%` }} /></div>
+                    <div className={`kc-road${toFree > 0 ? '' : ' done'}`}>
+                      <div className="kc-road-fill" style={{ width: `${pct}%` }} />
+                      <div className="kc-van" style={{ left: `${pct}%` }} aria-hidden="true">
+                        <svg viewBox="0 0 64 40" width="54" height="34">
+                          <rect x="2" y="8" width="36" height="20" rx="3" fill="#F5C451" />
+                          <rect x="6" y="12" width="28" height="4" rx="2" fill="#7A1426" opacity=".35" />
+                          <path d="M38 14h12l8 8v6H38z" fill="#fff8ec" />
+                          <path d="M42 17h7l5 5h-12z" fill="#7cc3e8" />
+                          <rect x="0" y="26" width="60" height="4" rx="2" fill="#3b1408" opacity=".25" />
+                          <g className="kc-wheel"><circle cx="14" cy="31" r="5.5" fill="#1c0d05" /><circle cx="14" cy="31" r="2" fill="#ddd" /><path d="M14 26.5v9M9.5 31h9" stroke="#888" strokeWidth="1" /></g>
+                          <g className="kc-wheel"><circle cx="48" cy="31" r="5.5" fill="#1c0d05" /><circle cx="48" cy="31" r="2" fill="#ddd" /><path d="M48 26.5v9M43.5 31h9" stroke="#888" strokeWidth="1" /></g>
+                          <g className="kc-puff"><circle cx="-2" cy="24" r="2.5" fill="#fff" opacity=".5" /><circle cx="-7" cy="21" r="1.8" fill="#fff" opacity=".35" /></g>
+                        </svg>
+                      </div>
+                      <span className="kc-flag" aria-hidden="true">🏁</span>
+                    </div>
                   </div>
                 )}
 
@@ -291,23 +306,37 @@ export default function CartPage() {
         .kc-more:hover{background:#fff;border-color:#1c0d05}
 
         .kc-side{position:sticky;top:140px;display:flex;flex-direction:column;gap:14px}
-        .kc-panel{background:#1c0d05;color:#fff;border-radius:26px;padding:1.4rem;box-shadow:0 30px 60px -34px rgba(28,13,5,.9)}
-        .kc-free{background:rgba(255,255,255,.07);border-radius:16px;padding:.85rem 1rem;margin-bottom:1.1rem}
+        .kc-panel{position:relative;overflow:hidden;background:radial-gradient(130% 100% at 100% 0%,#9b2335 0%,#6d1424 45%,#45091a 100%);color:#fff;border-radius:26px;padding:1.4rem;box-shadow:0 30px 60px -30px rgba(109,20,36,.85)}
+        .kc-panel::before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 70%);pointer-events:none}
+        .kc-panel::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+        .kc-panel > *{position:relative;z-index:1}
+        .kc-free{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:.9rem 1rem 1.2rem;margin-bottom:1.1rem}
         .kc-free-t{font-size:.9rem;margin-bottom:.6rem;color:rgba(255,255,255,.85)}.kc-free-t b{color:#F5C451}
-        .kc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-        .kc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5A623,#F5C451);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+        .kc-road{position:relative;height:10px;margin:2.2rem 26px 0 6px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 10px,transparent 10px 18px);background-size:18px 2px;background-repeat:repeat-x;background-position:0 50%}
+        .kc-road::before{content:'';position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.12)}
+        .kc-road-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#F5A623,#F5C451);box-shadow:0 0 14px rgba(245,196,81,.55);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+        .kc-van{position:absolute;bottom:4px;transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.8,.2,1);animation:kcBob .5s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+        .kc-van svg{overflow:visible}
+        .kc-wheel{transform-box:fill-box;transform-origin:center;animation:kcSpinW .5s linear infinite}
+        .kc-puff{animation:kcPuff 1s ease-out infinite}
+        .kc-road.done .kc-van{animation:kcBob 1.2s ease-in-out infinite alternate}.kc-road.done .kc-wheel,.kc-road.done .kc-puff{animation:none;opacity:1}
+        .kc-flag{position:absolute;right:-26px;top:50%;transform:translateY(-70%);font-size:1.3rem}
+        @keyframes kcBob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-2px)}}
+        @keyframes kcSpinW{to{transform:rotate(360deg)}}
+        @keyframes kcPuff{0%{transform:translateX(0);opacity:.6}100%{transform:translateX(-10px);opacity:0}}
+        @media (prefers-reduced-motion:reduce){.kc-van,.kc-wheel,.kc-puff{animation:none}}
         .kc-rows .ajc-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.93rem;color:rgba(255,255,255,.7)}
         .kc-rows .ajc-row span:last-child{color:#fff;font-weight:700}
         .kc-rows .ajc-row[style], .kc-rows .ajc-row[style] span{color:#7fd99a !important}
         .kc-freetag{font-style:normal;color:#7fd99a;font-weight:900;letter-spacing:.06em}
-        .kc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14)}
+        .kc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;padding-top:1rem;border-top:1.5px dashed rgba(255,255,255,.25)}
         .kc-total span{font-size:.95rem;color:rgba(255,255,255,.75);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
         .kc-total b{font-family:'Archivo Black',system-ui,sans-serif;font-size:2.3rem;letter-spacing:-.03em}
-        .kc-saved{margin-top:.5rem;color:#7fd99a;font-size:.86rem;font-weight:700}
+        .kc-saved{margin-top:.6rem;display:inline-block;background:rgba(127,217,154,.14);color:#9be8b2;font-size:.84rem;font-weight:700;padding:.35rem .7rem;border-radius:999px}
         .kc-go{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;background:#F5C451;color:#1c0d05;border:0;border-radius:16px;padding:1rem 1.5rem;font-weight:900;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
         .kc-go span{width:26px;height:26px;border-radius:8px;background:#1c0d05;color:#fff;display:grid;place-items:center;font-size:1.1rem;line-height:1}
         .kc-go:hover:not(:disabled){transform:translateY(-2px);background:#ffd36b}
-        .kc-go:disabled{background:#5d4a3f;color:#b9a99e;cursor:not-allowed}.kc-go:disabled span{display:none}
+        .kc-go:disabled{background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);cursor:not-allowed}.kc-go:disabled span{display:none}
         .kc-go.full{width:100%;margin-top:1.1rem;justify-content:space-between;height:60px}
         .kc-secure{text-align:center;margin-top:.8rem;font-size:.76rem;color:rgba(255,255,255,.55)}
         .kc-coupons{background:#fff;border-radius:24px;padding:1.2rem;box-shadow:0 18px 40px -32px rgba(28,13,5,.45)}
@@ -380,7 +409,7 @@ export default function CartPage() {
           .kc-grid{grid-template-columns:1fr}.kc-side{position:static}
           .kc-steps{display:none}
           .kc{padding-bottom:90px}
-          .kc-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#1c0d05;color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:1rem}
+          .kc-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:linear-gradient(90deg,#6d1424,#45091a);color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:1rem}
           .kc-mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}.kc-mbar b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.4rem}
         }
         @media (max-width:600px){
