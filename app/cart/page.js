@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { colorFor } from '@/components/shop/productColors';
 import ShopShell from '@/components/shop/ShopShell';
 import { useShop, api, loadCatalog, repriceCart, setQty, removeLine, lineKey, rupees, cartCount, imgSrc, findShopProduct, comboOf, bundleFields } from '@/components/shop/shopStore';
 
@@ -76,19 +77,14 @@ export default function CartPage() {
   const pct = free > 0 ? Math.min(100, (itemsTotal / free) * 100) : 100;
 
   return (
-    <ShopShell>
+    <ShopShell max={1240}>
       <div className="kc">
-        {/* header */}
         <header className="kc-head">
-          <div>
-            <span className="kc-kick">Amma&apos;s basket</span>
-            <h1>Your cart{n > 0 && <em>{n} {n > 1 ? 'items' : 'item'}</em>}</h1>
-          </div>
+          <h1>Your cart</h1>
+          {n > 0 && <span className="kc-count">{n} {n > 1 ? 'items' : 'item'}</span>}
           {cart.length > 0 && (
             <ol className="kc-steps" aria-label="Checkout steps">
-              <li className="on"><i>1</i>Cart</li>
-              <li><i>2</i>Address</li>
-              <li><i>3</i>Payment</li>
+              <li className="on"><i>1</i>Cart</li><li><i>2</i>Address</li><li><i>3</i>Payment</li>
             </ol>
           )}
         </header>
@@ -101,106 +97,67 @@ export default function CartPage() {
             <div>
               <h2>Your basket is empty</h2>
               <p>Amma has fresh pickles, podis and sweets waiting for you.</p>
-              <Link href="/" className="kc-cta">Start shopping</Link>
+              <Link href="/" className="kc-go">Start shopping <span>›</span></Link>
             </div>
           </div>
         ) : (
           <div className="kc-grid">
-            <section>
-              {free > 0 && (
-                <div className={`kc-free ${toFree > 0 ? '' : 'done'}`}>
-                  <div className="kc-free-top">
-                    <span>{toFree > 0 ? <>You&apos;re <b>{rupees(toFree)}</b> away from free delivery</> : <><b>Free delivery</b> unlocked on this order</>}</span>
-                    <span className="kc-free-goal">{rupees(free)}</span>
-                  </div>
-                  <div className="kc-track"><div style={{ width: `${pct}%` }}><i /></div></div>
-                </div>
-              )}
-
-              <div className="kc-list">
-                {cart.map((x) => {
-                  const k = lineKey(x);
-                  const { out, mrp, combo } = lineInfo(x);
-                  const off = mrp > x.price ? Math.round((1 - x.price / mrp) * 100) : 0;
-                  return (
-                    <article key={k} className={`kc-line ${out ? 'out' : ''}`}>
-                      <div className="kc-pic">
-                        <img src={imgSrc(x.image)} alt="" onError={(e) => { e.currentTarget.src = '/images/products/mango-pickle-real.jpg'; }} />
-                        {off > 0 && <span>-{off}%</span>}
-                      </div>
-                      <div className="kc-mid">
+            <section className="kc-items">
+              {cart.map((x) => {
+                const k = lineKey(x);
+                const { out, mrp, combo } = lineInfo(x);
+                const [c1, c2] = colorFor(x.name);
+                const off = mrp > x.price ? Math.round((1 - x.price / mrp) * 100) : 0;
+                return (
+                  <article key={k} className={`kc-line ${out ? 'out' : ''}`}>
+                    <div className="kc-pic" style={{ background: `radial-gradient(circle at 50% 40%, ${c1} 0%, ${c2} 100%)` }}>
+                      <img src={imgSrc(x.image)} alt="" onError={(e) => { e.currentTarget.src = '/images/products/mango-pickle-real.jpg'; }} />
+                    </div>
+                    <div className="kc-body">
+                      <div className="kc-top">
                         <h3>{x.name}</h3>
-                        <div className="kc-meta">
-                          <span className="kc-size">{x.weight}</span>
-                          <span className="kc-unit">{rupees(x.price)} each</span>
+                        <button className="kc-x" onClick={() => removeLine(k)} aria-label={`Remove ${x.name}`}>✕</button>
+                      </div>
+                      <div className="kc-tags">
+                        <span>{x.weight}</span>
+                        {off > 0 && <span className="save">{off}% off</span>}
+                        {combo && <span className="combo">{(combo.jars || []).join(' · ')}</span>}
+                      </div>
+                      {out && <div className="kc-oos">Not available right now — please remove</div>}
+                      <div className="kc-bottom">
+                        <div className="kc-qty">
+                          <button aria-label="Less" onClick={() => setQty(k, x.qty - 1)}>−</button>
+                          <span>{x.qty}</span>
+                          <button aria-label="More" onClick={() => setQty(k, x.qty + 1)} disabled={out}>+</button>
                         </div>
-                        {combo && <div className="kc-combo">{(combo.jars || []).join(' · ')}</div>}
-                        {out && <div className="kc-oos">Not available right now — please remove</div>}
-                        <div className="kc-ctrl">
-                          <div className="kc-qty">
-                            <button aria-label="Less" onClick={() => setQty(k, x.qty - 1)}>−</button>
-                            <span>{x.qty}</span>
-                            <button aria-label="More" onClick={() => setQty(k, x.qty + 1)} disabled={out}>+</button>
-                          </div>
-                          <button className="kc-rm" onClick={() => removeLine(k)}>Remove</button>
+                        <div className="kc-amt">
+                          {mrp > x.price && <s>{rupees(mrp * x.qty)}</s>}
+                          <b>{rupees(x.price * x.qty)}</b>
                         </div>
                       </div>
-                      <div className="kc-amt">
-                        <b>{rupees(x.price * x.qty)}</b>
-                        {mrp > x.price && <s>{rupees(mrp * x.qty)}</s>}
-                      </div>
-                    </article>
-                  );
-                })}
-                <Link href="/" className="kc-more"><span>+</span> Add more from Amma&apos;s kitchen</Link>
-              </div>
-
-              <ul className="kc-promise">
-                <li><b>Small batches</b><span>Cooked the week you order</span></li>
-                <li><b>No preservatives</b><span>Cold-pressed oils, real spices</span></li>
-                <li><b>Leak-proof packing</b><span>Sealed jars, safe delivery</span></li>
-              </ul>
+                    </div>
+                  </article>
+                );
+              })}
+              <Link href="/products#shop" className="kc-more">+ Add more from Amma’s kitchen</Link>
             </section>
 
             <aside className="kc-side">
-              <div className="kc-receipt">
-                <div className="kc-rhead">
-                  <span>Order summary</span>
-                  {busy && <i className="kc-spin" aria-label="Updating" />}
-                </div>
-
-                {applied ? (
-                  <div className="kc-applied">
-                    <div><b>{applied}</b><span>{bill?.discount > 0 ? `− ${rupees(bill.discount)} saved` : 'applied'}</span></div>
-                    <button onClick={() => apply('')}>Remove</button>
-                  </div>
-                ) : (
-                  <form className="kc-code" onSubmit={(e) => { e.preventDefault(); if (code.trim()) apply(code); }}>
-                    <input placeholder="Coupon code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label="Coupon code" />
-                    <button disabled={!code.trim()}>Apply</button>
-                  </form>
-                )}
-                {err && <div className="kc-err">{err}</div>}
-
-                {shownOffers.length > 0 && !applied && (
-                  <div className="kc-offers">
-                    {shownOffers.map((o) => (
-                      <button key={o.code} type="button" disabled={!o.ok} onClick={() => o.ok && apply(o.code)} className={`kc-offer ${o.ok ? '' : 'locked'}`} title={o.reason || ''}>
-                        <span className="kc-ocode">{o.code}</span>
-                        <span className="kc-otext">{o.ok ? (o.title || o.sub) : (o.reason || o.sub)}</span>
-                        <span className="kc-oact">{o.ok ? 'Apply' : 'Locked'}</span>
-                      </button>
-                    ))}
-                    {offers.length > 2 && <button type="button" className="kc-all" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer offers' : `See all ${offers.length} offers`}</button>}
+              <div className="kc-panel">
+                {free > 0 && (
+                  <div className="kc-free">
+                    <div className="kc-free-t">
+                      {toFree > 0 ? <>Add <b>{rupees(toFree)}</b> for <b>free delivery</b></> : <><b>Free delivery</b> unlocked</>}
+                    </div>
+                    <div className="kc-bar"><i style={{ width: `${pct}%` }} /></div>
                   </div>
                 )}
-                {!token && <div className="kc-hint">First-order coupons unlock after you log in at checkout.</div>}
 
                 <div className="kc-rows">
                   {!bill ? <div className="kc-hint">{busy ? 'Working out your bill…' : ''}</div> : (
                     <>
                       <Row l={`Items (${n})`} r={rupees(bill.itemsTotal)} />
-                      <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <em className="kc-free-tag">FREE</em>} />
+                      <Row l="Delivery" r={bill.delivery > 0 ? rupees(bill.delivery) : <em className="kc-freetag">FREE</em>} />
                       {bill.packing > 0 && <Row l="Packing" r={rupees(bill.packing)} />}
                       {bill.gst > 0 && <Row l="GST" r={rupees(bill.gst)} />}
                       {bill.discount > 0 && <Row l={`Coupon ${bill.coupon || ''}`} r={`− ${rupees(bill.discount)}`} green />}
@@ -209,19 +166,44 @@ export default function CartPage() {
                 </div>
                 {bill && (
                   <div className="kc-total">
-                    <span>To pay</span>
+                    <span>Total</span>
                     <b>{rupees(bill.total)}</b>
                   </div>
                 )}
-                {bill && saved > 0 && <div className="kc-saved">You save <b>{rupees(saved)}</b> on this order</div>}
-                <button className="kc-cta kc-go" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
-                  {stockProblem ? 'Remove unavailable items' : 'Proceed to checkout'}
-                  {!stockProblem && <span aria-hidden="true">→</span>}
+                {bill && saved > 0 && <div className="kc-saved">You’re saving {rupees(saved)} on this order</div>}
+                <button className="kc-go full" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
+                  {stockProblem ? 'Remove unavailable items' : 'Checkout'} {!stockProblem && <span>›</span>}
                 </button>
-                <div className="kc-pay">
-                  <span>UPI</span><span>Cards</span><span>Net banking</span>{catalog?.codEnabled !== false && <span>COD</span>}
-                </div>
-                <div className="kc-zig" aria-hidden="true" />
+                <div className="kc-secure">🔒 Secure payment · UPI · Cards{catalog?.codEnabled !== false ? ' · COD' : ''}</div>
+              </div>
+
+              <div className="kc-coupons">
+                <div className="kc-ch">Offers {busy && <i className="kc-spin" aria-label="Updating" />}</div>
+                {applied ? (
+                  <div className="kc-applied">
+                    <div><b>{applied}</b><span>{bill?.discount > 0 ? `${rupees(bill.discount)} off applied` : 'applied'}</span></div>
+                    <button onClick={() => apply('')}>Remove</button>
+                  </div>
+                ) : (
+                  <form className="kc-code" onSubmit={(e) => { e.preventDefault(); if (code.trim()) apply(code); }}>
+                    <input placeholder="Enter coupon code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label="Coupon code" />
+                    <button disabled={!code.trim()}>Apply</button>
+                  </form>
+                )}
+                {err && <div className="kc-err">{err}</div>}
+                {shownOffers.length > 0 && !applied && (
+                  <div className="kc-offers">
+                    {shownOffers.map((o) => (
+                      <button key={o.code} type="button" disabled={!o.ok} onClick={() => o.ok && apply(o.code)} className={`kc-offer ${o.ok ? '' : 'locked'}`}>
+                        <span className="kc-tick">{o.code}</span>
+                        <span className="kc-otx"><b>{o.title || o.sub}</b>{!o.ok && o.reason && <small>{o.reason}</small>}</span>
+                        <span className="kc-oact">{o.ok ? 'Apply' : '🔒'}</span>
+                      </button>
+                    ))}
+                    {offers.length > 2 && <button type="button" className="kc-all" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer' : `View all ${offers.length} offers`}</button>}
+                  </div>
+                )}
+                {!token && <div className="kc-hint">First-order coupons unlock after you log in at checkout.</div>}
               </div>
             </aside>
           </div>
@@ -229,130 +211,108 @@ export default function CartPage() {
 
         {cart.length > 0 && bill && (
           <div className="kc-mbar">
-            <div><small>To pay</small><b>{rupees(bill.total)}</b></div>
-            <button className="kc-cta" disabled={stockProblem} onClick={() => router.push('/checkout')}>{stockProblem ? 'Remove unavailable' : 'Checkout →'}</button>
+            <div><small>Total</small><b>{rupees(bill.total)}</b></div>
+            <button className="kc-go" disabled={stockProblem} onClick={() => router.push('/checkout')}>{stockProblem ? 'Remove unavailable' : 'Checkout'} <span>›</span></button>
           </div>
         )}
       </div>
 
       <style>{`
-        .kc { --ink:#2b1308; --maroon:#7A1426; --brick:#8b2a1c; --gold:#D9A441; --cream:#fff8ec; --paper:#fffdf8; --muted:#7a6457; --green:#1f5a3d; font-family:${sans}; color:var(--ink); }
-        .kc-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; padding-bottom:1.1rem; margin-bottom:1.3rem; border-bottom:2px solid rgba(139,42,28,.12); }
-        .kc-kick { font-size:.72rem; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:#c4603a; }
-        .kc-head h1 { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:clamp(2rem,4vw,3rem); line-height:1; margin:.3rem 0 0; color:#3b1408; display:flex; align-items:center; gap:.8rem; letter-spacing:.01em; }
-        .kc-head h1 em { font-style:normal; font-family:${sans}; text-transform:none; font-size:.85rem; font-weight:800; letter-spacing:0; color:var(--brick); background:#f8e6cf; padding:.35rem .75rem; border-radius:999px; }
-        .kc-steps { display:flex; gap:.4rem; list-style:none; margin:0; padding:0; font-size:.82rem; font-weight:700; color:#a48b7c; }
-        .kc-steps li { display:flex; align-items:center; gap:.45rem; }
-        .kc-steps li + li::before { content:''; width:28px; height:2px; background:#e6d3bf; margin-right:.2rem; }
-        .kc-steps i { font-style:normal; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:2px solid #e6d3bf; font-size:.75rem; }
-        .kc-steps li.on { color:var(--brick); } .kc-steps li.on i { background:var(--brick); border-color:var(--brick); color:#fff; }
-        .kc-notice { background:#fff3d6; border-left:4px solid var(--gold); border-radius:10px; padding:.75rem 1rem; margin-bottom:1rem; font-size:.92rem; }
-        .kc-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr); gap:clamp(1rem,2.5vw,2rem); align-items:start; }
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+        .kc{font-family:${sans};color:#1c0d05;padding-top:.4rem}
+        .kc-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+        .kc-head h1{margin:0;font-family:'Archivo Black','Oswald',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.8rem);line-height:.9;letter-spacing:-.035em;color:#1c0d05}
+        .kc-count{background:#1c0d05;color:#fff;font-weight:800;font-size:.85rem;padding:.4rem .8rem;border-radius:999px}
+        .kc-steps{margin:0 0 0 auto;display:flex;gap:.4rem;list-style:none;padding:0;font-size:.82rem;font-weight:700;color:#a48b7c}
+        .kc-steps li{display:flex;align-items:center;gap:.45rem}
+        .kc-steps li+li::before{content:'';width:26px;height:2px;background:#e3d2bf;margin-right:.2rem}
+        .kc-steps i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid #e3d2bf;font-size:.74rem}
+        .kc-steps li.on{color:#1c0d05}.kc-steps li.on i{background:#1c0d05;border-color:#1c0d05;color:#fff}
+        .kc-notice{background:#fff3d6;border-left:4px solid #D9A441;border-radius:10px;padding:.75rem 1rem;margin-bottom:1rem}
+        .kc-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
 
-        .kc-free { background:linear-gradient(120deg,#3b1408,#7A1426); color:#fff; border-radius:18px; padding:1rem 1.2rem 1.1rem; margin-bottom:1rem; box-shadow:0 14px 30px -18px rgba(122,20,38,.8); }
-        .kc-free.done { background:linear-gradient(120deg,#1f5a3d,#2f7a52); }
-        .kc-free-top { display:flex; justify-content:space-between; gap:1rem; font-size:.93rem; margin-bottom:.7rem; }
-        .kc-free-top b { color:#F5C451; } .kc-free.done .kc-free-top b { color:#fff; }
-        .kc-free-goal { font-weight:800; opacity:.8; font-size:.85rem; }
-        .kc-track { height:10px; border-radius:99px; background:rgba(255,255,255,.18); overflow:visible; }
-        .kc-track > div { position:relative; height:100%; border-radius:99px; background:linear-gradient(90deg,#F5A623,#F5C451); transition:width .5s cubic-bezier(.2,.8,.2,1); }
-        .kc-track i { position:absolute; right:-9px; top:50%; width:18px; height:18px; transform:translateY(-50%); border-radius:50%; background:#fff; border:4px solid #F5A623; box-shadow:0 0 0 4px rgba(245,166,35,.25); }
+        .kc-items{display:flex;flex-direction:column;gap:14px}
+        .kc-line{display:grid;grid-template-columns:150px 1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 rgba(28,13,5,.06),0 18px 40px -30px rgba(28,13,5,.45);transition:transform .2s,box-shadow .2s}
+        .kc-line:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(28,13,5,.06),0 24px 46px -28px rgba(28,13,5,.5)}
+        .kc-line.out{outline:2px solid #e8b4ad}
+        .kc-pic{display:grid;place-items:center;min-height:150px}
+        .kc-pic img{width:78%;height:78%;max-height:130px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35));transition:transform .35s}
+        .kc-line:hover .kc-pic img{transform:scale(1.06) rotate(-3deg)}
+        .kc-body{padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+        .kc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+        .kc-top h3{margin:0;font-family:'Archivo Black','Oswald',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1;letter-spacing:-.02em}
+        .kc-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:#f4ece3;color:#7a6457;cursor:pointer;font-size:.8rem;transition:background .2s,color .2s}
+        .kc-x:hover{background:#1c0d05;color:#fff}
+        .kc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+        .kc-tags span{font-size:.75rem;font-weight:800;padding:.25rem .6rem;border-radius:999px;background:#f4ece3;color:#3b1408}
+        .kc-tags .save{background:#e7f3e8;color:#1f6b35}.kc-tags .combo{background:#fff3d6}
+        .kc-oos{color:#b3261e;font-size:.8rem;font-weight:700}
+        .kc-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:1rem}
+        .kc-qty{display:inline-flex;align-items:center;background:#1c0d05;border-radius:999px;padding:3px}
+        .kc-qty button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .15s}
+        .kc-qty button:hover:not(:disabled){background:rgba(255,255,255,.15)}.kc-qty button:disabled{opacity:.3}
+        .kc-qty span{min-width:30px;text-align:center;color:#fff;font-weight:800}
+        .kc-amt{display:flex;align-items:baseline;gap:.55rem}.kc-amt s{color:#a8968a;font-size:.88rem}.kc-amt b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.35rem;letter-spacing:-.02em}
+        .kc-more{display:block;text-align:center;border:2px dashed #d8c4ac;border-radius:20px;padding:1rem;color:#3b1408;font-weight:800;text-decoration:none;transition:background .2s,border-color .2s}
+        .kc-more:hover{background:#fff;border-color:#1c0d05}
 
-        .kc-list { background:var(--paper); border:1px solid #efdfcb; border-radius:20px; overflow:hidden; }
-        .kc-line { display:grid; grid-template-columns:104px 1fr auto; gap:1.1rem; align-items:center; padding:1.1rem 1.2rem; border-bottom:1px solid #f1e4d4; transition:background .2s; }
-        .kc-line:hover { background:#fffaf2; }
-        .kc-line.out { background:#fff4f2; }
-        .kc-pic { position:relative; width:104px; height:104px; border-radius:16px; background:radial-gradient(circle at 50% 42%,#fffaf0 0%,#f5e2c4 100%); display:grid; place-items:center; }
-        .kc-pic img { width:88%; height:88%; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(80,40,10,.22)); }
-        .kc-pic span { position:absolute; top:6px; left:6px; background:#c62828; color:#fff; font-size:.68rem; font-weight:900; padding:.15rem .4rem; border-radius:6px; }
-        .kc-mid { min-width:0; }
-        .kc-mid h3 { margin:0; font-family:'Playfair Display',Georgia,serif; font-weight:800; font-size:1.2rem; color:#1c0d05; line-height:1.2; }
-        .kc-meta { display:flex; gap:.6rem; align-items:center; margin-top:.35rem; flex-wrap:wrap; }
-        .kc-size { font-size:.75rem; font-weight:800; color:var(--brick); border:1.5px solid #e9cfa8; background:var(--cream); padding:.12rem .55rem; border-radius:7px; }
-        .kc-unit { font-size:.85rem; color:var(--muted); }
-        .kc-combo { font-size:.8rem; color:var(--brick); margin-top:.35rem; }
-        .kc-oos { color:#b3261e; font-size:.8rem; font-weight:700; margin-top:.3rem; }
-        .kc-ctrl { display:flex; align-items:center; gap:1rem; margin-top:.7rem; }
-        .kc-qty { display:inline-flex; align-items:center; border:1.5px solid #e2cdb3; border-radius:12px; background:#fff; overflow:hidden; }
-        .kc-qty button { width:36px; height:34px; border:0; background:transparent; font-size:1.15rem; font-weight:800; color:var(--brick); cursor:pointer; transition:background .15s; }
-        .kc-qty button:hover:not(:disabled) { background:#fbeee0; } .kc-qty button:disabled { opacity:.35; }
-        .kc-qty span { min-width:30px; text-align:center; font-weight:800; }
-        .kc-rm { border:0; background:none; color:#9a8579; font-size:.82rem; font-weight:700; cursor:pointer; padding:0; }
-        .kc-rm:hover { color:#b3261e; }
-        .kc-amt { text-align:right; align-self:start; padding-top:.15rem; display:flex; flex-direction:column; gap:.15rem; }
-        .kc-amt b { font-size:1.2rem; color:#1c0d05; } .kc-amt s { font-size:.82rem; color:#a8968a; }
-        .kc-more { display:flex; align-items:center; gap:.6rem; padding:1rem 1.2rem; font-weight:800; color:var(--brick); text-decoration:none; font-size:.92rem; }
-        .kc-more span { width:26px; height:26px; border-radius:50%; border:2px dashed #d9a441; display:grid; place-items:center; }
-        .kc-more:hover { background:#fff6ea; }
-
-        .kc-promise { list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid #efdfcb; border-radius:16px; overflow:hidden; background:var(--paper); }
-        .kc-promise li { padding:.9rem 1rem; display:flex; flex-direction:column; gap:.15rem; border-left:1px solid #f1e4d4; }
-        .kc-promise li:first-child { border-left:0; }
-        .kc-promise b { font-size:.85rem; color:var(--brick); text-transform:uppercase; letter-spacing:.06em; } .kc-promise span { font-size:.8rem; color:var(--muted); }
-
-        .kc-side { position:sticky; top:140px; }
-        .kc-receipt { position:relative; background:var(--paper); border:1px solid #efdfcb; border-radius:20px 20px 6px 6px; padding:1.3rem 1.3rem 1.6rem; box-shadow:0 24px 50px -30px rgba(61,31,10,.45); }
-        .kc-zig { position:absolute; left:0; right:0; bottom:-10px; height:12px; background:linear-gradient(-45deg,transparent 6px,var(--paper) 0) 0 0/12px 12px repeat-x, linear-gradient(45deg,transparent 6px,var(--paper) 0) 0 0/12px 12px repeat-x; filter:drop-shadow(0 2px 0 #efdfcb); }
-        .kc-rhead { display:flex; justify-content:space-between; align-items:center; font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:1.35rem; color:#3b1408; letter-spacing:.02em; margin-bottom:.9rem; }
-        .kc-spin { width:16px; height:16px; border-radius:50%; border:2px solid #e6d3bf; border-top-color:var(--brick); animation:kcSpin .7s linear infinite; }
-        @keyframes kcSpin { to { transform:rotate(360deg); } }
-        .kc-code { display:flex; border:1.5px solid #e2cdb3; border-radius:12px; overflow:hidden; background:#fff; transition:border-color .2s; }
-        .kc-code:focus-within { border-color:var(--brick); }
-        .kc-code input { flex:1; min-width:0; border:0; padding:.75rem .9rem; font-size:.92rem; font-weight:700; letter-spacing:.08em; outline:none; background:transparent; color:var(--ink); }
-        .kc-code button { border:0; background:var(--brick); color:#fff; font-weight:800; padding:0 1.2rem; cursor:pointer; }
-        .kc-code button:disabled { background:#d9c6b4; cursor:not-allowed; }
-        .kc-applied { display:flex; justify-content:space-between; align-items:center; gap:.6rem; border:1.5px dashed #2f7a52; background:#eef6ef; border-radius:12px; padding:.65rem .9rem; }
-        .kc-applied b { display:block; color:var(--green); letter-spacing:.08em; } .kc-applied span { font-size:.8rem; color:var(--green); }
-        .kc-applied button { border:0; background:none; color:#b3261e; font-weight:800; cursor:pointer; }
-        .kc-err { margin-top:.5rem; color:#b3261e; font-size:.83rem; }
-        .kc-offers { display:flex; flex-direction:column; gap:.45rem; margin-top:.75rem; }
-        .kc-offer { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; text-align:left; border:1px solid #eedcc6; background:#fff; border-radius:12px; padding:.55rem .7rem; cursor:pointer; transition:border-color .2s, transform .15s; font-family:inherit; }
-        .kc-offer:hover:not(:disabled) { border-color:var(--gold); transform:translateY(-1px); }
-        .kc-offer.locked { cursor:default; opacity:.7; }
-        .kc-ocode { font-weight:900; font-size:.72rem; letter-spacing:.08em; color:var(--brick); background:var(--cream); border:1.5px dashed var(--gold); border-radius:7px; padding:.2rem .45rem; }
-        .kc-otext { font-size:.8rem; color:var(--ink); line-height:1.3; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-        .kc-oact { font-size:.78rem; font-weight:900; color:var(--brick); } .kc-offer.locked .kc-oact { color:#a8968a; }
-        .kc-all { border:0; background:none; color:var(--brick); font-weight:800; font-size:.82rem; cursor:pointer; text-align:left; padding:.2rem 0; }
-        .kc-hint { font-size:.78rem; color:var(--muted); margin-top:.6rem; }
-        .kc-rows { margin-top:1.1rem; padding-top:1rem; border-top:1.5px dashed #e6d3bf; }
-        .ajc-row { display:flex; justify-content:space-between; gap:1rem; padding:.3rem 0; font-size:.93rem; color:#5d4537; }
-        .ajc-row span:last-child { color:var(--ink); font-weight:700; }
-        .kc-free-tag { font-style:normal; color:var(--green); font-weight:900; letter-spacing:.06em; }
-        .kc-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:.8rem; padding-top:.9rem; border-top:1.5px dashed #e6d3bf; }
-        .kc-total span { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:1.1rem; color:#3b1408; letter-spacing:.03em; }
-        .kc-total b { font-size:1.7rem; color:#1c0d05; }
-        .kc-saved { margin-top:.6rem; font-size:.85rem; color:var(--green); background:#eef6ef; border-radius:10px; padding:.5rem .75rem; text-align:center; }
-        .kc-cta { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; background:var(--brick); color:#fff; border:0; border-radius:14px; padding:1rem 1.5rem; font-weight:800; font-size:1rem; letter-spacing:.02em; cursor:pointer; text-decoration:none; transition:transform .15s, box-shadow .15s, background .2s; box-shadow:0 12px 24px -12px rgba(139,42,28,.9); }
-        .kc-cta:hover:not(:disabled) { background:#6f1f14; transform:translateY(-1px); }
-        .kc-cta:disabled { background:#cdb8a6; box-shadow:none; cursor:not-allowed; }
-        .kc-go { width:100%; margin-top:1rem; justify-content:space-between; }
-        .kc-go span { font-size:1.2rem; transition:transform .2s; } .kc-go:hover span { transform:translateX(4px); }
-        .kc-pay { display:flex; justify-content:center; gap:.4rem; flex-wrap:wrap; margin-top:.8rem; }
-        .kc-pay span { font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8a6a5a; border:1px solid #eadac7; border-radius:6px; padding:.2rem .5rem; background:#fff; }
-
-        .kc-empty { display:grid; grid-template-columns:minmax(0,320px) 1fr; gap:2rem; align-items:center; background:var(--paper); border:1px solid #efdfcb; border-radius:24px; padding:1.5rem; }
-        .kc-empty img { width:100%; border-radius:18px; }
-        .kc-empty h2 { font-family:'Oswald','Bebas Neue',system-ui,sans-serif; text-transform:uppercase; font-size:2rem; margin:0 0 .4rem; color:#3b1408; }
-        .kc-empty p { color:var(--muted); margin:0 0 1.2rem; }
-        .kc-mbar { display:none; }
-
-        @media (max-width:980px) {
-          .kc-grid { grid-template-columns:1fr; }
-          .kc-side { position:static; }
-          .kc { padding-bottom:86px; }
-          .kc-mbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #eadac7; box-shadow:0 -10px 26px rgba(0,0,0,.08); padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items:center; justify-content:space-between; gap:1rem; }
-          .kc-mbar small { display:block; font-size:.72rem; color:var(--muted); } .kc-mbar b { font-size:1.25rem; }
-          .kc-mbar .kc-cta { padding:.8rem 1.4rem; }
+        .kc-side{position:sticky;top:140px;display:flex;flex-direction:column;gap:14px}
+        .kc-panel{background:#1c0d05;color:#fff;border-radius:26px;padding:1.4rem;box-shadow:0 30px 60px -34px rgba(28,13,5,.9)}
+        .kc-free{background:rgba(255,255,255,.07);border-radius:16px;padding:.85rem 1rem;margin-bottom:1.1rem}
+        .kc-free-t{font-size:.9rem;margin-bottom:.6rem;color:rgba(255,255,255,.85)}.kc-free-t b{color:#F5C451}
+        .kc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+        .kc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5A623,#F5C451);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+        .kc-rows .ajc-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.93rem;color:rgba(255,255,255,.7)}
+        .kc-rows .ajc-row span:last-child{color:#fff;font-weight:700}
+        .kc-rows .ajc-row[style], .kc-rows .ajc-row[style] span{color:#7fd99a !important}
+        .kc-freetag{font-style:normal;color:#7fd99a;font-weight:900;letter-spacing:.06em}
+        .kc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14)}
+        .kc-total span{font-size:.95rem;color:rgba(255,255,255,.75);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+        .kc-total b{font-family:'Archivo Black',system-ui,sans-serif;font-size:2.3rem;letter-spacing:-.03em}
+        .kc-saved{margin-top:.5rem;color:#7fd99a;font-size:.86rem;font-weight:700}
+        .kc-go{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;background:#F5C451;color:#1c0d05;border:0;border-radius:16px;padding:1rem 1.5rem;font-weight:900;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+        .kc-go span{width:26px;height:26px;border-radius:8px;background:#1c0d05;color:#fff;display:grid;place-items:center;font-size:1.1rem;line-height:1}
+        .kc-go:hover:not(:disabled){transform:translateY(-2px);background:#ffd36b}
+        .kc-go:disabled{background:#5d4a3f;color:#b9a99e;cursor:not-allowed}.kc-go:disabled span{display:none}
+        .kc-go.full{width:100%;margin-top:1.1rem;justify-content:space-between;height:60px}
+        .kc-secure{text-align:center;margin-top:.8rem;font-size:.76rem;color:rgba(255,255,255,.55)}
+        .kc-coupons{background:#fff;border-radius:24px;padding:1.2rem;box-shadow:0 18px 40px -32px rgba(28,13,5,.45)}
+        .kc-ch{display:flex;align-items:center;justify-content:space-between;font-family:'Archivo Black',system-ui,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.8rem}
+        .kc-spin{width:16px;height:16px;border-radius:50%;border:2px solid #e6d3bf;border-top-color:#1c0d05;animation:kcSpin .7s linear infinite}
+        @keyframes kcSpin{to{transform:rotate(360deg)}}
+        .kc-code{display:flex;background:#f4ece3;border-radius:14px;padding:4px}
+        .kc-code input{flex:1;min-width:0;border:0;background:transparent;padding:.65rem .8rem;font-weight:800;letter-spacing:.08em;outline:none;color:#1c0d05}
+        .kc-code button{border:0;background:#1c0d05;color:#fff;font-weight:800;border-radius:10px;padding:0 1.1rem;cursor:pointer}
+        .kc-code button:disabled{background:#cbb9a8}
+        .kc-applied{display:flex;justify-content:space-between;align-items:center;background:#e7f3e8;border-radius:14px;padding:.7rem .9rem}
+        .kc-applied b{display:block;color:#1f6b35;letter-spacing:.08em}.kc-applied span{font-size:.8rem;color:#1f6b35}
+        .kc-applied button{border:0;background:none;color:#b3261e;font-weight:800;cursor:pointer}
+        .kc-err{margin-top:.5rem;color:#b3261e;font-size:.83rem}
+        .kc-offers{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+        .kc-offer{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;text-align:left;border:0;background:#faf6f0;border-radius:14px;padding:.6rem .75rem;cursor:pointer;font-family:inherit;transition:background .2s}
+        .kc-offer:hover:not(:disabled){background:#f3e9dc}.kc-offer.locked{cursor:default;opacity:.65}
+        .kc-tick{position:relative;font-weight:900;font-size:.72rem;letter-spacing:.06em;color:#fff;background:#8b2a1c;padding:.35rem .55rem;border-radius:6px}
+        .kc-otx{display:flex;flex-direction:column;min-width:0}.kc-otx b{font-size:.84rem;color:#1c0d05}.kc-otx small{font-size:.74rem;color:#8a6a5a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .kc-oact{font-size:.8rem;font-weight:900;color:#8b2a1c}
+        .kc-all{border:0;background:none;color:#8b2a1c;font-weight:800;font-size:.82rem;cursor:pointer;text-align:left;padding:.2rem 0}
+        .kc-hint{font-size:.78rem;color:#8a6a5a;margin-top:.6rem}
+        .kc-empty{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:2rem;align-items:center;background:#fff;border-radius:28px;padding:1.5rem}
+        .kc-empty img{width:100%;border-radius:20px}
+        .kc-empty h2{font-family:'Archivo Black',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.03em;margin:0 0 .5rem}
+        .kc-empty p{color:#7a6457;margin:0 0 1.3rem}
+        .kc-mbar{display:none}
+        @media (max-width:980px){
+          .kc-grid{grid-template-columns:1fr}.kc-side{position:static}
+          .kc-steps{display:none}
+          .kc{padding-bottom:90px}
+          .kc-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#1c0d05;color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:1rem}
+          .kc-mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}.kc-mbar b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.4rem}
         }
-        @media (max-width:600px) {
-          .kc-steps { display:none; }
-          .kc-line { grid-template-columns:78px 1fr; gap:.8rem; padding:.95rem; }
-          .kc-pic { width:78px; height:78px; }
-          .kc-amt { grid-column:2; flex-direction:row; align-items:baseline; gap:.5rem; text-align:left; padding:0; }
-          .kc-mid h3 { font-size:1.05rem; }
-          .kc-promise { grid-template-columns:1fr; } .kc-promise li { border-left:0; border-top:1px solid #f1e4d4; } .kc-promise li:first-child { border-top:0; }
-          .kc-empty { grid-template-columns:1fr; text-align:center; }
-          .kc-empty img { max-width:260px; margin:0 auto; }
+        @media (max-width:600px){
+          .kc-line{grid-template-columns:104px 1fr}.kc-pic{min-height:120px}
+          .kc-body{padding:.85rem}
+          .kc-amt b{font-size:1.1rem}
+          .kc-empty{grid-template-columns:1fr;text-align:center}.kc-empty img{max-width:260px;margin:0 auto}
         }
       `}</style>
     </ShopShell>
