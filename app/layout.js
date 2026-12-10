@@ -23,9 +23,9 @@ export const metadata = {
     type: 'website',
   },
   // Meta (Facebook) domain verification: set NEXT_PUBLIC_FB_DOMAIN_VERIFICATION in Vercel to the "content" value Meta gives you.
-  ...(process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION
-    ? { other: { 'facebook-domain-verification': process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION } }
-    : {}),
+  other: {
+    'facebook-domain-verification': process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION || 'pd9bfuac7nyjg2ypyzn0o3fwsiy7w7',
+  },
 };
 
 export default function RootLayout({ children }) {
