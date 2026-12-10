@@ -156,6 +156,11 @@ export default function Footer() {
           color: #FFFFFF;
         }
 
+        .sp-footer p,
+        .sp-contact-row span {
+          color: #FFFFFF !important;
+        }
+
         .sp-footer-curve-container {
           position: relative;
           width: 100%;
