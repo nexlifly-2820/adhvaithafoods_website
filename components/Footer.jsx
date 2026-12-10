@@ -128,7 +128,7 @@ export default function Footer() {
   ];
 
   const phone = contactData?.phone || '+91 93939 34200';
-  const emailAddr = contactData?.email || 'contact@adhvaithafoods.com';
+  const emailAddr = contactData?.email || 'adhvaithafoods6@gmail.com';
   const whatsappUrl = contactData?.whatsapp
     ? `https://wa.me/${contactData.whatsapp.replace(/\D/g, '')}`
     : 'https://wa.me/919393934200';
@@ -653,7 +653,7 @@ export default function Footer() {
                 <div className="sp-contact-icon-wrapper">
                   <PinIcon />
                 </div>
-                <span>North East Colony, Yadadri Bhuvanagiri 508284</span>
+                <span>Adhvaitha Foods, Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana – 508284</span>
               </div>
 
               <div className="sp-contact-row">
@@ -790,6 +790,10 @@ export default function Footer() {
         <div className="sp-footer-bottom">
           <div>
             © 2026 Adhvaitha Foods. Ambhujakshi™ is a brand manufactured & marketed by Adhvaitha Foods. All Rights Reserved.
+            <div style={{ marginTop: '0.35rem', fontSize: '0.8rem', opacity: 0.85, lineHeight: 1.5 }}>
+              Adhvaitha Foods (Proprietor: Thatipamula Anusha) · GSTIN 36ALPPT8590C1ZG · FSSAI Reg. No. {shopSettings?.fssai || '23626046000228'}
+              <br />Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana – 508284 · {phone} · {emailAddr}
+            </div>
           </div>
 
           <div style={{ opacity: 0.95 }}>

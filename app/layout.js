@@ -22,6 +22,10 @@ export const metadata = {
     description: 'Handcrafted pickles made with grandmother\'s recipes. Pure, natural, traditional.',
     type: 'website',
   },
+  // Meta (Facebook) domain verification: set NEXT_PUBLIC_FB_DOMAIN_VERIFICATION in Vercel to the "content" value Meta gives you.
+  ...(process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION
+    ? { other: { 'facebook-domain-verification': process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({ children }) {

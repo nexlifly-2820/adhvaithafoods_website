@@ -656,13 +656,13 @@ export default function ContactPage() {
             </div>
           </a>
 
-          <a href="mailto:info@avdaithafoods.in" className="contact-pill-item">
+          <a href={`mailto:${contactData?.email || 'adhvaithafoods6@gmail.com'}`} className="contact-pill-item">
             <div className="contact-icon-bubble">
               <Mail size={24} />
             </div>
             <div>
               <div className="contact-pill-label">Email Support</div>
-              <div className="contact-pill-value">{contactData?.email || 'info@avdaithafoods.in'}</div>
+              <div className="contact-pill-value">{contactData?.email || 'adhvaithafoods6@gmail.com'}</div>
             </div>
           </a>
 
@@ -673,11 +673,20 @@ export default function ContactPage() {
             <div>
               <div className="contact-pill-label">Our Kitchen</div>
               <div className="contact-pill-value" style={{ fontSize: '0.92rem' }}>
-                Deshmukhi, Yadadri Bhuvanagiri 508284
+                Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana – 508284
               </div>
             </div>
           </div>
         </div>
+
+        <section style={{ maxWidth: 1100, margin: '2rem auto 3rem', padding: '1.5rem 1.75rem', borderRadius: 18, background: '#fff8ef', border: '1px solid #f0dcc4', color: '#3b1d10', lineHeight: 1.7, fontSize: '0.98rem' }}>
+          <h2 style={{ margin: '0 0 0.6rem', fontSize: '1.25rem', color: '#7a1f1f' }}>Business details</h2>
+          <div><strong>Ambhujakshi™</strong> is a brand manufactured &amp; marketed by <strong>Adhvaitha Foods</strong>.</div>
+          <div><strong>Legal business:</strong> Adhvaitha Foods (Proprietorship · Proprietor: Thatipamula Anusha)</div>
+          <div><strong>Registered address:</strong> Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana – 508284</div>
+          <div><strong>Phone:</strong> {contactData?.phone || '+91 93939 34200'} · <strong>Email:</strong> {contactData?.email || 'adhvaithafoods6@gmail.com'}</div>
+          <div><strong>GSTIN:</strong> 36ALPPT8590C1ZG · <strong>FSSAI Reg. No.:</strong> 23626046000228</div>
+        </section>
       </main>
 
       <Footer />
