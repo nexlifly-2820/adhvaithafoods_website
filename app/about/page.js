@@ -541,14 +541,20 @@ export default function AboutPage() {
         .steps-grid, .range-grid { grid-template-columns: repeat(4, 1fr); }
         .faq-grid { grid-template-columns: repeat(2, 1fr); }
         .step-card, .faq-card { padding: clamp(1.6rem, 2.6vw, 2.2rem) !important; }
-        .step-num { font-family: var(--font-head); font-size: 3.4rem; line-height: 1; color: var(--sp-green); display: block; margin-bottom: .6rem; }
+        .step-card { position: relative; overflow: hidden; border-top: 6px solid var(--sp-green); }
+        .step-num { font-family: var(--font-head); font-size: 4.6rem; line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--sp-green); display: block; margin-bottom: .8rem; }
         .step-title { font-family: var(--font-body); font-weight: 800; font-size: 1.2rem; margin: 0 0 .55rem; color: var(--sp-black); }
         .step-text { font-size: 1.02rem; line-height: 1.6; color: #2A2A2A; margin: 0; font-weight: 500; }
-        .range-card { display: flex; flex-direction: column; background: var(--sp-green); color: #fff; border-radius: clamp(22px, 3vw, 30px); padding: clamp(1.6rem, 2.6vw, 2.2rem); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
-        .range-card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(30,107,62,.35); }
-        .range-card .step-title, .range-card .step-text { color: #fff; }
-        .range-icon { font-size: 2.4rem; margin-bottom: .8rem; }
-        .range-link { margin-top: auto; padding-top: 1.1rem; font-family: var(--font-script); font-size: 1.3rem; color: #F6DA77; }
+        .range-card { display: flex; flex-direction: column; background: #fff; border-radius: 28px; overflow: hidden; text-decoration: none; color: var(--sp-black); box-shadow: 0 10px 30px rgba(20,20,20,.07); border: 1px solid rgba(20,20,20,.05); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+        .range-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(30,107,62,.18); }
+        .range-media { position: relative; aspect-ratio: 4 / 3.3; background: #f3f1ee; overflow: hidden; }
+        .range-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+        .range-card:hover .range-img { transform: scale(1.07); }
+        .range-num { position: absolute; z-index: 2; top: 14px; left: 14px; font-family: var(--font-head); font-size: 1.25rem; color: var(--sp-green); letter-spacing: .04em; background: #fff; border-radius: 999px; padding: 2px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+        .range-body { display: flex; flex-direction: column; flex: 1; padding: 1.3rem 1.5rem 1.6rem; }
+        .range-title { font-family: var(--font-head); font-weight: 400; font-size: 2.2rem; line-height: 1; margin: 0 0 .55rem; color: var(--sp-black); text-transform: uppercase; letter-spacing: .01em; }
+        .range-btn { margin-top: auto; align-self: flex-start; display: inline-flex; gap: .5rem; align-items: center; margin-top: 1.2rem; padding: .7rem 1.15rem; border-radius: 999px; background: var(--sp-green); color: #fff; font-weight: 800; font-size: .92rem; transition: gap .25s ease, background .25s ease; }
+        .range-card:hover .range-btn { gap: .85rem; background: #14532d; }
         .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
         .values-list { display: grid; gap: 1rem; }
         .value-row { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border-radius: 22px; padding: 1.2rem 1.4rem; box-shadow: 0 10px 32px rgba(0,0,0,.06); }
@@ -749,16 +755,21 @@ export default function AboutPage() {
           </h2>
           <div className="range-grid">
             {[
-              ['🥭', 'Pickles', 'Mango avakaya, gongura, lemon and more traditional Andhra pickles.', '/products?category=Prepared%20Foods#shop'],
-              ['🌶️', 'Podis & Powders', 'Stone-ground podis, masalas and spice mixes for rice, idli and dosa.', '/products?category=Salts,%20spices,%20soups#shop'],
-              ['🥨', 'Snacks', 'Crunchy ready-to-eat savouries for tea time.', '/products?category=Ready-to-eat%20savouries#shop'],
-              ['🍬', 'Sweets', 'Traditional Indian sweets and laddus for every celebration.', '/products?category=Indian%20Sweets%20%26%20Snacks#shop'],
-            ].map(([i, t, d, h]) => (
+              ['01', 'Pickles', 'Mango avakaya, gongura, lemon and more traditional Andhra pickles.', '/products?category=Prepared%20Foods#shop', '/images/products/mango-pickle-real.jpg', '#FDE3CF'],
+              ['02', 'Podis & Powders', 'Stone-ground podis, masalas and spice mixes for rice, idli and dosa.', '/products?category=Salts,%20spices,%20soups#shop', '/images/products/special-idli-karam-real.jpg', '#FFF0C2'],
+              ['03', 'Snacks', 'Crunchy ready-to-eat savouries for tea time.', '/products?category=Ready-to-eat%20savouries#shop', '/images/products/chakinalu-real.jpg', '#E3F1DC'],
+              ['04', 'Sweets', 'Traditional Indian sweets and laddus for every celebration.', '/products?category=Indian%20Sweets%20%26%20Snacks#shop', '/images/products/dry-fruits-laddu-real.jpg', '#F6E2EC'],
+            ].map(([n, t, d, h, img, tint]) => (
               <Link key={t} href={h} className="range-card">
-                <span className="range-icon" aria-hidden="true">{i}</span>
-                <h3 className="step-title">{t}</h3>
-                <p className="step-text">{d}</p>
-                <span className="range-link">Shop {t} →</span>
+                <div className="range-media" style={{ '--tint': tint }}>
+                  <span className="range-num">{n}</span>
+                  <img src={img} alt={`Ambhujakshi ${t}`} className="range-img" loading="lazy" />
+                </div>
+                <div className="range-body">
+                  <h3 className="range-title">{t}</h3>
+                  <p className="step-text">{d}</p>
+                  <span className="range-btn">Shop {t} <span aria-hidden="true">→</span></span>
+                </div>
               </Link>
             ))}
           </div>
