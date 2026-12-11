@@ -535,6 +535,34 @@ export default function AboutPage() {
           box-shadow: 0 14px 30px rgba(30, 107, 62, 0.45);
         }
 
+        /* ─── EXTRA SECTIONS ─── */
+        .more-section { padding: clamp(3rem, 6vw, 5rem) 0 0; }
+        .steps-grid, .range-grid, .faq-grid { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+        .steps-grid, .range-grid { grid-template-columns: repeat(4, 1fr); }
+        .faq-grid { grid-template-columns: repeat(2, 1fr); }
+        .step-card, .faq-card { padding: clamp(1.6rem, 2.6vw, 2.2rem) !important; }
+        .step-num { font-family: var(--font-head); font-size: 3.4rem; line-height: 1; color: var(--sp-green); display: block; margin-bottom: .6rem; }
+        .step-title { font-family: var(--font-body); font-weight: 800; font-size: 1.2rem; margin: 0 0 .55rem; color: var(--sp-black); }
+        .step-text { font-size: 1.02rem; line-height: 1.6; color: #2A2A2A; margin: 0; font-weight: 500; }
+        .range-card { display: flex; flex-direction: column; background: var(--sp-green); color: #fff; border-radius: clamp(22px, 3vw, 30px); padding: clamp(1.6rem, 2.6vw, 2.2rem); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+        .range-card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(30,107,62,.35); }
+        .range-card .step-title, .range-card .step-text { color: #fff; }
+        .range-icon { font-size: 2.4rem; margin-bottom: .8rem; }
+        .range-link { margin-top: auto; padding-top: 1.1rem; font-family: var(--font-script); font-size: 1.3rem; color: #F6DA77; }
+        .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+        .values-list { display: grid; gap: 1rem; }
+        .value-row { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border-radius: 22px; padding: 1.2rem 1.4rem; box-shadow: 0 10px 32px rgba(0,0,0,.06); }
+        .value-tick { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--sp-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+        @media (max-width: 1024px) {
+          .steps-grid, .range-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 860px) {
+          .values-grid, .faq-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+          .steps-grid, .range-grid { grid-template-columns: 1fr; }
+        }
+
         /* ─── RESPONSIVE BREAKPOINTS ─── */
         @media (max-width: 1024px) {
           .crusade-grid {
@@ -690,6 +718,100 @@ export default function AboutPage() {
               </p>
               <PickleDoodle />
             </div>
+          </div>
+        </section>
+
+        {/* ═══════════ SECTION 5: FROM OUR KITCHEN (STEPS) ═══════════ */}
+        <section className="more-section">
+          <h2 className="adventure-headline">
+            From our kitchen to your table—<span className="green-script">the simple, honest way</span>
+          </h2>
+          <div className="steps-grid">
+            {[
+              ['01', 'Pick the produce', 'We start with good raw material — mangoes, gongura, lemons, chillies, lentils and spices chosen for the recipe, not for the lowest price.'],
+              ['02', 'Prepare by hand', 'Washing, cutting, drying and grinding are done by our team at our Deshmukhi kitchen, the way it is done at home.'],
+              ['03', 'Mix in small batches', 'Every batch follows our family recipe. Small batches mean we can taste, check and get it right every time.'],
+              ['04', 'Pack & deliver', 'Packed carefully and shipped through our courier partners. Enter your pincode on the product page to check delivery to your area.'],
+            ].map(([n, t, d]) => (
+              <div key={n} className="white-quote-card step-card">
+                <span className="step-num">{n}</span>
+                <h3 className="step-title">{t}</h3>
+                <p className="step-text">{d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══════════ SECTION 6: WHAT'S IN OUR JARS ═══════════ */}
+        <section className="more-section">
+          <h2 className="adventure-headline">
+            What’s in our jars—<span className="green-script">a little taste of every Andhra home</span>
+          </h2>
+          <div className="range-grid">
+            {[
+              ['🥭', 'Pickles', 'Mango avakaya, gongura, lemon and more traditional Andhra pickles.', '/products?category=Prepared%20Foods#shop'],
+              ['🌶️', 'Podis & Powders', 'Stone-ground podis, masalas and spice mixes for rice, idli and dosa.', '/products?category=Salts,%20spices,%20soups#shop'],
+              ['🥨', 'Snacks', 'Crunchy ready-to-eat savouries for tea time.', '/products?category=Ready-to-eat%20savouries#shop'],
+              ['🍬', 'Sweets', 'Traditional Indian sweets and laddus for every celebration.', '/products?category=Indian%20Sweets%20%26%20Snacks#shop'],
+            ].map(([i, t, d, h]) => (
+              <Link key={t} href={h} className="range-card">
+                <span className="range-icon" aria-hidden="true">{i}</span>
+                <h3 className="step-title">{t}</h3>
+                <p className="step-text">{d}</p>
+                <span className="range-link">Shop {t} →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══════════ SECTION 7: OUR VALUES ═══════════ */}
+        <section className="more-section">
+          <div className="values-grid">
+            <div>
+              <h2 className="adventure-headline" style={{ marginBottom: '1.5rem' }}>
+                What we stand for—<span className="green-script">no shortcuts</span>
+              </h2>
+              <p className="adventure-body">
+                We are new, and we know trust is earned one jar at a time. So we keep things simple: make food the way
+                we would make it for our own family, tell you clearly what is inside, and stand behind every order.
+              </p>
+            </div>
+            <div className="values-list">
+              {[
+                ['Honest', 'Every pack lists its ingredients. We only say what is true about our food.'],
+                ['Fresh', 'Small batches, so products don’t sit around for months before reaching you.'],
+                ['Handmade', 'Real people, real kitchen, real care in every step.'],
+                ['Registered & accountable', 'FSSAI registered (23626046000228) and GST registered (36ALPPT8590C1ZG).'],
+              ].map(([t, d]) => (
+                <div key={t} className="value-row">
+                  <span className="value-tick" aria-hidden="true">✓</span>
+                  <div>
+                    <h3 className="step-title" style={{ marginBottom: '.25rem' }}>{t}</h3>
+                    <p className="step-text">{d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════ SECTION 8: GOOD TO KNOW ═══════════ */}
+        <section className="more-section">
+          <h2 className="adventure-headline">
+            Good to know—<span className="green-script">quick answers</span>
+          </h2>
+          <div className="faq-grid">
+            {[
+              ['Who makes Ambhujakshi?', 'Ambhujakshi™ is manufactured and marketed by Adhvaitha Foods, a proprietorship of Thatipamula Anusha, based in Deshmukhi, Yadadri Bhuvanagiri, Telangana.'],
+              ['Do you deliver outside Telangana?', 'We ship through courier partners to many pincodes across India. Enter your pincode on any product page or at checkout to see delivery options and expected dates.'],
+              ['Can I pay cash on delivery?', 'Cash on delivery is available for pincodes where our courier partners support it. You will see the option at checkout.'],
+              ['How can I reach you?', 'Call +91 93939 34200, email adhvaithafoods6@gmail.com, or use the Contact page. We usually reply during working hours (Mon–Sun, 9 AM – 6 PM).'],
+            ].map(([q, a]) => (
+              <div key={q} className="white-quote-card faq-card">
+                <h3 className="step-title">{q}</h3>
+                <p className="step-text">{a}</p>
+              </div>
+            ))}
           </div>
         </section>
 
