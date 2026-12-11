@@ -16,6 +16,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
 import s from "./HowWeMakeIt.module.css";
 
 const COLORS = ["#E9B48A", "#C9D7A8", "#F0C48C", "#E8A07A", "#D9B58A", "#EBC9A4", "#D98C6A"];
@@ -302,18 +303,11 @@ export default function HowWeMakeIt() {
   }, []);
 
   return (
+    <>
+    <Navbar />
     <main ref={root} className={s.page}>
-      {/* ───── Top navigation directly on the paper grid ───── */}
-      <header className={s.topNav}>
-        <nav className={s.navLeft}>
-          <a href="#process" className={s.navLink}>PROCESS</a>
-          <a href="#pickles" className={s.navLink}>PICKLES</a>
-          <a href="#podis" className={s.navLink}>PODIS</a>
-        </nav>
-        <nav className={s.navRight}>
-          <a href="#contact" className={s.navLink}>CONTACT</a>
-        </nav>
-      </header>
+      {/* Same site navbar as every other page (fixed); spacer keeps the hero clear of it */}
+      <div aria-hidden="true" style={{ height: 'clamp(84px, 9vw, 104px)' }} />
 
       {/* ═════ 1 + 2 · HERO and TIMELINE with dashed connectors ═════ */}
       <div ref={trailWrap} className={s.trailWrap}>
@@ -713,5 +707,6 @@ export default function HowWeMakeIt() {
         </button>
       )}
     </main>
+    </>
   );
 }
