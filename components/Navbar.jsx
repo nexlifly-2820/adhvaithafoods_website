@@ -100,32 +100,21 @@ export default function Navbar() {
           left: 0,
           right: 0,
           zIndex: 999,
-          transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
-          background: isScrolled ? 'rgba(253,245,230,0.96)' : 'transparent',
-          backdropFilter: isScrolled ? 'blur(20px) saturate(1.6)' : 'none',
-          WebkitBackdropFilter: isScrolled ? 'blur(20px) saturate(1.6)' : 'none',
-          borderBottom: isScrolled ? '1px solid rgba(196,96,58,0.2)' : '1px solid transparent',
-          boxShadow: isScrolled ? '0 4px 32px rgba(61,31,10,0.08)' : 'none',
+          transition: 'padding 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+          padding: isScrolled ? '8px 0 0' : '14px 0 0',
+          background: 'transparent',
+          pointerEvents: 'none',
         }}
       >
-        {/* Animated top accent line */}
-        <div
-          style={{
-            height: '2px',
-            background: 'linear-gradient(90deg, var(--terracotta), var(--turmeric), var(--forest-green), var(--turmeric), var(--terracotta))',
-            backgroundSize: '200% 100%',
-            animation: 'gradientShift 6s linear infinite',
-          }}
-        />
-
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '120px' }}>
+        <div style={{ maxWidth: '1340px', margin: '0 auto', padding: '0 clamp(0.6rem, 1.6vw, 1.25rem)', pointerEvents: 'auto' }}>
+          <div className={`nav-bar ${isScrolled ? 'scrolled' : ''}`}>
 
             {/* Logo Section */}
-            <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <Link href="/" className="nav-logo" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
               <div
+                className="nav-logo-badge"
                 style={{
-                  width: 'clamp(150px, 15vw, 220px)',
+                  width: 'clamp(128px, 12vw, 172px)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -140,15 +129,15 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="desk-nav">
-              {NAV_LINKS.map((link) => {
+            <div style={{ display: 'flex', gap: 'clamp(1rem, 1.8vw, 1.9rem)', alignItems: 'center' }} className="desk-nav">
+              {NAV_LINKS.filter((l) => l.label !== 'Home' && l.label !== 'Contact').map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
                 const isProducts = link.label === 'Products';
                 
                 return (
                   <div
                     key={link.href}
-                    style={{ position: 'relative', padding: '1rem 0' }}
+                    style={{ position: 'relative', padding: '0.9rem 0' }}
                     onMouseEnter={() => isProducts && handleMouseEnterProducts()}
                     onMouseLeave={() => isProducts && handleMouseLeaveProducts()}
                   >
@@ -173,7 +162,7 @@ export default function Navbar() {
                         onMouseLeave={handleMouseLeaveProducts}
                         style={{
                           position: 'fixed',
-                          top: '100px',
+                          top: '98px',
                           left: '50%',
                           transform: 'translateX(-50%)',
                           width: '92vw',
@@ -441,8 +430,14 @@ export default function Navbar() {
             </div>
 
             {/* Cart + Mobile Menu Toggle Button */}
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <CartButton color="var(--rich-brown)" />
+            <div className="nav-right" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <CartButton color="#FBF3E4" />
+              <Link href="/products#shop" className="nav-cta nav-cta-solid">
+                Shop Now <span className="nav-cta-arrow">›</span>
+              </Link>
+              <Link href="/contact" className="nav-cta nav-cta-outline">
+                Contact <span className="nav-cta-arrow">›</span>
+              </Link>
               <button
                 id="mobile-menu-btn"
                 onClick={toggleMobileMenu}
@@ -451,7 +446,7 @@ export default function Navbar() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: isScrolled ? 'var(--rich-brown)' : 'var(--ivory)',
+                  color: '#FBF3E4',
                   padding: '0.4rem',
                   display: 'none',
                   transition: 'transform 0.3s ease',
@@ -468,10 +463,13 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <div
             style={{
-              background: 'rgba(253,245,230,0.98)',
+              background: 'rgba(253,245,230,0.99)',
               backdropFilter: 'blur(20px)',
-              borderTop: '1px solid rgba(196,96,58,0.15)',
-              padding: '1.25rem 1.5rem 1.75rem',
+              margin: '8px clamp(0.6rem, 1.6vw, 1.25rem) 0',
+              borderRadius: '22px',
+              boxShadow: '0 18px 40px rgba(0,0,0,0.18)',
+              pointerEvents: 'auto',
+              padding: '1rem 1.4rem 1.4rem',
               animation: 'fadeInDown 0.35s ease',
             }}
           >
@@ -563,15 +561,55 @@ export default function Navbar() {
       </nav>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap');
+
+        .nav-bar {
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          height: 80px;
+          padding: 0 1rem 0 1.9rem;
+          background: #241815;
+          border-radius: 28px;
+          box-shadow: 0 14px 36px rgba(36,24,21,0.28);
+          transition: height .35s cubic-bezier(0.22,1,0.36,1), box-shadow .35s ease;
+        }
+        .nav-bar.scrolled { height: 70px; box-shadow: 0 10px 28px rgba(36,24,21,0.35); }
+        .desk-nav { order: 1; justify-self: start; }
+        .nav-logo { order: 2; justify-self: center; }
+        .nav-right { order: 3; justify-self: end; }
+        .nav-logo-badge {
+          background: #FBF3E4;
+          border-radius: 18px;
+          padding: 6px 14px;
+          box-shadow: 0 0 0 3px rgba(245,184,65,0.35);
+        }
+        .nav-cta {
+          display: inline-flex; align-items: center; gap: 10px;
+          height: 46px; padding: 0 8px 0 18px;
+          border-radius: 12px;
+          font-family: 'Manrope', 'Inter', sans-serif; font-weight: 800; font-size: 0.95rem;
+          text-decoration: none; white-space: nowrap;
+          transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+        .nav-cta:hover { transform: translateY(-1px); }
+        .nav-cta-arrow {
+          width: 28px; height: 28px; border-radius: 8px;
+          display: inline-flex; align-items: center; justify-content: center;
+          font-size: 1.15rem; line-height: 1; padding-bottom: 2px;
+        }
+        .nav-cta-solid { background: #FBF3E4; color: #241815; }
+        .nav-cta-solid .nav-cta-arrow { background: #241815; color: #FBF3E4; }
+        .nav-cta-outline { border: 1.5px solid rgba(251,243,228,0.85); color: #FBF3E4; }
+        .nav-cta-outline .nav-cta-arrow { background: #FBF3E4; color: #241815; }
+        .nav-cta-outline:hover { background: rgba(251,243,228,0.08); }
 
         .nav-link {
-          font-family: 'Oswald', sans-serif;
-          font-weight: 600;
-          font-size: 1.25rem;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: #3b1605;
+          font-family: 'Manrope', 'Inter', sans-serif;
+          font-weight: 800;
+          font-size: 1.02rem;
+          letter-spacing: -0.01em;
+          color: #FBF3E4;
           text-decoration: none;
           position: relative;
           transition: color 0.2s ease;
@@ -599,17 +637,19 @@ export default function Navbar() {
         }
 
         .nav-link:hover, .nav-link.active {
-          color: #a4231b;
+          color: #F5B841;
         }
 
         .nav-link.active::after {
           content: '';
           position: absolute;
-          bottom: -8px;
-          left: 0;
-          width: 100%;
-          height: 4px;
-          background-color: #a4231b;
+          bottom: -9px;
+          left: 50%;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          transform: translateX(-50%);
+          background-color: #F5B841;
         }
 
         @keyframes gradientShift {
@@ -617,9 +657,16 @@ export default function Navbar() {
           50%  { background-position: 100% 50%; }
           100% { background-position: 0%   50%; }
         }
+        @media (max-width: 1280px) { .nav-cta-outline { display: none !important; } }
+        @media (max-width: 1120px) { .nav-cta-solid { display: none !important; } }
         @media (max-width: 960px) {
           .desk-nav { display: none !important; }
           .mob-btn  { display: flex !important; }
+          .nav-bar { grid-template-columns: auto 1fr; height: 68px; padding: 0 0.6rem 0 0.8rem; border-radius: 20px; }
+          .nav-bar.scrolled { height: 62px; }
+          .nav-logo { order: 1; justify-self: start; }
+          .nav-right { order: 2; }
+          .nav-logo-badge { width: 118px !important; padding: 4px 10px; border-radius: 14px; }
         }
         @media (min-width: 961px) {
           .mob-btn { display: none !important; }
