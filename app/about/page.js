@@ -147,15 +147,15 @@ export default function AboutPage() {
       <Navbar />
 
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Lobster&family=Archivo+Black&family=Outfit:wght@400;500;600;700;800&display=swap');
 
         :root {
           --sp-yellow: #F6DA77;
           --sp-black: #141414;
           --sp-green: #1E6B3E;
           --sp-card-bg: #FFFFFF;
-          --font-head: 'Bebas Neue', 'Oswald', sans-serif;
-          --font-script: 'Caveat', cursive;
+          --font-head: 'League Gothic', 'Bebas Neue', 'Oswald', sans-serif;
+          --font-script: 'Lobster', cursive;
           --font-body: 'Outfit', sans-serif;
         }
 
@@ -170,12 +170,12 @@ export default function AboutPage() {
         .story-wrapper {
           max-width: 1320px;
           margin: 0 auto;
-          padding: 3.5rem 2.5rem 6rem;
+          padding: clamp(7rem, 10vw, 8.5rem) 2.5rem 6rem;
         }
 
         @media (max-width: 768px) {
           .story-wrapper {
-            padding: 2rem 1.25rem 4rem;
+            padding: 6rem 1.25rem 4rem;
           }
         }
 
@@ -200,9 +200,10 @@ export default function AboutPage() {
 
         .main-headline {
           font-family: var(--font-head);
-          font-size: clamp(3.4rem, 6.8vw, 7.2rem);
-          line-height: 0.95;
-          letter-spacing: 0.01em;
+          font-size: clamp(3.6rem, 8.2vw, 8.6rem);
+          line-height: 0.92;
+          letter-spacing: 0;
+          font-weight: 400;
           color: var(--sp-black);
           margin: 0;
           text-transform: uppercase;
@@ -210,19 +211,28 @@ export default function AboutPage() {
 
         .main-headline .headline-row {
           display: block;
+          white-space: nowrap;
         }
+        .main-headline .headline-row + .headline-row { margin-top: 0.45em; }
 
         .brand-green-highlight {
           position: relative;
           display: inline-block;
           color: var(--sp-green);
-          font-family: var(--font-script);
-          font-size: clamp(3.8rem, 7.5vw, 7.8rem);
-          font-weight: 700;
-          letter-spacing: 0;
-          margin-left: 0.2rem;
+          font-family: var(--font-head);
+          font-size: 1.18em;
+          line-height: 0.9;
+          font-weight: 400;
+          letter-spacing: 0.01em;
+          margin-left: 0.3em;
           white-space: nowrap;
-          transform: rotate(-1.5deg);
+          transform: rotate(-7deg);
+          transform-origin: left bottom;
+        }
+
+        @media (max-width: 640px) {
+          .main-headline .headline-row { white-space: normal; }
+          .brand-green-highlight { margin-left: 0; display: inline-block; }
         }
 
         .brand-green-highlight .tm {
@@ -236,10 +246,10 @@ export default function AboutPage() {
 
         .brush-underline {
           position: absolute;
-          left: -3%;
-          bottom: -15px;
-          width: 106%;
-          height: 22px;
+          left: 4%;
+          bottom: -0.2em;
+          width: 100%;
+          height: 0.13em;
           pointer-events: none;
         }
 
@@ -294,10 +304,11 @@ export default function AboutPage() {
 
         .adventure-headline {
           font-family: var(--font-head);
-          font-size: clamp(2.6rem, 5vw, 5rem);
-          line-height: 1.02;
+          font-size: clamp(3rem, 6vw, 6.2rem);
+          line-height: 1;
+          font-weight: 400;
           color: var(--sp-black);
-          text-transform: uppercase;
+          text-transform: none;
           margin: 0 0 clamp(2.5rem, 4vw, 3.8rem) 0;
           max-width: 1100px;
         }
@@ -305,8 +316,8 @@ export default function AboutPage() {
         .green-script {
           font-family: var(--font-script);
           color: var(--sp-green);
-          font-size: 1.16em;
-          font-weight: 700;
+          font-size: 0.92em;
+          font-weight: 400;
           text-transform: none;
           display: inline-block;
           margin: 0 0.2rem;
@@ -427,8 +438,10 @@ export default function AboutPage() {
 
         .punchline-title {
           font-family: var(--font-head);
-          font-size: clamp(2.3rem, 3.6vw, 3.7rem);
-          line-height: 1.04;
+          font-family: 'Archivo Black', var(--font-head);
+          font-size: clamp(1.6rem, 2.4vw, 2.5rem);
+          line-height: 1.22;
+          letter-spacing: 0.04em;
           color: var(--sp-black);
           text-transform: uppercase;
           margin: 0;
