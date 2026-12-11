@@ -486,14 +486,14 @@ export default function AboutPage() {
         }
 
         /* ─── BOTTOM CTA STRIP ─── */
-        .bottom-cta {
-          margin-top: clamp(4rem, 6vw, 6rem);
-          text-align: center;
-          padding: clamp(2.5rem, 4vw, 3.5rem) 2rem;
-          background: rgba(30, 107, 62, 0.08);
-          border-radius: 28px;
-          border: 2px dashed var(--sp-green);
-        }
+        .story-wrapper { padding-bottom: 2rem !important; }
+        .cta-banner { position: relative; margin-top: clamp(2rem, 4vw, 3rem); background: linear-gradient(90deg, #053808 0%, #0b4f17 50%, #053808 100%); }
+        .cta-banner-img { display: block; width: 100%; height: auto; min-height: 260px; object-fit: cover; object-position: center top; }
+        .cta-banner-body { text-align: center; padding: 0 1.5rem clamp(3rem, 6vw, 5rem); margin-top: -1px; }
+        .cta-banner .cta-heading { color: #F6DA77 !important; }
+        .cta-banner .cta-text { color: rgba(255,255,255,.88) !important; }
+        .cta-banner .cta-btn { background-color: #F6DA77 !important; color: #0b3d14 !important; box-shadow: 0 12px 28px rgba(0,0,0,.28) !important; }
+        .cta-banner .cta-btn:hover { background-color: #fff !important; }
 
         .cta-heading {
           font-family: var(--font-head);
@@ -826,8 +826,12 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ═══════════ BOTTOM CALL TO ACTION ═══════════ */}
-        <div className="bottom-cta">
+      </main>
+
+      {/* ═══════════ BOTTOM BANNER + CALL TO ACTION ═══════════ */}
+      <section className="cta-banner">
+        <img src="/images/about/cta-banner.jpg" alt="Ambhujakshi pickles, podis, snacks and sweets on a wooden kitchen table" className="cta-banner-img" />
+        <div className="cta-banner-body">
           <h4 className="cta-heading">Ready For That Unforgettable Flavor Hit?</h4>
           <p className="cta-text">
             Explore our home-style Andhra pickles, podis, snacks and sweets — made in small batches at our Deshmukhi kitchen and delivered to your doorstep.
@@ -836,7 +840,8 @@ export default function AboutPage() {
             Taste The Tradition →
           </Link>
         </div>
-      </main>
+      </section>
+
 
       <Footer />
     </div>
