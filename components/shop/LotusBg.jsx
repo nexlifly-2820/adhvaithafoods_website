@@ -13,7 +13,7 @@ const BASE_Y = 158;
 const petal = (L, W) =>
   `M ${BASE_X} ${BASE_Y} C ${BASE_X - W} ${BASE_Y - L * 0.25}, ${BASE_X - W * 0.9} ${BASE_Y - L * 0.78}, ${BASE_X} ${BASE_Y - L} C ${BASE_X + W * 0.9} ${BASE_Y - L * 0.78}, ${BASE_X + W} ${BASE_Y - L * 0.25}, ${BASE_X} ${BASE_Y} Z`;
 
-const BACK = [-96, -64, -32, 0, 32, 64, 96];
+const BACK = [-86, -57, -28, 0, 28, 57, 86];
 const MID = [-80, -48, -16, 16, 48, 80];
 const FRONT = [-30, 0, 30];
 
@@ -50,17 +50,17 @@ export default function LotusSvg({ color = '#C0392B', active = true, bloom = fal
 
   return (
     <svg viewBox={VIEWBOX[fit] || VIEWBOX.large} width="100%" height="100%" className={className} style={{ overflow: 'visible', ...style }} aria-hidden="true">
-      {/* lotus leaves */}
-      <g style={{ transition: 'fill .45s ease' }}>
-        <path d={`M ${BASE_X - 14} ${BASE_Y + 12} C ${BASE_X - 60} ${BASE_Y - 4}, ${BASE_X - 132} ${BASE_Y + 10}, ${BASE_X - 142} ${BASE_Y + 32} C ${BASE_X - 98} ${BASE_Y + 46}, ${BASE_X - 34} ${BASE_Y + 40}, ${BASE_X - 14} ${BASE_Y + 12} Z`} style={{ fill: c.leaf }} />
-        <path d={`M ${BASE_X - 14} ${BASE_Y + 12} C ${BASE_X - 54} ${BASE_Y + 20}, ${BASE_X - 110} ${BASE_Y + 26}, ${BASE_X - 138} ${BASE_Y + 32}`} style={{ stroke: c.leafVein }} strokeWidth="1.5" fill="none" />
-        <path d={`M ${BASE_X + 14} ${BASE_Y + 12} C ${BASE_X + 60} ${BASE_Y - 4}, ${BASE_X + 132} ${BASE_Y + 10}, ${BASE_X + 142} ${BASE_Y + 32} C ${BASE_X + 98} ${BASE_Y + 46}, ${BASE_X + 34} ${BASE_Y + 40}, ${BASE_X + 14} ${BASE_Y + 12} Z`} style={{ fill: c.leaf }} />
-        <path d={`M ${BASE_X + 14} ${BASE_Y + 12} C ${BASE_X + 54} ${BASE_Y + 20}, ${BASE_X + 110} ${BASE_Y + 26}, ${BASE_X + 138} ${BASE_Y + 32}`} style={{ stroke: c.leafVein }} strokeWidth="1.5" fill="none" />
-      </g>
       {/* back petals */}
       {BACK.map((a) => (
         <path key={`b${a}`} d={petal(150, 32)} style={{ ...rot(a), fill: c.back }} />
       ))}
+      {/* lotus leaves — drawn over the outer petals so they always show */}
+      <g style={{ transition: 'fill .45s ease' }}>
+        <path d={`M ${BASE_X - 2} ${BASE_Y + 10} C ${BASE_X - 60} ${BASE_Y - 6}, ${BASE_X - 156} ${BASE_Y + 8}, ${BASE_X - 168} ${BASE_Y + 30} C ${BASE_X - 116} ${BASE_Y + 44}, ${BASE_X - 34} ${BASE_Y + 38}, ${BASE_X - 2} ${BASE_Y + 10} Z`} style={{ fill: c.leaf }} />
+        <path d={`M ${BASE_X - 2} ${BASE_Y + 10} C ${BASE_X - 54} ${BASE_Y + 18}, ${BASE_X - 130} ${BASE_Y + 24}, ${BASE_X - 162} ${BASE_Y + 30}`} style={{ stroke: c.leafVein }} strokeWidth="1.5" fill="none" />
+        <path d={`M ${BASE_X + 2} ${BASE_Y + 10} C ${BASE_X + 60} ${BASE_Y - 6}, ${BASE_X + 156} ${BASE_Y + 8}, ${BASE_X + 168} ${BASE_Y + 30} C ${BASE_X + 116} ${BASE_Y + 44}, ${BASE_X + 34} ${BASE_Y + 38}, ${BASE_X + 2} ${BASE_Y + 10} Z`} style={{ fill: c.leaf }} />
+        <path d={`M ${BASE_X + 2} ${BASE_Y + 10} C ${BASE_X + 54} ${BASE_Y + 18}, ${BASE_X + 130} ${BASE_Y + 24}, ${BASE_X + 162} ${BASE_Y + 30}`} style={{ stroke: c.leafVein }} strokeWidth="1.5" fill="none" />
+      </g>
       {/* middle petals with a soft centre vein */}
       {MID.map((a) => (
         <g key={`m${a}`} style={rot(a)}>
