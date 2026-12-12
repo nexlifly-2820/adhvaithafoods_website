@@ -40,7 +40,7 @@ function CardBackgroundDesign({ color, isHovered }) {
         transform: isHovered ? 'scale(1.06)' : 'scale(1)',
       }}
     >
-      <LotusSvg color={color} active={isHovered} bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.8, transition: 'opacity .45s ease' }} />
+      <LotusSvg fit="card" color={color} active={isHovered} bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.8, transition: 'opacity .45s ease' }} />
     </div>
   );
 }

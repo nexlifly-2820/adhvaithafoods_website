@@ -421,7 +421,7 @@ function Showcase({ sc, pick, web, cart }) {
 
 function Flower({ color }) {
   // Lotus (Ambhujakshi = lotus-eyed) behind the bowl, in the product's colour.
-  return <LotusSvg color={color} active className="hss-flower" />;
+  return <LotusSvg fit="card" color={color} active className="hss-flower" />;
 }
 
 function BowlCard({ p, web, cart, color }) {

@@ -17,7 +17,10 @@ const BACK = [-96, -64, -32, 0, 32, 64, 96];
 const MID = [-80, -48, -16, 16, 48, 80];
 const FRONT = [-30, 0, 30];
 
-export default function LotusSvg({ color = '#C0392B', active = true, bloom = false, mono = false, className, style }) {
+// fit: 'large' (zoomed, for the big product-page hero) or 'card' (fits inside product grid cards without spilling out).
+const VIEWBOX = { large: '28 20 184 184', card: '0 -10 240 240' };
+
+export default function LotusSvg({ color = '#C0392B', active = true, bloom = false, mono = false, fit = 'large', className, style }) {
   // mono: one-colour lotus from the page's --bg2 (used on the product page hero band)
   const c = mono
     ? {
@@ -46,7 +49,7 @@ export default function LotusSvg({ color = '#C0392B', active = true, bloom = fal
   const rot = (a) => ({ transform: `rotate(${a * spread}deg)`, transformBox: 'fill-box', transformOrigin: '50% 100%', transition: t });
 
   return (
-    <svg viewBox="28 20 184 184" width="100%" height="100%" className={className} style={{ overflow: 'visible', ...style }} aria-hidden="true">
+    <svg viewBox={VIEWBOX[fit] || VIEWBOX.large} width="100%" height="100%" className={className} style={{ overflow: 'visible', ...style }} aria-hidden="true">
       {/* lotus leaves */}
       <g style={{ transition: 'fill .45s ease' }}>
         <path d={`M ${BASE_X - 14} ${BASE_Y + 12} C ${BASE_X - 60} ${BASE_Y - 4}, ${BASE_X - 132} ${BASE_Y + 10}, ${BASE_X - 142} ${BASE_Y + 32} C ${BASE_X - 98} ${BASE_Y + 46}, ${BASE_X - 34} ${BASE_Y + 40}, ${BASE_X - 14} ${BASE_Y + 12} Z`} style={{ fill: c.leaf }} />
