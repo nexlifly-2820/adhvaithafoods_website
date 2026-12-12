@@ -7,6 +7,7 @@ import Link from 'next/link';
 import OptionsModal from './OptionsModal';
 import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees } from './shopStore';
 import { useWebProducts, photoFor, productHref, slugify, FALLBACK_IMG } from './shopKit';
+import LotusSvg from './LotusBg';
 
 const THEME = {
   maroon: { head: 'linear-gradient(135deg,#5a1a12,#8b2a1c)', ink: '#fff', accent: '#F5A623', body: '#fff8ef' },
@@ -419,14 +420,8 @@ function Showcase({ sc, pick, web, cart }) {
 }
 
 function Flower({ color }) {
-  return (
-    <svg viewBox="0 0 200 200" className="hss-flower" aria-hidden="true">
-      {Array.from({ length: 12 }).map((_, k) => (
-        <ellipse key={k} cx="100" cy="38" rx="22" ry="40" transform={`rotate(${k * 30} 100 100)`} fill={color} />
-      ))}
-      <circle cx="100" cy="100" r="62" fill={color} />
-    </svg>
-  );
+  // Lotus (Ambhujakshi = lotus-eyed) behind the bowl, in the product's colour.
+  return <LotusSvg color={color} active className="hss-flower" />;
 }
 
 function BowlCard({ p, web, cart, color }) {
@@ -586,7 +581,7 @@ const CSS = `
 .hss-card{flex:0 0 clamp(250px,21vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:center;animation:hsrIn .5s ease both}
 .hss-pic{position:relative;display:block;aspect-ratio:1/1;margin-bottom:10px}
 .hss-flower{position:absolute;inset:4%;width:92%;height:92%;opacity:.13;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.hss-card:hover .hss-flower{opacity:1;transform:rotate(30deg)}
+.hss-card:hover .hss-flower{opacity:1;transform:scale(1.06)}
 .hss-pic img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(80,40,10,.25));transition:transform .4s}
 .hss-card:hover .hss-pic img{transform:scale(1.06) translateY(-4px)}
 .hss-off{position:absolute;left:6%;top:6%;background:#c62828;color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(198,40,40,.3)}
