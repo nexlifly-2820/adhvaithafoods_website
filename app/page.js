@@ -153,7 +153,6 @@ function HomeCardBackgroundDesign({ color, isHovered }) {
           {/* Center disk */}
           <circle cx="120" cy="120" r="68" fill={petalFill} style={{ transition: 'fill 0.4s ease' }} />
           {/* Inner decorative dotted ring */}
-          <circle cx="120" cy="120" r="102" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="4 6" opacity={isHovered ? 0.7 : 0.35} style={{ transition: 'opacity 0.4s ease' }} />
         </g>
       </svg>
     </div>

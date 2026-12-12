@@ -425,7 +425,6 @@ function Flower({ color }) {
         <ellipse key={k} cx="100" cy="38" rx="22" ry="40" transform={`rotate(${k * 30} 100 100)`} fill={color} />
       ))}
       <circle cx="100" cy="100" r="62" fill={color} />
-      <circle cx="100" cy="100" r="82" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="2" strokeDasharray="5 9" />
     </svg>
   );
 }
