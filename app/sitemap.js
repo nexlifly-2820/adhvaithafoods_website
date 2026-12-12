@@ -1,0 +1,41 @@
+// /sitemap.xml — every public page plus one entry per product (from Admin → Products).
+const SITE = 'https://adhvaithafoods.in';
+const ADMIN = (process.env.ADMIN_API_URL || 'https://admin.adhvaithafoods.in').replace(/\/$/, '');
+const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+
+export const revalidate = 3600;
+
+const PAGES = [
+  ['/', 1.0, 'daily'],
+  ['/products', 0.9, 'daily'],
+  ['/offers', 0.7, 'weekly'],
+  ['/combo-box', 0.7, 'weekly'],
+  ['/pairing', 0.6, 'weekly'],
+  ['/about', 0.6, 'monthly'],
+  ['/our-story', 0.6, 'monthly'],
+  ['/how-we-make-it', 0.6, 'monthly'],
+  ['/contact', 0.6, 'monthly'],
+  ['/shipping-policy', 0.3, 'yearly'],
+  ['/refund-policy', 0.3, 'yearly'],
+  ['/privacy-policy', 0.3, 'yearly'],
+  ['/terms-and-conditions', 0.3, 'yearly'],
+];
+
+export default async function sitemap() {
+  const now = new Date();
+  const out = PAGES.map(([path, priority, changeFrequency]) => ({ url: `${SITE}${path}`, lastModified: now, changeFrequency, priority }));
+  try {
+    const r = await fetch(`${ADMIN}/api/shop/catalog`, { next: { revalidate: 3600 } });
+    const j = await r.json();
+    const seen = new Set();
+    for (const p of Array.isArray(j?.products) ? j.products : []) {
+      const slug = slugify(p.name);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      out.push({ url: `${SITE}/products/${slug}`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 });
+    }
+  } catch {
+    // Admin not reachable at build time — the page list above is still published.
+  }
+  return out;
+}

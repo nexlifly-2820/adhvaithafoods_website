@@ -1,6 +1,6 @@
 /**
  * @file Navbar.jsx
- * @description Main navigation bar for the Avdaitha Foods website.
+ * @description Main navigation bar for the Ambhujakshi (Adhvaitha Foods) website.
  * Handles responsive navigation, scroll effects, and mobile menu toggling.
  * Cleaned up to remove cart and search functionality per product requirements.
  */
@@ -35,20 +35,20 @@ const PRODUCT_CATEGORIES = [
 ];
 
 const DIETARY_TYPES = [
-  { title: '100% VEGAN', sub: 'Pure Plant-Based', icon: '🌱', iconBg: '#FEF9C3', href: '/products#shop' },
-  { title: 'PRESERVATIVE FREE', sub: 'Zero Chemical Additives', icon: '🌿', iconBg: '#E0F2FE', href: '/products#shop' },
-  { title: 'GLUTEN FREE', sub: 'Naturally Sourced', icon: '🌾', iconBg: '#DCFCE7', href: '/products#shop' },
-  { title: 'STONE GROUND', sub: 'Handmade Authenticity', icon: '🪨', iconBg: '#E0E7FF', href: '/products#shop' },
+  { title: 'HOME-STYLE', sub: 'Family Recipes', icon: '🏡', iconBg: '#FEF9C3', href: '/products#shop' },
+  { title: 'SMALL BATCHES', sub: 'Made Fresh', icon: '🫙', iconBg: '#E0F2FE', href: '/products#shop' },
+  { title: 'MADE BY HAND', sub: 'At Our Kitchen', icon: '🤲', iconBg: '#DCFCE7', href: '/products#shop' },
+  { title: 'FSSAI REGISTERED', sub: 'Reg. No. 23626046000228', icon: '✅', iconBg: '#E0E7FF', href: '/products#shop' },
 ];
 
 const FEATURED_MEGA_ITEM = {
   tag: 'AUTHENTIC SPECIAL',
   title: 'AVAKAYA PICKLE',
-  desc: 'Authentic sun-dried Andhra mango pickle crafted with cold-pressed sesame oil, stone-ground mustard seeds, and heirloom grandmother recipes.',
+  desc: 'Traditional Andhra mango pickle made the home way — raw mango, red chilli, mustard and oil, in small batches from our family recipe.',
   buttonText: 'View Product',
   href: '/products?category=Prepared%20Foods#shop',
   bg: '#8B261E',
-  badgeText: 'FAMILY RECIPE • 100% NATURAL •',
+  badgeText: 'FAMILY RECIPE • SMALL BATCH •',
 };
 
 export default function Navbar() {
@@ -258,7 +258,7 @@ export default function Navbar() {
                               letterSpacing: '-0.01em',
                               marginBottom: '1.75rem',
                             }}>
-                              Type of Products
+                              Why Ambhujakshi
                             </h4>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                               {DIETARY_TYPES.map((diet, i) => (

@@ -56,14 +56,10 @@ const DEFAULT_INGREDIENTS = [
   { name: 'Whole Coriander', source: 'Aromatic & earthy', img: '/images/ing_coriander_real.png', bg: 'rgba(217,119,6,0.1)' },
 ];
 
-const testimonials = [
-  { text: 'Exactly like my naani used to make! The mango avakaya is absolutely perfect — the right amount of spice and oil. Will never buy from a supermarket again.', author: 'Priya Sharma', city: 'Hyderabad' },
-  { text: 'Ordered the combo pack and finished it in a week! The gongura pickle is outstanding. Pure authentic Andhra taste. Fast delivery too.', author: 'Ravi Kumar', city: 'Bangalore' },
-  { text: 'My mother cried when she tasted the lemon pickle — said it reminded her of her mother\'s recipe. That says everything. Thank you Avdaitha Foods.', author: 'Meena Reddy', city: 'Chennai' },
-  { text: 'The red chilli pickle is incredible! It has that authentic smoky heat and richness that you just can\'t find anywhere else. Absolutely love it.', author: 'Sanjay Patel', city: 'Mumbai' },
-];
+// Customer reviews are shown only when real ones are added in Admin (web CMS). No sample/made-up reviews.
+const testimonials = [];
 
-const trustBadges = ['🌿 100% Natural', '🚫 No Preservatives', '👵 Family Recipe Since 1970', '🏺 Traditional Method', '📦 Pan India Delivery', '☀️ Sun-Dried Always', '🪨 Stone-Ground Spices', '🫙 Glass Jars Only'];
+const trustBadges = ['🏡 Home-Style Recipes', '🤲 Made by Hand', '🫙 Small Batches', '🏺 Traditional Method', '📦 Pan India Delivery', '🌶️ Freshly Ground Spices', '✅ FSSAI Registered', '💬 Real Support'];
 
 const FALLBACK_RECIPES = [
   { id: 'allam-velluli-pickle-recipe', name: 'Allam Velluli Pickle Rice', time: '10 min', emoji: '🍚', color: '#C4603A', desc: 'Hot rice tossed with our traditional Allam Velluli Pickle, sesame seeds, and a drizzle of ghee.' },
@@ -750,8 +746,8 @@ export default function HomePage() {
                 desc: p.productDescription || p.desc || (fallbackItem ? fallbackItem.desc : ''),
                 img: chosenImg,
                 fallbackImg: fallbackImg,
-                rating: p.rating || 5,
-                reviews: p.reviews || Math.floor(Math.random() * 100) + 10,
+                rating: 0, // only real reviews (shown on the product page) — never made-up numbers
+                reviews: 0,
                 updatedAt: p.updatedAt || p.createdAt || 0
               };
             });
@@ -912,7 +908,7 @@ export default function HomePage() {
 
   const activeSlides = (cmsData && cmsData.michaSlides && cmsData.michaSlides.length > 0) ? cmsData.michaSlides : MICHA_SLIDES;
   const currentSlide = activeSlides[currentHeroIndex % activeSlides.length];
-  const activeTestimonials = (cmsData && cmsData.testimonials && cmsData.testimonials.length > 0) ? cmsData.testimonials : testimonials;
+  const activeTestimonials = (cmsData && cmsData.testimonials && cmsData.testimonials.length > 0) ? cmsData.testimonials : [];
 
   return (
     <>
@@ -1229,7 +1225,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══ TESTIMONIALS ═══════════════════════════ */}
+        {/* ══ TESTIMONIALS (only real ones added in Admin — never sample text) ══ */}
+        {activeTestimonials.length > 0 && (
         <section id="testimonials" className="section-pad-xl" style={{ background: '#f8f0e2' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '5.5rem' }} className="reveal">
@@ -1374,6 +1371,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
 
         {/* ══ RECIPES (CAULDRON FOODS POP-ORGANIC DESIGN) ════════════ */}
@@ -1451,7 +1449,7 @@ export default function HomePage() {
                 margin: '1.25rem auto 0',
                 lineHeight: 1.5
               }}>
-                Grandmother's pickles aren't just condiments — they're the hero ingredient that transforms simple meals into celebrations.
+                Home-style pickles aren't just condiments — they're the hero ingredient that transforms simple meals into celebrations.
               </p>
             </div>
 
@@ -1770,7 +1768,7 @@ export default function HomePage() {
                 Authentic Indian Pickles for Families & Foodies
               </h3>
               <p className="cauldron-mission-body">
-                A mission to bring pure Telugu nostalgia and heirloom recipes straight from grandmother's kitchen to your dining table! Download our app from the Play Store to order handcrafted pickles, podis, and snacks delivered to your door.
+                A mission to bring pure Telugu nostalgia and home-style recipes straight from our family kitchen to your dining table! Download our app from the Play Store to order handcrafted pickles, podis, and snacks delivered to your door.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>

@@ -6,17 +6,17 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 const FAQ_DATA = [
   {
     question: "Are Ambhujakshi products vegetarian?",
-    answer: "Yes, all of our products are 100% vegetarian and made with pure, plant-based ingredients.",
+    answer: "Yes, all of our products are vegetarian.",
     color: "#C1B4E5"
   },
   {
     question: "Do your products contain preservatives or artificial colours?",
-    answer: "No, we never use any artificial colors, flavors, or chemical preservatives. Our pickles are naturally preserved using salt, oil, and traditional sun-drying methods.",
+    answer: "Every pack lists its full ingredients. Our pickles are made the traditional way with salt, oil and spices. For a specific product, please check the ingredient list on its page or ask us — we are happy to help.",
     color: "#FFCE35"
   },
   {
     question: "Where are Ambhujakshi products made?",
-    answer: "Our products are proudly handcrafted in India, following authentic regional recipes passed down through generations.",
+    answer: "Ambhujakshi products are made and packed by Adhvaitha Foods at our kitchen in Deshmukhi, Yadadri Bhuvanagiri, Telangana, using our family recipes.",
     color: "#FF4B12"
   },
   {
@@ -26,17 +26,17 @@ const FAQ_DATA = [
   },
   {
     question: "Do I need to refrigerate the pickles after opening?",
-    answer: "While not strictly necessary if stored properly in a cool place, refrigeration after opening is highly recommended to extend freshness and shelf life.",
+    answer: "Please follow the storage note on the pack. In general, keeping the jar closed, using a dry spoon and refrigerating after opening helps it stay fresh longer.",
     color: "#EAE0BA"
   },
   {
     question: "What is the shelf life of your products?",
-    answer: "Our pickles have a shelf life of 12 months from the date of manufacture when stored correctly.",
+    answer: "The shelf life and best-before date are printed on every pack and shown on the product page.",
     color: "#85E0C2"
   },
   {
-    question: "Is the oil used cold-pressed?",
-    answer: "Yes, we use premium cold-pressed sesame and groundnut oils, which retain natural nutrients and authentic flavor.",
+    question: "Which oil do you use?",
+    answer: "The oil used in each product is listed in its ingredients on the pack and on the product page.",
     color: "#C1B4E5"
   },
   {
@@ -46,27 +46,27 @@ const FAQ_DATA = [
   },
   {
     question: "How spicy are the pickles?",
-    answer: "We use premium Guntur chilies which provide a rich, robust, and authentic Indian spice level. They pack a flavorful punch!",
+    answer: "Most of our pickles have a traditional Andhra spice level. Each product page shows its spice level so you can choose what suits you.",
     color: "#FF4B12"
   },
   {
     question: "What type of salt do you use?",
-    answer: "We use high-quality, pure sea salt and crystal salt, which acts as a natural preservative and enhances the traditional taste.",
+    answer: "We use good-quality salt — it is an important part of the traditional taste and of how pickles keep.",
     color: "#47B8E6"
   },
   {
     question: "Do you ship across India?",
-    answer: "Yes, we proudly offer pan-India shipping. No matter where you are, you can enjoy the authentic taste of Ambhujakshi.",
+    answer: "Yes, we ship to pincodes across India that our courier partners serve. Enter your pincode on any product page or at checkout to check delivery.",
     color: "#EAE0BA"
   },
   {
     question: "How long does delivery take?",
-    answer: "Orders are typically processed within 24 hours and delivered within 3-5 business days depending on your location.",
+    answer: "Delivery usually takes 3–7 working days depending on your location. You will see the expected delivery date for your pincode before you order.",
     color: "#85E0C2"
   },
   {
     question: "Is your packaging safe and eco-friendly?",
-    answer: "Yes! We pack exclusively in sterilized glass jars to maintain absolute purity and prevent plastic chemical leaching. We use secure, drop-tested packaging for transit.",
+    answer: "Every order is packed carefully and securely for transit so it reaches you safely.",
     color: "#C1B4E5"
   },
   {

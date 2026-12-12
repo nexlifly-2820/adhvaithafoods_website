@@ -2,8 +2,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: 'Terms and Conditions | Avdaitha Foods',
-  description: 'Terms and Conditions for Avdaitha Foods, homemade pickles and food products.',
+  title: 'Terms and Conditions | Adhvaitha Foods',
+  description: 'Terms and Conditions for Adhvaitha Foods, homemade pickles and food products.',
 };
 
 
@@ -32,8 +32,8 @@ export default async function TermsAndConditions() {
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <h1 className="display-lg" style={{ color: 'var(--terracotta)', marginBottom: '0.5rem' }}>Terms and Conditions</h1>
           <p className="body-md" style={{ color: 'var(--aged-wood)' }}>
-            <strong>Avdaitha Foods — Homemade Pickles & Food</strong><br />
-            Effective Date: June 15, 2026 | Last Updated: June 15, 2026
+            <strong>Adhvaitha Foods — Homemade Pickles & Food</strong><br />
+            Effective Date: June 15, 2026 | Last Updated: December 12, 2026
           </p>
         </div>
 
@@ -41,16 +41,16 @@ export default async function TermsAndConditions() {
           <h2 className="display-sm" style={{ marginBottom: '1rem', color: 'var(--forest-green)' }}>Business Details</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '0.5rem', fontSize: '0.95rem' }}>
             <strong style={{ color: 'var(--rich-brown)' }}>Business</strong>
-            <span>Avdaitha Foods</span>
+            <span>Adhvaitha Foods</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Address</strong>
-            <span>North East Colony, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</span>
+            <span>Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Phone / WA</strong>
             <span>{contactData?.phone || '+91 93939 34200'} (Mon–Sun, 9 AM–6 PM)</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Email</strong>
-            <span>{contactData?.email || 'info@avdaithafoods.in'} / orders@avdaithafoods.in</span>
+            <span>{contactData?.email || 'adhvaithafoods6@gmail.com'}</span>
           </div>
         </section>
 
@@ -58,7 +58,7 @@ export default async function TermsAndConditions() {
           
           <section>
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>1. ACCEPTANCE OF TERMS</h2>
-            <p className="body-md">By downloading, accessing, or using the Avdaitha Foods mobile application or website ("Platform"), you ("Customer", "User", "You") agree to be legally bound by these Terms and Conditions. If you do not agree, please do not use our Platform or place any orders. Continued use of the Platform after any modification constitutes acceptance of the revised Terms.</p>
+            <p className="body-md">By downloading, accessing, or using the Adhvaitha Foods mobile application or website ("Platform"), you ("Customer", "User", "You") agree to be legally bound by these Terms and Conditions. If you do not agree, please do not use our Platform or place any orders. Continued use of the Platform after any modification constitutes acceptance of the revised Terms.</p>
           </section>
 
           <section>
@@ -74,7 +74,7 @@ export default async function TermsAndConditions() {
           <section>
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>3. PRODUCTS</h2>
             <ul className="body-md" style={{ listStyle: 'none', paddingLeft: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <li><strong>3.1</strong> Avdaitha Foods sells homemade pickles, chutneys, spice powders, and related food products prepared in a home/artisanal kitchen environment.</li>
+              <li><strong>3.1</strong> Adhvaitha Foods sells homemade pickles, chutneys, spice powders, and related food products prepared in a home/artisanal kitchen environment.</li>
               <li style={{ background: 'rgba(220, 38, 38, 0.05)', padding: '1rem', borderRadius: '8px', borderLeft: '4px solid #dc2626', margin: '0.5rem 0' }}>
                 <strong>ALLERGEN WARNING:</strong> Our products may contain or come into contact with nuts, sesame, mustard, dairy, gluten, and other allergens. Customers with food allergies must contact us before placing an order. We are not liable for allergic reactions if allergen information was not requested prior to purchase.
               </li>
@@ -182,7 +182,7 @@ export default async function TermsAndConditions() {
           <section>
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>8. INTELLECTUAL PROPERTY</h2>
             <ul className="body-md" style={{ listStyle: 'none', paddingLeft: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <li><strong>8.1</strong> All content on our Platform including logo, product names, photographs, recipes, descriptions, and design is the intellectual property of Avdaitha Foods and is protected under applicable Indian law.</li>
+              <li><strong>8.1</strong> All content on our Platform including logo, product names, photographs, recipes, descriptions, and design is the intellectual property of Adhvaitha Foods and is protected under applicable Indian law.</li>
               <li><strong>8.2</strong> You may not copy, reproduce, distribute, or use our content for commercial purposes without prior written permission.</li>
             </ul>
           </section>
@@ -204,7 +204,7 @@ export default async function TermsAndConditions() {
           <section>
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>10. LIMITATION OF LIABILITY</h2>
             <ul className="body-md" style={{ listStyle: 'none', paddingLeft: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <li><strong>10.1</strong> Avdaitha Foods' liability is limited to the value of the order placed in any single transaction.</li>
+              <li><strong>10.1</strong> Adhvaitha Foods' liability is limited to the value of the order placed in any single transaction.</li>
               <li><strong>10.2</strong> We are not liable for any indirect, incidental, consequential, or punitive damages including loss of data, business, or goodwill.</li>
               <li><strong>10.3</strong> We are not responsible for health issues arising from consumption of products past their best-before date, improper storage by the customer, or known/unknown food allergies not disclosed to us before ordering.</li>
             </ul>
@@ -255,8 +255,8 @@ export default async function TermsAndConditions() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.95rem' }}>
                 <tbody>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', width: '30%', color: 'var(--rich-brown)' }}>Legal Entity Name</td><td style={{ padding: '0.5rem 0' }}>Adhvaitha Foods</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Registered Office Address</td><td style={{ padding: '0.5rem 0' }}>North East Colony, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Email</td><td style={{ padding: '0.5rem 0' }}>{contactData?.email || 'info@avdaithafoods.in'}</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Registered Office Address</td><td style={{ padding: '0.5rem 0' }}>Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Email</td><td style={{ padding: '0.5rem 0' }}>{contactData?.email || 'adhvaithafoods6@gmail.com'}</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Phone Number</td><td style={{ padding: '0.5rem 0' }}>{contactData?.phone || '+91 93939 34200'}</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Hours</td><td style={{ padding: '0.5rem 0' }}>Monday – Sunday: 9:00 AM – 6:00 PM IST</td></tr>
                 </tbody>

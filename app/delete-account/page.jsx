@@ -61,7 +61,7 @@ export default function DeleteAccount() {
             </section>
 
             <p className="body-sm" style={{ color: 'var(--aged-wood)' }}>
-              Questions? Email <a href="mailto:info@adhvaithafoods.in" style={{ color: 'var(--terracotta)', fontWeight: 700 }}>info@adhvaithafoods.in</a>. See also our <a href="/privacy-policy" style={{ color: 'var(--terracotta)', fontWeight: 700 }}>Privacy Policy</a>.
+              Questions? Email <a href="mailto:adhvaithafoods6@gmail.com" style={{ color: 'var(--terracotta)', fontWeight: 700 }}>adhvaithafoods6@gmail.com</a>. See also our <a href="/privacy-policy" style={{ color: 'var(--terracotta)', fontWeight: 700 }}>Privacy Policy</a>.
             </p>
           </div>
         </div>

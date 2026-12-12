@@ -135,7 +135,7 @@ const RightJarDoodle = () => (
           fontSize="16"
           fontWeight="bold"
         >
-          1970
+          HOME
         </text>
 
         {/* Hatching lines on glass */}
@@ -156,6 +156,9 @@ export default function ContactPage() {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const [trap, setTrap] = useState('');
   const [contactData, setContactData] = useState(null);
 
   useEffect(() => {
@@ -174,9 +177,27 @@ export default function ContactPage() {
     fetchContact();
   }, []);
 
-  const handleSubmit = (e) => {
+  // Sends the message to Admin → Customer CRM → Support Inquiries.
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setSendError('');
+    try {
+      const r = await fetch('/api/shop/contact/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: 'web', name: form.name, email: form.email, heardFrom: form.source, message: form.message, website: trap }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.error || 'Could not send your message.');
+      setSubmitted(true);
+      setForm({ name: '', email: '', source: '', message: '' });
+    } catch (err) {
+      setSendError(`${err.message || 'Could not send your message.'} You can also call +91 93939 34200 or email adhvaithafoods6@gmail.com.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -593,17 +614,23 @@ export default function ContactPage() {
                 className="sucker-box-textarea"
               />
 
+              {/* Hidden spam trap — real visitors never see or fill this */}
+              <input type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+
               {/* Disclaimer */}
               <p className="captcha-disclaimer">
-                This site is protected by Captcha and the Captcha{' '}
+                By sending this message you agree to our{' '}
                 <a href="/privacy-policy">Privacy Policy</a> and{' '}
-                <a href="/terms-and-conditions">Terms of Service</a> apply.
+                <a href="/terms-and-conditions">Terms of Service</a>.
               </p>
+              {sendError && (
+                <p className="captcha-disclaimer" role="alert" style={{ color: '#B42318', fontWeight: 700 }}>{sendError}</p>
+              )}
 
               {/* Submit Button */}
               <div className="submit-container">
-                <button type="submit" className="sucker-submit-btn">
-                  Submit
+                <button type="submit" className="sucker-submit-btn" disabled={sending} style={sending ? { opacity: 0.7, cursor: 'wait' } : undefined}>
+                  {sending ? 'Sending…' : 'Submit'}
                 </button>
               </div>
             </form>

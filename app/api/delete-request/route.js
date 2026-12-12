@@ -26,6 +26,6 @@ export async function POST(request) {
     if (!r.ok || !j.success) throw new Error(j.error || 'failed');
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ success: false, error: 'Could not send your request. Please email info@adhvaithafoods.in.' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Could not send your request. Please email adhvaithafoods6@gmail.com.' }, { status: 500 });
   }
 }

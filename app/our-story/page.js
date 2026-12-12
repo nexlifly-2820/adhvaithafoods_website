@@ -151,26 +151,26 @@ export default function OurStoryPage() {
                 CRAFTING TRADITIONAL<br />PICKLES, SWEETS, SNACKS & POWDERS
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Our journey began in 1970 with a simple philosophy: preserve the authentic, fiery flavors of Andhra Pradesh exactly as our grandmother, Ammayya, intended. Every jar we seal carries her legacy, using time-honored recipes that bring back the comforting taste of home.
+                Ambhujakshi is a young brand with old recipes. Made and marketed by Adhvaitha Foods in Deshmukhi, Telangana, we started with one simple idea: bring the pickles, podis, snacks and sweets we grew up eating at home to more families — made the same way, in small batches.
               </p>
             </div>
           </div>
 
-          {/* Block 1.5: Ammayya's Kitchen */}
+          {/* Block 1.5: Our family kitchen */}
           <div className="story-block reverse-col" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap' }}>
             <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                 ROOTED IN TRADITION
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                AMMAYYA'S KITCHEN
+                OUR FAMILY KITCHEN
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                In her rustic kitchen, magic was made with patience and love. Ammayya spent hours perfecting the right balance of spices, ensuring every bite was an explosion of taste. We follow her exact measurements and methods today, refusing to take any shortcuts.
+                Every product starts with a recipe made and loved in our own homes. We follow those recipes — the same balance of spice, salt and oil — and make them with patience instead of shortcuts.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/ammayya_kitchen.png" alt="Ammayya's Kitchen" width={350} height={350} />
+              <FlatIllustration src="/images/ammayya_kitchen.png" alt="Our family kitchen" width={350} height={350} />
             </div>
           </div>
 
@@ -187,7 +187,7 @@ export default function OurStoryPage() {
                 INGREDIENTS
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                We believe great food starts at the roots. That’s why we source our mangoes and spices directly from generational farmers across Andhra Pradesh. Walking through lush, green orchards, we hand-select only the ripest, most flavorful produce to ensure premium quality in every batch.
+                Great food starts with good raw material. We choose mangoes, gongura, lemons, chillies, lentils and spices for the recipe — not for the lowest price — and check every batch of produce before it goes into our kitchen.
               </p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function OurStoryPage() {
                 WITH UTMOST CARE
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Before any cutting or mixing begins, every single ingredient undergoes a rigorous, traditional cleaning process. We wash everything by hand with pure water and utmost care, making sure nature’s best is pristine and ready for preparation.
+                Before any cutting or mixing begins, ingredients are cleaned and prepared by hand by our team, with care, so they are ready for preparation.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
@@ -226,7 +226,7 @@ export default function OurStoryPage() {
                 CHILLIES & PURE SPICES
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Andhra cuisine is legendary for its heat. We strictly source the fieriest, authentic Guntur chillies, renowned globally for their vibrant red color and intense flavor. Ground together with pure, aromatic spices, they form the soul of our fiery pickles.
+                Andhra cuisine is legendary for its heat. Good red chillies and freshly ground spices give our pickles and podis their colour, heat and aroma — the flavour Andhra homes know.
               </p>
             </div>
           </div>
@@ -235,13 +235,13 @@ export default function OurStoryPage() {
           <div className="story-block" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div className="story-text" style={{ zIndex: 10, textAlign: 'center', width: '100%', maxWidth: '1000px' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                SUN-DRYING THEM ON
+                DRYING THEM THE
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                OPEN TERRACES
+                TRADITIONAL WAY
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Patience is our secret ingredient. Instead of using artificial dehydrators, we spread our washed ingredients on open terraces to dry naturally under the hot Indian sun. This natural sun-drying process concentrates the flavors and ensures perfect texture.
+                Patience is our secret ingredient. Where a recipe calls for drying, we take the time it needs, because that is what gives the right flavour and texture.
               </p>
             </div>
           </div>
@@ -250,13 +250,13 @@ export default function OurStoryPage() {
           <div className="story-block reverse-col" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap' }}>
             <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                STONE-GRINDING EVERYTHING
+                GRINDING SPICES
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                BY HAND
+                FRESH
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                We reject modern electric grinders because the heat they generate kills the natural essential oils of the spices. Instead, we stone-grind everything by hand. This slow, labor-intensive method retains the deep aroma and true potency of our raw spices.
+                We roast and grind our spice blends fresh for each batch, in small quantities, so the aroma stays strong and every jar tastes the way it should.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
@@ -274,13 +274,13 @@ export default function OurStoryPage() {
                 AND SLOWLY MIXING IT IN
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                COLD-PRESSED
+                GOOD-QUALITY
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
-                SESAME OIL
+                OIL
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Using traditional wooden chekkus (Ganuga), we extract pure, cold-pressed sesame oil. Mixing our stone-ground spices into this golden oil not only preserves the pickle naturally but adds a rich, nutty depth that characterizes true traditional Andhra pickles.
+                Oil is a big part of a good Andhra pickle. We use good-quality oil and mix it in slowly with the spices, the way it is done at home, for a rich, full flavour.
               </p>
             </div>
           </div>
@@ -292,13 +292,13 @@ export default function OurStoryPage() {
                 BEFORE HAND-PACKING EVERY BATCH
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                JUST LIKE AMMAYYA DID
+                WITH CARE
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
-                SINCE 1970
+                AT DESHMUKHI
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Every single jar is filled, sealed, and packed by hand. We take pride in overseeing every step of the journey, from the farm to your family's dining table. Taste the uncompromised love, tradition, and fiery spirit of Andhra in every bite.
+                Every jar is filled, sealed and packed by our team at our Deshmukhi kitchen, and shipped to you through our courier partners. Taste the home-style flavour of Andhra in every bite.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
@@ -313,16 +313,16 @@ export default function OurStoryPage() {
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                EMPOWERING LOCAL
+                WORKING WITH
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                FARMERS
+                OUR LOCAL TEAM
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
                 & WOMEN OF ANDHRA
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Ambhujakshi, made by Adhvaitha Foods, is more than just a brand; it’s a community. By partnering directly with local farmers and employing skilled women from our villages, we ensure fair trade and support the rural economy while bringing you the most authentic flavors.
+                Ambhujakshi, made by Adhvaitha Foods, is made by a local team at our kitchen in Deshmukhi, Yadadri Bhuvanagiri. Growing our brand means growing local work, too.
               </p>
             </div>
           </div>
@@ -337,7 +337,7 @@ export default function OurStoryPage() {
                 TO THE MODERN WORLD
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                Today, the new generation of our family proudly carries Ammayya's legacy forward. We’ve embraced modern hygiene and global shipping without ever compromising the traditional, labor-intensive methods that make our products genuinely authentic.
+                We are a new brand, using today’s tools — online ordering, careful packing and delivery across India — while keeping the home-style recipes and methods that make our food taste like home.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
@@ -348,20 +348,20 @@ export default function OurStoryPage() {
           {/* Block 11: Our Core Promise */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_promise.png" alt="100% Natural Promise" width={350} height={350} />
+              <FlatIllustration src="/images/story_promise.png" alt="Our promise" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                 OUR UNWAVERING GUARANTEE
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                100% NATURAL
+                HONEST
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
-                ZERO PRESERVATIVES
+                FOOD
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
-                We promise that what you taste is 100% pure nature. We never use artificial colors, flavors, or chemical preservatives. Our pickles and sweets are naturally preserved using time-honored techniques, ensuring absolute safety and unrivaled taste.
+                If it isn’t good enough for our own family’s table, it doesn’t go into an Ambhujakshi jar. Every pack lists its ingredients, and we only say what is true about our food. Ambhujakshi is made by Adhvaitha Foods, FSSAI Reg. No. 23626046000228.
               </p>
             </div>
           </div>
@@ -396,7 +396,7 @@ export default function OurStoryPage() {
               textTransform: 'uppercase',
               lineHeight: 1.2
             }}>
-              FROM DIFFERENT FARMS <br /> ACROSS ANDHRA
+              THE TASTE OF ANDHRA <br /> FOR EVERY HOME
             </h2>
           </div>
 

@@ -2,8 +2,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: 'Privacy Policy | Avdaitha Foods',
-  description: 'Privacy Policy for Avdaitha Foods, homemade pickles and food products.',
+  title: 'Privacy Policy | Adhvaitha Foods',
+  description: 'Privacy Policy for Adhvaitha Foods, homemade pickles and food products.',
 };
 
 
@@ -32,8 +32,8 @@ export default async function PrivacyPolicy() {
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <h1 className="display-lg" style={{ color: 'var(--terracotta)', marginBottom: '0.5rem' }}>Privacy Policy</h1>
           <p className="body-md" style={{ color: 'var(--aged-wood)' }}>
-            <strong>Avdaitha Foods — Homemade Pickles & Food</strong><br />
-            Effective Date: June 15, 2026 | Last Updated: November 26, 2026
+            <strong>Adhvaitha Foods — Homemade Pickles & Food</strong><br />
+            Effective Date: June 15, 2026 | Last Updated: December 12, 2026
           </p>
         </div>
 
@@ -41,16 +41,16 @@ export default async function PrivacyPolicy() {
           <h2 className="display-sm" style={{ marginBottom: '1rem', color: 'var(--forest-green)' }}>Business Details</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '0.5rem', fontSize: '0.95rem' }}>
             <strong style={{ color: 'var(--rich-brown)' }}>Business</strong>
-            <span>Avdaitha Foods</span>
+            <span>Adhvaitha Foods</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Address</strong>
-            <span>North East Colony, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</span>
+            <span>Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Phone / WA</strong>
             <span>{contactData?.phone || '+91 93939 34200'} (Mon–Sun, 9 AM–6 PM)</span>
             
             <strong style={{ color: 'var(--rich-brown)' }}>Email</strong>
-            <span>{contactData?.email || 'info@adhvaithafoods.in'} / orders@adhvaithafoods.in</span>
+            <span>{contactData?.email || 'adhvaithafoods6@gmail.com'}</span>
           </div>
         </section>
 
@@ -58,7 +58,7 @@ export default async function PrivacyPolicy() {
           
           <section>
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>1. INTRODUCTION</h2>
-            <p className="body-md">Avdaitha Foods is committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, store, and share your information when you use our mobile application or website ("Platform"). Please read this policy carefully. If you disagree with its terms, please discontinue use of our Platform.</p>
+            <p className="body-md">Adhvaitha Foods is committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, store, and share your information when you use our mobile application or website ("Platform"). Please read this policy carefully. If you disagree with its terms, please discontinue use of our Platform.</p>
           </section>
 
           <section>
@@ -169,7 +169,7 @@ export default async function PrivacyPolicy() {
 
               <div>
                 <h3 className="body-lg" style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--terracotta)' }}>4.4 Legal Requirements</h3>
-                <p className="body-md">We may disclose your information if required by law, court order, or government authority, or to protect the rights and safety of Avdaitha Foods, our staff, or the public.</p>
+                <p className="body-md">We may disclose your information if required by law, court order, or government authority, or to protect the rights and safety of Adhvaitha Foods, our staff, or the public.</p>
               </div>
 
               <div>
@@ -231,7 +231,7 @@ export default async function PrivacyPolicy() {
               </table>
             </div>
 
-            <p className="body-md">To exercise any of these rights, contact us at <a href={`mailto:${contactData?.email || 'info@adhvaithafoods.in'}`} style={{ color: 'var(--terracotta)', fontWeight: 700 }}>{contactData?.email || 'info@adhvaithafoods.in'}</a> with the subject line "Data Privacy Request". We will respond within 30 days.</p>
+            <p className="body-md">To exercise any of these rights, contact us at <a href={`mailto:${contactData?.email || 'adhvaithafoods6@gmail.com'}`} style={{ color: 'var(--terracotta)', fontWeight: 700 }}>{contactData?.email || 'adhvaithafoods6@gmail.com'}</a> with the subject line "Data Privacy Request". We will respond within 30 days.</p>
           </section>
 
           <section>
@@ -330,10 +330,10 @@ export default async function PrivacyPolicy() {
             <div style={{ background: 'rgba(250,240,220,0.4)', padding: '1.5rem', borderRadius: '12px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.95rem' }}>
                 <tbody>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', width: '30%', color: 'var(--rich-brown)' }}>Name</td><td style={{ padding: '0.5rem 0' }}>Avdaitha Foods Representative</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', width: '30%', color: 'var(--rich-brown)' }}>Name</td><td style={{ padding: '0.5rem 0' }}>Thatipamula Anusha (Proprietor, Adhvaitha Foods)</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Designation</td><td style={{ padding: '0.5rem 0' }}>Grievance Officer</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Email</td><td style={{ padding: '0.5rem 0' }}>grievance@adhvaithafoods.in</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Address</td><td style={{ padding: '0.5rem 0' }}>Adhvaitha Foods, North East Colony, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Email</td><td style={{ padding: '0.5rem 0' }}>adhvaithafoods6@gmail.com</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Address</td><td style={{ padding: '0.5rem 0' }}>Adhvaitha Foods, Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Response</td><td style={{ padding: '0.5rem 0' }}>Within 30 days of receiving the complaint</td></tr>
                 </tbody>
               </table>
@@ -357,8 +357,8 @@ export default async function PrivacyPolicy() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.95rem' }}>
                 <tbody>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', width: '30%', color: 'var(--rich-brown)' }}>Legal Entity Name</td><td style={{ padding: '0.5rem 0' }}>Adhvaitha Foods</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Registered Office Address</td><td style={{ padding: '0.5rem 0' }}>North East Colony, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
-                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Email</td><td style={{ padding: '0.5rem 0' }}>{contactData?.email || 'info@adhvaithafoods.in'}</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Registered Office Address</td><td style={{ padding: '0.5rem 0' }}>Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana 508284, India</td></tr>
+                  <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Email</td><td style={{ padding: '0.5rem 0' }}>{contactData?.email || 'adhvaithafoods6@gmail.com'}</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Support Phone Number</td><td style={{ padding: '0.5rem 0' }}>{contactData?.phone || '+91 93939 34200'}</td></tr>
                   <tr><td style={{ padding: '0.5rem 0', fontWeight: 'bold', color: 'var(--rich-brown)' }}>Hours</td><td style={{ padding: '0.5rem 0' }}>Monday – Sunday: 9:00 AM – 6:00 PM IST</td></tr>
                 </tbody>

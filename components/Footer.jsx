@@ -92,11 +92,29 @@ export default function Footer() {
     fetchContact();
   }, []);
 
-  const handleSubscribe = (e) => {
+  const [subError, setSubError] = useState('');
+  const [subSending, setSubSending] = useState(false);
+  // Saves the email in Admin → Website → Newsletter subscribers.
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email && email.includes('@')) {
+    if (subSending) return;
+    setSubError('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setSubError('Please enter a valid email.'); return; }
+    setSubSending(true);
+    try {
+      const r = await fetch('/api/shop/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), source: 'website' }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.error || 'Could not subscribe. Please try again.');
       setSubscribed(true);
       setEmail('');
+    } catch (err) {
+      setSubError(err.message || 'Could not subscribe. Please try again.');
+    } finally {
+      setSubSending(false);
     }
   };
 
@@ -531,7 +549,7 @@ export default function Footer() {
         {/* ── Top Heritage Announcement Strip ── */}
         <div className="sp-footer-top-strip">
           <div className="sp-heritage-pill">
-            STRAIGHT FROM GRANDMOTHER'S KITCHEN • SINCE 1970
+            STRAIGHT FROM OUR FAMILY KITCHEN • HOME-STYLE RECIPES
           </div>
           <div className="sp-delivery-note">
             FREE DELIVERY ON ORDERS ABOVE ₹499 • PAN INDIA SHIPPING
@@ -572,7 +590,7 @@ export default function Footer() {
               CRAFTING TRADITION,<br />ONE JAR AT A TIME.
             </h3>
             <p style={{ fontSize: '0.94rem', fontWeight: 500, opacity: 0.9, lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
-              We bring you the authentic taste of heritage. Every product is prepared using heirloom recipes, sun-dried ingredients, and cold-pressed oils — just like grandmother used to make.
+              We bring you the taste of home. Every product is made in small batches at our Deshmukhi kitchen, using recipes made and loved in our own homes.
             </p>
 
             {/* Social Media Circular Buttons */}
@@ -716,7 +734,7 @@ export default function Footer() {
               Your inbox deserves some emails, too
             </h3>
             <p className="sp-newsletter-desc">
-              Subscribe for grandmother's seasonal batch updates, festival specials, and traditional Andhra recipe tips.
+              Subscribe for new batch updates, festival specials, and traditional Andhra recipe tips.
             </p>
 
             {subscribed ? (
@@ -747,10 +765,13 @@ export default function Footer() {
                   className="sp-newsletter-input"
                   aria-label="Email address for newsletter"
                 />
-                <button type="submit" className="sp-newsletter-btn">
-                  Subscribe
+                <button type="submit" className="sp-newsletter-btn" disabled={subSending}>
+                  {subSending ? '…' : 'Subscribe'}
                 </button>
               </form>
+            )}
+            {subError && !subscribed && (
+              <p role="alert" style={{ margin: '-0.6rem 0 1rem', fontSize: '0.88rem', fontWeight: 700, color: '#FFE08A' }}>{subError}</p>
             )}
 
             {/* Privacy & Legal Policies */}

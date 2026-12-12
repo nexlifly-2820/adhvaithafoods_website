@@ -5,7 +5,7 @@
   Authentic Traditional Process & Handcrafted Heritage:
    • one continuous hand-drawn dashed line through hero + process timeline
    • pinned "OUR PICKLES" title, mango cut-out sliding into the gap, tilted cards stacking over it
-   • big orange photo spread of grandmother's kitchen and heirloom recipes
+   • big orange photo spread of our family kitchen and recipes
    • hover "PODI VARIETIES" with spotlight pop-up cards
    • pinned "SNACKS & SWEETS" title with cards sliding over it
    • footer with outline text and animated pickle jar
@@ -26,25 +26,25 @@ const STEPS = [
   { 
     t: "WASH & PREP", 
     te: "PURITY", 
-    lab: "SPRING WATER WASH", 
+    lab: "CAREFUL WASH", 
     p1: "/images/process/washing-prep.jpg",
     p2: "/images/process/orchard-harvest.jpg",
     cut: "/images/cutouts/mango.png",
-    b: "Before cutting or mixing begins, every single raw green mango and fresh spice undergoes rigorous traditional cleaning. We hand-wash with pure spring water in brass basins and wipe clean with organic muslin cloths, making sure nature’s harvest is pristine and crisp." 
+    b: "Before cutting or mixing begins, ingredients are cleaned and prepared by hand by our team at our Deshmukhi kitchen, with care, so everything is fresh and ready for the recipe." 
   },
   { 
-    t: "SUN CURING", 
-    te: "SUN CURED", 
+    t: "DRY & CURE", 
+    te: "SLOW CURED", 
     p1: "/images/process/sun-drying.jpg",
     cut: "/images/era2-cut.png",
-    b: "Patience is our secret ingredient. Instead of using artificial dehydrators, we spread washed ingredients on spotless rooftop cotton sheets to dry naturally under the hot Andhra sun. Natural solar warmth evaporates moisture and concentrates deep tartness." 
+    b: "Patience is our secret ingredient. Where a recipe calls for drying or curing, we give it the time it needs — that is what brings out the right flavour and texture." 
   },
   { 
-    t: "STONE GRIND", 
-    te: "STONE GROUND", 
+    t: "FRESH GRIND", 
+    te: "FRESH GROUND", 
     p1: "/images/process/stone-grinding.jpg",
     p2: "/images/ing_mustard.png",
-    b: "We reject electric grinders because frictional heat burns essential spice oils. At dawn, heavy granite slabs slowly stone-grind whole mustard seeds, fenugreek, and Guntur red chillies. The cold stone preserves potent natural aroma and true pungency." 
+    b: "We reject electric grinders We roast and grind our spice blends fresh, in small quantities for each batch, so the aroma, colour and heat stay strong." 
   },
   { 
     t: "HAND PACKED", 
@@ -52,7 +52,7 @@ const STEPS = [
     isPresent: true,
     cut: "/images/cutouts/jar.png",
     note: "yummy",
-    b: "The sun-cured pieces meet pure wood-churned cold-pressed sesame oil in ceramic jaadis. Hand-poured into sterilized glass jars, crowned with golden til oil, and sealed tightly. No preservatives, no shortcuts — just like Ammayya did since 1970." 
+    b: "The sun-cured pieces meet Everything is mixed by our family recipe, then filled, sealed and packed by hand at our kitchen, and shipped to you through our courier partners. No shortcuts — just home-style food made with care." 
   },
 ];
 
@@ -73,7 +73,7 @@ const PODI_TYPES = [
     tagA: "CURRY LEAF",
     tagB: "AROMATIC",
     img: "/images/cutouts/podi-2.png",
-    desc: "Sun-dried fresh curry leaves roasted with black pepper, cumin, and lentils. Rich in natural iron, digestive goodness, and intense aroma."
+    desc: "Sun-dried fresh curry leaves roasted with black pepper, cumin, and lentils. Full of flavour and intense aroma."
   },
   {
     id: "nuvvula-podi",
@@ -481,7 +481,7 @@ export default function HowWeMakeIt() {
           </div>
           <div className={s.makiRight}>
             <p className={s.makiBody}>
-              Every batch honors Ammayya’s authentic 1970 recipe. We do not use commercial vinegar, preservatives, or artificial food colors. From slow stone-grinding on granite slabs to wooden-pressed sesame oil infusion, each jar represents pure culinary devotion.
+              Every batch follows our family recipe, made in small batches at our Deshmukhi kitchen. We take no shortcuts with time, spice or oil — each jar is made the way we would make it for our own family.
             </p>
           </div>
         </div>
@@ -583,7 +583,7 @@ export default function HowWeMakeIt() {
             <span>ALLAM AVAKAYA</span>
           </div>
           <p className={s.splitDescRed}>
-            Stone-ground fresh root ginger combined with tart mango cubes, organic sugarcane jaggery syrup, and tamarind pulp. Sweet on the tip of the tongue, fiery on the finish, and comforting with every meal.
+            Stone-ground fresh root ginger combined with tart mango cubes, jaggery syrup, and tamarind pulp. Sweet on the tip of the tongue, fiery on the finish, and comforting with every meal.
           </p>
           <div className={s.halfMedia}>
             <div className={`${s.splitPolWrap} ${s.s1}`}>
@@ -667,7 +667,7 @@ export default function HowWeMakeIt() {
               <span>URAD DAL & JAGGERY</span>
             </div>
             <p className={s.gomokuDesc}>
-              Roasted whole urad dal stone-ground with mineral-rich organic bellam (jaggery) and drenched in fragrant country cow ghee.
+              Roasted whole urad dal stone-ground with bellam (jaggery) and drenched in fragrant country cow ghee.
             </p>
             <div className={s.gomokuMedia}>
               <div className={`${s.polaroidCard} ${s.gomokuPol}`}>
@@ -683,8 +683,8 @@ export default function HowWeMakeIt() {
         <div className={s.footInner}>
           <div className={s.footMain}>
             <h2 className={`${s.cond} ${s.outline}`}>WANT SOME PICKLE?</h2>
-            <div className={`${s.cond} ${s.footBig}`}>AMBHUJAKSHI · BY ADHVAITHA FOODS · SINCE 1970</div>
-            <p className={s.footSmall}>North East Colony, Yadadri Bhuvanagiri 508284 · Mon–Sun 9AM–6PM</p>
+            <div className={`${s.cond} ${s.footBig}`}>AMBHUJAKSHI · BY ADHVAITHA FOODS</div>
+            <p className={s.footSmall}>Plot No. 261, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri 508284 · Mon–Sun 9AM–6PM</p>
             <nav className={`${s.links} ${s.cond}`}>
               <Link href="/products">SHOP</Link>
               <a href="https://wa.me/919393934200" target="_blank" rel="noreferrer">WHATSAPP</a>
@@ -694,7 +694,7 @@ export default function HowWeMakeIt() {
           </div>
           <div className={s.footPhoto}>
             <div className={s.footPol}>
-              <img src="/images/grandmother_kitchen.png" alt="Ammayya's Kitchen" className={s.footPolImg} />
+              <img src="/images/grandmother_kitchen.png" alt="Our family kitchen" className={s.footPolImg} />
             </div>
             <img src="/images/cutouts/jar.png" alt="Ambhujakshi pickle jar" className={s.footCut} />
           </div>

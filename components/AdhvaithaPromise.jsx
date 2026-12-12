@@ -5,65 +5,65 @@ import Image from 'next/image';
 
 const PROMISE_STORIES = [
   {
-    name: 'Lakshmi Ammayya',
-    role: 'Master Recipe Curator & Founder',
+    name: 'Home Recipes',
+    role: 'The heart of Ambhujakshi',
     image: '/images/promise_grandmother.png',
-    title: 'THE TRUSTED CHOICE',
-    subtitle: 'for Generations',
-    col1Para1: 'I grew up learning the art of authentic Telugu pickling right in our village courtyard, watching earthen jars of sun-ripened mangoes and stone-ground spices cure patiently under the warm Andhra sun.',
-    col1Para2: 'Today, at Adhvaitha Foods, every single batch honors those exact heirloom proportions: wood-pressed sesame oil, fiery Guntur chillies, and hand-selected raw mangoes—without a single drop of artificial preservatives or vinegar.',
-    col2Para1: 'I take immense pride in how authentic, naturally fermented pickles restore vital digestive enzymes and timeless flavor to everyday meals, turning simple hot rice and ghee into pure soul-nourishing feast.',
-    col2Para2: 'We take what families put into their bodies with the utmost reverence. Adhvaitha is 100% natural, packed with wholesome minerals, rock salt, and authentic warmth crafted straight from grandmother’s kitchen.'
+    title: 'THE TASTE OF HOME',
+    subtitle: 'in Every Jar',
+    col1Para1: 'Ambhujakshi started from a simple thought — the pickles, podis and sweets we grew up eating at home tasted nothing like what we could buy in shops.',
+    col1Para2: 'So every product follows a recipe made and loved in our own homes: the same balance of spice, salt and oil, made the same way, without factory shortcuts.',
+    col2Para1: 'Avakaya, gongura, karam podis, crunchy snacks and traditional sweets — the everyday flavours of a Telugu kitchen, packed for your table.',
+    col2Para2: 'We are a young brand with old recipes, made and marketed by Adhvaitha Foods in Deshmukhi, Yadadri Bhuvanagiri, Telangana.'
   },
   {
-    name: 'Rajeshwari Devi',
-    role: 'Senior Artisan & Spice Custodian',
+    name: 'Small Batches',
+    role: 'Made at our Deshmukhi kitchen',
     image: '/images/Second_Generation.png',
-    title: 'HERITAGE CRAFTSMANSHIP',
-    subtitle: 'by Traditional Artisans',
-    col1Para1: 'For over 35 years, our hands have known the exact touch of freshly toasted fenugreek, hand-peeled organic garlic, and slow wood-fired tempering that store-bought factory pickles could never replicate.',
-    col1Para2: 'Every spice blend is roasted in small iron cauldrons and ground gently on stone mills so the essential aromatic oils and vibrant natural colors remain fully intact and alive.',
-    col2Para1: 'When our daughters and grandchildren sit to eat, this is the exact pickle we serve them. That is the holy standard we maintain for every customer jar packed at Adhvaitha Foods.',
-    col2Para2: 'No industrial shortcuts, no artificial food colors, and no compromise. Just clean, traditional kitchen wisdom prepared with patience, hygiene, and genuine motherly care.'
+    title: 'MADE BY HAND',
+    subtitle: 'with Care',
+    col1Para1: 'Cutting, mixing, roasting and packing are done by our team at our own kitchen, in small batches, so every batch gets proper attention.',
+    col1Para2: 'Spice blends are roasted and ground fresh for each batch so the aroma and colour stay strong.',
+    col2Para1: 'Small batches also mean products do not sit in a warehouse for months before they reach you.',
+    col2Para2: 'Every jar is filled, sealed and packed carefully, and shipped to you through our courier partners.'
   },
   {
-    name: 'Dr. Srinivas Rao',
-    role: 'Culinary Historian & Loyal Patron',
+    name: 'Our Promise',
+    role: 'Ambhujakshi by Adhvaitha Foods',
     image: '/images/promise_trust.png',
-    title: 'UNCOMPROMISED NOSTALGIA',
-    subtitle: 'Loved Across Families',
-    col1Para1: 'Finding authentic Telugu Avakaya that tastes truly like home has been nearly impossible in modern cities—until we opened our first jar of Adhvaitha Foods two years ago.',
-    col1Para2: 'The crisp crunch of the unpeeled mango, the pungent burst of mustard seeds, and the warmth of cold-pressed oil instantly transported me back to summers at my grandmother’s home.',
-    col2Para1: 'In an era dominated by synthetic additives and chemical vinegar, Adhvaitha’s dedication to pure raw ingredients and slow fermentation is a gift for wholesome health.',
-    col2Para2: 'It has become an essential staple on our family table, loved equally by my elderly parents and my school-going children. A true heirloom treasure reborn.'
+    title: 'HONEST FOOD',
+    subtitle: 'for Every Family',
+    col1Para1: 'If it isn’t good enough for our own family’s table, it doesn’t go into an Ambhujakshi jar.',
+    col1Para2: 'Every pack lists its ingredients, and we only say what is true about our food.',
+    col2Para1: 'Adhvaitha Foods is FSSAI registered (Reg. No. 23626046000228) and GST registered (36ALPPT8590C1ZG).',
+    col2Para2: 'Questions about a product or an order? Call +91 93939 34200 or email adhvaithafoods6@gmail.com — we are happy to help.'
   }
 ];
 
 const SOCIAL_CARDS = [
   {
     src: '/images/promise_child_eating.jpg',
-    alt: 'Happy young child enjoying authentic rice and pickle',
+    alt: 'Illustration of a child enjoying rice and pickle',
     caption: 'Pure Joy at First Bite'
   },
   {
     src: '/images/promise_family.png',
-    alt: 'Three generations of family enjoying meal together with pickle jars',
+    alt: 'Illustration of a family enjoying a meal',
     caption: 'Tradition on Every Table'
   },
   {
     src: '/images/Second_Generation.png',
-    alt: 'Artisanal women hand-mixing authentic spices with love',
-    caption: 'Handcrafted Heritage'
+    alt: 'Illustration of hands mixing spices',
+    caption: 'Made by Hand'
   },
   {
     src: '/images/promise_trust.png',
-    alt: 'Grandmother holding heirloom glass jar of pickled mangoes',
-    caption: 'Ammayya’s Secret Touch'
+    alt: 'Illustration of a jar of mango pickle',
+    caption: 'Family Recipes'
   },
   {
     src: '/images/Global_Family.png',
-    alt: 'Adhvaitha Foods care package delivered to happy homes',
-    caption: 'Delivered Fresh Worldwide'
+    alt: 'Ambhujakshi order delivered to a home',
+    caption: 'Delivered Across India'
   }
 ];
 

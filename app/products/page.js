@@ -1,6 +1,6 @@
 /**
  * @file app/products/page.js
- * @description Products page displaying the catalog of Avdaitha Foods artisanal pickles.
+ * @description Products page displaying the catalog of Ambhujakshi (Adhvaitha Foods) products.
  * Implements filtering, sorting, and responsive layout.
  * Clean code applied: Extracted components, removed cart/pricing per requirements.
  */
@@ -638,8 +638,8 @@ function ProductsContent() {
                 desc: p.productDescription || p.desc || (fallbackItem ? fallbackItem.desc : ''),
                 img: chosenImg,
                 fallbackImg: fallbackImg,
-                rating: p.rating || 5,
-                reviews: p.reviews || Math.floor(Math.random() * 100) + 10,
+                rating: 0, // only real reviews (shown on the product page) — never made-up numbers
+                reviews: 0,
               };
             });
             setProducts(mappedProducts);
