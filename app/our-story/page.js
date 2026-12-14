@@ -143,7 +143,7 @@ export default function OurStoryPage() {
 
           {/* Block 0: The meaning of our name */}
           <div className="story-block reverse-col" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap' }}>
-            <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right' }}>
+            <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right', paddingLeft: 'clamp(0px, 6vw, 110px)' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                 THE MEANING OF OUR NAME
               </h3>
@@ -153,10 +153,10 @@ export default function OurStoryPage() {
               <p style={{ fontFamily: 'var(--font-yellowtail), "Dancing Script", cursive', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', color: '#DA291C', margin: '0.4rem 0 0', lineHeight: 1.2 }}>
                 means lotus-eyed
               </p>
-              <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
+              <p className="story-desc" style={{ maxWidth: '600px', marginLeft: 'auto', marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
                 A lotus blooms from simple earth into something beautiful. That is how we see our food — simple ingredients, patient hands and home recipes, made with love.
               </p>
-              <p className="story-desc" style={{ marginTop: '0.8rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
+              <p className="story-desc" style={{ maxWidth: '600px', marginLeft: 'auto', marginTop: '0.8rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
                 Ambhujakshi was started by <strong>Thatipamula Anusha</strong> under Adhvaitha Foods in Deshmukhi, Telangana, to bring the taste of a real Telugu home kitchen to more families.
               </p>
             </div>
