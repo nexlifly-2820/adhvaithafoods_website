@@ -127,7 +127,7 @@ export default function ProductGridCard({ product, index }) {
               alignItems: 'center',
               justifyContent: 'center',
               transition: 'transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.55s ease',
-              transform: isHovered ? 'scale(1.14)' : 'scale(1)',
+              transform: isHovered ? 'scale(0.98)' : 'scale(0.86)', // product a little smaller so the lotus frames it
               filter: isHovered
                 ? 'drop-shadow(0 22px 28px rgba(0,0,0,0.36))'
                 : 'drop-shadow(0 10px 16px rgba(0,0,0,0.2))',
