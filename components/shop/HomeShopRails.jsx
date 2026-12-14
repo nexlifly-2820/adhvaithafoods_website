@@ -421,7 +421,7 @@ function Showcase({ sc, pick, web, cart }) {
 
 function Flower({ color }) {
   // Lotus (Ambhujakshi = lotus-eyed) behind the bowl, in the product's colour.
-  return <LotusSvg fit="card" color={color} active className="hss-flower" />;
+  return <LotusSvg fit="card" mono className="hss-flower" />;
 }
 
 function BowlCard({ p, web, cart, color }) {
@@ -580,7 +580,7 @@ const CSS = `
 .hss-wrap{max-width:1400px;margin:0 auto;padding:26px clamp(14px,3vw,32px) 0}
 .hss-card{flex:0 0 clamp(250px,21vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:center;animation:hsrIn .5s ease both}
 .hss-pic{position:relative;display:block;aspect-ratio:1/1;margin-bottom:10px}
-.hss-flower{position:absolute;inset:4%;width:92%;height:92%;opacity:.13;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hss-flower{position:absolute;inset:4%;width:92%;height:92%;opacity:.7;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .hss-card:hover .hss-flower{opacity:1;transform:scale(1.06)}
 .hss-pic img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(80,40,10,.25));transition:transform .4s}
 .hss-card:hover .hss-pic img{transform:scale(1.06) translateY(-4px)}
