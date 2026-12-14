@@ -141,10 +141,34 @@ export default function OurStoryPage() {
 
           {/* --- STORY BLOCKS --- */}
 
+          {/* Block 0: The meaning of our name */}
+          <div className="story-block reverse-col" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap' }}>
+            <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right' }}>
+              <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                THE MEANING OF OUR NAME
+              </h3>
+              <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
+                AMBHUJAKSHI
+              </h2>
+              <p style={{ fontFamily: 'var(--font-yellowtail), "Dancing Script", cursive', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', color: '#DA291C', margin: '0.4rem 0 0', lineHeight: 1.2 }}>
+                means lotus-eyed
+              </p>
+              <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
+                A lotus blooms from simple earth into something beautiful. That is how we see our food — simple ingredients, patient hands and home recipes, made with love.
+              </p>
+              <p className="story-desc" style={{ marginTop: '0.8rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
+                Ambhujakshi was started by <strong>Thatipamula Anusha</strong> under Adhvaitha Foods in Deshmukhi, Telangana, to bring the taste of a real Telugu home kitchen to more families.
+              </p>
+            </div>
+            <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
+              <FlatIllustration src="/images/story_lotus_name.png" alt="Lotus illustration — Ambhujakshi means lotus-eyed" width={350} height={350} />
+            </div>
+          </div>
+
           {/* Block 1: Intro */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_ingredients_1782482838849.png" alt="Prep" width={350} height={350} />
+              <FlatIllustration src="/images/story_ingredients_1782482838849.png" alt="Fresh ingredients" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1.3 }}>
@@ -177,7 +201,7 @@ export default function OurStoryPage() {
           {/* Block 2: Picking Mangoes */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/andhra_farms.png" alt="Andhra Farms" width={350} height={350} />
+              <FlatIllustration src="/images/andhra_farms.png" alt="Fresh mangoes and produce" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
@@ -213,14 +237,14 @@ export default function OurStoryPage() {
           {/* Block 4: Chillies */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_spices_1782482862546.png" alt="Chili" width={350} height={350} />
+              <FlatIllustration src="/images/story_spices_1782482862546.png" alt="Red chillies and spices" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                & CHOOSING THE FIERIEST
+                & CHOOSING GOOD
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                GUNTUR
+                RED
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
                 CHILLIES & PURE SPICES
@@ -267,7 +291,7 @@ export default function OurStoryPage() {
           {/* Block 7: Mixing in Sesame Oil */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/cold_pressed_oil.png" alt="Cold Pressed Oil" width={350} height={350} />
+              <FlatIllustration src="/images/story_oil_spices.png" alt="Oil and spices" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
@@ -302,14 +326,14 @@ export default function OurStoryPage() {
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_packing_1782482885885.png" alt="Hand Packing" width={350} height={350} />
+              <FlatIllustration src="/images/story_packing_1782482885885.png" alt="Packing a jar by hand" width={350} height={350} />
             </div>
           </div>
 
-          {/* Block 9: Empowering Communities */}
+          {/* Block 9: Our local team */}
           <div className="story-block reverse" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap-reverse' }}>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_community.png" alt="Empowering Communities" width={350} height={350} />
+              <FlatIllustration src="/images/story_community.png" alt="Our local team" width={350} height={350} />
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
@@ -319,7 +343,7 @@ export default function OurStoryPage() {
                 OUR LOCAL TEAM
               </h2>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginTop: '0.5rem' }}>
-                & WOMEN OF ANDHRA
+                AT OUR DESHMUKHI KITCHEN
               </h3>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
                 Ambhujakshi, made by Adhvaitha Foods, is made by a local team at our kitchen in Deshmukhi, Yadadri Bhuvanagiri. Growing our brand means growing local work, too.
@@ -327,21 +351,21 @@ export default function OurStoryPage() {
             </div>
           </div>
 
-          {/* Block 10: The Next Generation */}
+          {/* Block 10: Made for today's homes */}
           <div className="story-block reverse-col" style={{ padding: '8vh 5vw', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5vw', flexWrap: 'wrap' }}>
             <div className="story-text text-right" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'right' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                CARRYING THE TORCH
+                MADE FOR
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
-                TO THE MODERN WORLD
+                TODAY’S HOMES
               </h2>
               <p className="story-desc" style={{ marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>
                 We are a new brand, using today’s tools — online ordering, careful packing and delivery across India — while keeping the home-style recipes and methods that make our food taste like home.
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_generation.png" alt="The Next Generation" width={350} height={350} />
+              <FlatIllustration src="/images/story_generation.png" alt="Ambhujakshi jar shared with a family" width={350} height={350} />
             </div>
           </div>
 
@@ -352,7 +376,7 @@ export default function OurStoryPage() {
             </div>
             <div className="story-text text-left" style={{ flex: '1 1 500px', zIndex: 10, textAlign: 'left' }}>
               <h3 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 2rem)', fontWeight: 800, color: '#1C4B36', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                OUR UNWAVERING GUARANTEE
+                OUR PROMISE
               </h3>
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(3rem, 6vw, 5.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
                 HONEST
@@ -398,12 +422,25 @@ export default function OurStoryPage() {
             }}>
               THE TASTE OF ANDHRA <br /> FOR EVERY HOME
             </h2>
+            <div className="story-trust-strip" style={{ maxWidth: '980px', margin: '2.5rem auto 0', background: '#1C4B36', color: '#FDF1E0', borderRadius: '22px', padding: '1.4rem 1.8rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', boxShadow: '8px 8px 0 rgba(35,31,32,0.15)' }}>
+              <div>
+                <p style={{ margin: 0, fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 900, fontSize: 'clamp(1.2rem, 2.4vw, 1.8rem)', lineHeight: 1.15, textTransform: 'uppercase' }}>
+                  <span style={{ color: '#FF6B4A' }}>Honest food,</span> from our kitchen
+                </p>
+                <p style={{ margin: '0.4rem 0 0', fontSize: '0.95rem', opacity: 0.9 }}>
+                  Made at Deshmukhi, Yadadri Bhuvanagiri · Adhvaitha Foods · FSSAI Reg. No. 23626046000228
+                </p>
+              </div>
+              <a href="/products" style={{ background: '#DA291C', color: '#fff', borderRadius: '999px', padding: '0.85rem 1.6rem', fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                SHOP NOW →
+              </a>
+            </div>
           </div>
 
           <div style={{ width: '100%', height: 'max(400px, 40vw)', position: 'relative', zIndex: 10, mixBlendMode: 'multiply' }}>
             <img 
               src="/images/red_farm_wide.png" 
-              alt="Farm Illustration" 
+              alt="Illustration of Andhra fields" 
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} 
             />
           </div>
