@@ -161,7 +161,7 @@ export default function OurStoryPage() {
               </p>
             </div>
             <div className="story-img" style={{ flex: '1 1 400px', maxWidth: '500px' }}>
-              <FlatIllustration src="/images/story_lotus_name.png" alt="Lotus illustration — Ambhujakshi means lotus-eyed" width={350} height={350} />
+              <FlatIllustration src="/images/story_lotus_eyed.jpg" alt="Lotus eyes above a pink lotus holding a bowl of mango pickle — Ambhujakshi means lotus-eyed" width={350} height={350} />
             </div>
           </div>
 
