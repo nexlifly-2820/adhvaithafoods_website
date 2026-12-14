@@ -7,6 +7,8 @@ import AddToCart from './AddToCart';
 import WishHeart from './WishHeart';
 import { productHref } from './shopKit';
 import LotusSvg from './LotusBg';
+import NamePatternBg from './NamePatternBg';
+import useTouchInView from './useTouchInView';
 
 const DISPLAY_WEIGHT = 'min 250g - 2kg';
 
@@ -40,7 +42,7 @@ function CardBackgroundDesign({ color, isHovered }) {
         transform: isHovered ? 'scale(1.06)' : 'scale(1)',
       }}
     >
-      <LotusSvg fit="card" mono bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.75, transition: 'opacity .45s ease' }} />
+      <LotusSvg fit="card" mono light={isHovered} bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.75, transition: 'opacity .45s ease' }} />
     </div>
   );
 }
@@ -56,6 +58,7 @@ const getBustedUrl = (url) => {
 export default function ProductGridCard({ product, index }) {
   const router = useRouter();
   const [isHovered, setIsHovered] = useState(false);
+  const touchRef = useTouchInView(setIsHovered);
   const [imgSrc, setImgSrc] = useState(getBustedUrl(product.img));
   const bgColor = CARD_BG_COLORS[index % CARD_BG_COLORS.length];
   // Staggered floating wave delay so each card floats gently at its own pace
@@ -80,6 +83,7 @@ export default function ProductGridCard({ product, index }) {
         animationDelay: `${Math.min(index, 8) * 0.06}s`,
         cursor: 'pointer',
       }}
+      ref={touchRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => router.push(productHref(product))}
@@ -99,6 +103,7 @@ export default function ProductGridCard({ product, index }) {
         }}
       >
         {/* Rolling Background Mandala Design */}
+        <NamePatternBg name={product.name} color={bgColor} active={isHovered} />
         <CardBackgroundDesign color={bgColor} isHovered={isHovered} />
 
         {/* Wishlist heart (same wishlist as the app) */}

@@ -20,9 +20,12 @@ const FRONT = [-30, 0, 30];
 // fit: 'large' (zoomed, for the big product-page hero) or 'card' (fits inside product grid cards without spilling out).
 const VIEWBOX = { large: '28 20 184 184', card: '0 -10 240 240' };
 
-export default function LotusSvg({ color = '#C0392B', active = true, bloom = false, mono = false, fit = 'large', className, style }) {
+export default function LotusSvg({ color = '#C0392B', active = true, bloom = false, mono = false, light = false, fit = 'large', className, style }) {
   // mono: soft pink lotus without leaves (used on the product page hero band)
-  const c = mono
+  // light: cream/white lotus for coloured backgrounds (card hover)
+  const c = mono && light
+    ? { back: 'rgba(255, 248, 236, 0.22)', mid: 'rgba(255, 248, 236, 0.40)', front: 'rgba(255, 248, 236, 0.62)', vein: 'rgba(255,255,255,.5)', leaf: '#2F7A4D', leafVein: '#6DB387', gold: '#F6D57A' }
+    : mono
     ? {
         // soft pink lotus (see-through) — reads well on every product page colour
         back: 'rgba(247, 190, 206, 0.45)',

@@ -24,6 +24,8 @@ function useReveal() {
 
 import { ALL_PRODUCTS } from '@/components/productsData';
 import LotusSvg from '@/components/shop/LotusBg';
+import NamePatternBg from '@/components/shop/NamePatternBg';
+import useTouchInView from '@/components/shop/useTouchInView';
 
 
 // Old recipe photos were on Firebase Storage, which no longer serves them → show our bowl photo instead.
@@ -131,7 +133,7 @@ function HomeCardBackgroundDesign({ color, isHovered }) {
         transform: isHovered ? 'scale(1.06)' : 'scale(1)',
       }}
     >
-      <LotusSvg fit="card" mono bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.75, transition: 'opacity .45s ease' }} />
+      <LotusSvg fit="card" mono light={isHovered} bloom={isHovered} style={{ opacity: isHovered ? 1 : 0.75, transition: 'opacity .45s ease' }} />
     </div>
   );
 }
@@ -146,6 +148,7 @@ const getBustedUrl = (url) => {
 
 function FeaturedProductCard({ product, index }) {
   const [isHovered, setIsHovered] = useState(false);
+  const touchRef = useTouchInView(setIsHovered);
   const [imgSrc, setImgSrc] = useState(getBustedUrl(product.img));
   const bgColor = HOME_CARD_BG_COLORS[index % HOME_CARD_BG_COLORS.length];
   const floatDelay = `${(index % 4) * 0.75}s`;
@@ -168,6 +171,7 @@ function FeaturedProductCard({ product, index }) {
         animationDelay: `${index * 0.1}s`,
         cursor: 'pointer',
       }}
+      ref={touchRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -196,7 +200,8 @@ function FeaturedProductCard({ product, index }) {
           }}
         >
           {/* Rolling Background Mandala Design */}
-          <HomeCardBackgroundDesign color={bgColor} isHovered={isHovered} />
+          <NamePatternBg name={product.name} color={bgColor} active={isHovered} />
+        <HomeCardBackgroundDesign color={bgColor} isHovered={isHovered} />
 
           {/* Floating Jar/Packaging Container with Zoom-In on Hover */}
           <div
