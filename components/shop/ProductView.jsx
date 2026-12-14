@@ -192,7 +192,7 @@ export default function ProductView({ slug }) {
             )}
             <div className="pv-stage">
               <div className="pv-ring" aria-hidden />
-              <LotusSvg mono className="pv-blob" />
+              <LotusSvg mono fit="card" className="pv-blob" />
               {['s1', 's2', 's3', 's4'].map((k) => <span key={k} className={`pv-spark ${k}`} aria-hidden>✦</span>)}
               {stamp && <span className="pv-stamp" aria-hidden><svg viewBox="0 0 120 120"><defs><path id="pvc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#pvc">{`${stamp.ring} • ${stamp.ring} • `}</textPath></text><g><text x="60" y="58" textAnchor="middle" className="big">{stamp.big}</text><text x="60" y="76" textAnchor="middle" className="sm">{stamp.small}</text></g></svg></span>}
               {media[img]?.type === 'video' ? (
@@ -1077,7 +1077,7 @@ const css = `
 .pv-band .pv-note{background:rgba(255,255,255,.92)}
 .pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible;aspect-ratio:1/1;width:min(100%,460px);margin:0 auto}
 .pv-band .pv-ring{display:none}
-.pv-blob{position:absolute;width:96%;height:96%;overflow:visible;transform-origin:50% 70%;animation:pvBlob 7s ease-in-out infinite alternate}
+.pv-blob{position:absolute;width:104%;height:104%;overflow:visible;transform-origin:50% 70%;animation:pvBlob 7s ease-in-out infinite alternate}
 @keyframes pvBlob{from{transform:scale(1)}to{transform:scale(1.04)}}
 .pv-band .pv-hero{width:76%;height:76%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
 .pv-band .pv-stage:hover .pv-hero{transform:scale(1.04)}
