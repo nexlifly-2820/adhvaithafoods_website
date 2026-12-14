@@ -42,85 +42,79 @@ export default function OurStoryPage() {
 
       <main ref={containerRef} style={{ position: 'relative', paddingBottom: '0' }}>
 
-        {/* 2. Green "Ocean" Section (KEEPING IT Traditional) */}
+        {/* 2. Hero — "The Ambhujakshi way" with Mamidi Mango */}
         <section className="our-story-hero-section" style={{
           position: 'relative',
-          backgroundColor: '#1C4B36',
-          paddingTop: '220px', // Enough to fully clear the 120px navbar
-          paddingBottom: '250px', // Massive padding to keep text safely above the slanted bottom shape
-          paddingLeft: '5vw',
-          paddingRight: '5vw',
+          backgroundColor: '#FDF1E0',
+          padding: 'clamp(140px, 16vw, 200px) 5vw clamp(40px, 6vw, 80px)',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))',
-          gap: '2rem',
+          gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 0.95fr)',
+          gap: 'clamp(1rem, 3vw, 3rem)',
           alignItems: 'center',
           overflow: 'hidden'
         }}>
-
-          {/* Left Side: Keeping It Traditional */}
-          <div style={{ position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'center' }}>
-            <div style={{ transform: 'rotate(-4deg)', display: 'inline-block' }}>
-              <h1 className="our-story-hero-h1" style={{
-                fontFamily: 'var(--font-montserrat), sans-serif',
-                fontSize: 'clamp(4rem, 10vw, 10rem)',
-                fontWeight: 900,
-                color: '#D92D20',
-                lineHeight: 1,
-                margin: 0,
-                letterSpacing: 'normal',
-                WebkitTextStroke: '2px #FDF1E0',
-                textShadow: '-4px 4px 0px #FDF1E0'
-              }}>
-                KEEPING<br />IT
-              </h1>
-              <div className="our-story-hero-cursive" style={{
-                fontFamily: 'var(--font-yellowtail), cursive',
-                fontSize: 'clamp(4rem, 8vw, 8rem)',
-                color: '#FDF1E0',
-                marginTop: '-3rem',
-                marginLeft: '4rem',
-                transform: 'rotate(-5deg)',
-                WebkitTextStroke: '2px #1C4B36',
-                textShadow: '3px 3px 0 #1C4B36, 0px 10px 20px rgba(0,0,0,0.5)'
-              }}>
-                Traditional
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side: So you can get... */}
-          <div className="our-story-hero-right" style={{ position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <h2 className="our-story-hero-h2" style={{
-              fontFamily: 'var(--font-montserrat), sans-serif',
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: 800,
-              color: '#FDF1E0',
-              lineHeight: 1.2,
-              textTransform: 'uppercase',
-              letterSpacing: '1px'
+          <div className="osh-text" style={{ position: 'relative', zIndex: 10 }}>
+            <p className="osh-kicker" style={{
+              fontFamily: 'var(--font-lilita), cursive',
+              fontSize: 'clamp(1.2rem, 2.2vw, 2rem)',
+              color: '#231F20',
+              letterSpacing: '0.02em',
+              margin: '0 0 0.6rem',
+              textTransform: 'uppercase'
             }}>
-              SO YOU CAN GET<br />TRUE ANDHRA<br />WITH US
-            </h2>
+              The Ambhujakshi way
+            </p>
+            <h1 className="osh-h1" style={{
+              fontFamily: 'var(--font-lilita), cursive',
+              fontSize: 'clamp(3rem, 7.2vw, 7rem)',
+              fontWeight: 400,
+              color: '#231F20',
+              lineHeight: 0.98,
+              margin: 0,
+              textTransform: 'uppercase',
+              letterSpacing: '0.01em'
+            }}>
+              Big Andhra<br />flavour<span style={{ color: '#DA291C' }}>.</span><br />
+              <span style={{ color: '#1C4B36' }}>Made like</span><br />
+              <span style={{ color: '#1C4B36' }}>home</span><span style={{ color: '#DA291C' }}>.</span>
+            </h1>
+            <p className="osh-desc" style={{
+              fontFamily: 'var(--font-lato), sans-serif',
+              fontWeight: 700,
+              fontSize: 'clamp(1.05rem, 1.5vw, 1.3rem)',
+              lineHeight: 1.5,
+              color: '#231F20',
+              maxWidth: '520px',
+              margin: 'clamp(1.2rem, 2.5vw, 2rem) 0 0'
+            }}>
+              Good pickles belong with hot rice, ghee and family around the table.
+              Home recipes, small batches, one simple aim: bring the taste of a Telugu home kitchen to yours.
+            </p>
           </div>
 
-          {/* Map Coastline Shape Divider */}
-          <div style={{
-            position: 'absolute',
-            bottom: '-200px',
-            right: '-5%',
-            width: '110%',
-            height: '300px',
-            backgroundColor: '#FDF1E0',
-            borderTopLeftRadius: '120px',
-            borderTopRightRadius: '30px',
-            borderTop: '6px solid #231F20',
-            borderLeft: '6px solid #231F20',
-            boxShadow: '-10px -10px 0 rgba(0,0,0,0.2)',
-            transform: 'rotate(-4deg)',
-            zIndex: 5
-          }}></div>
-
-
+          <div className="osh-art" style={{ position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'center' }}>
+            <span className="osh-label" style={{
+              position: 'absolute',
+              top: '8%',
+              left: '2%',
+              fontFamily: 'var(--font-lilita), cursive',
+              fontSize: 'clamp(1rem, 1.8vw, 1.6rem)',
+              color: '#231F20',
+              transform: 'rotate(-6deg)',
+              letterSpacing: '0.03em',
+              zIndex: 2
+            }}>
+              MAMIDI MANGO
+            </span>
+            <img
+              src="/images/story_hero_mango.webp"
+              alt="Mamidi Mango — cartoon mango character waving from a fresh raw mango"
+              width={1200}
+              height={843}
+              className="osh-mango"
+              style={{ width: '100%', maxWidth: '640px', height: 'auto', display: 'block' }}
+            />
+          </div>
         </section>
 
         {/* 3. Cream "Land" Sections */}
@@ -452,26 +446,12 @@ export default function OurStoryPage() {
       <style>{`
         @media (max-width: 768px) {
           .our-story-hero-section {
-            padding-top: 150px !important;
-            padding-bottom: 120px !important;
             grid-template-columns: 1fr !important;
+            padding-top: 130px !important;
+            text-align: left;
           }
-          .our-story-hero-h1 {
-            font-size: 3.5rem !important;
-            line-height: 0.9 !important;
-          }
-          .our-story-hero-cursive {
-            font-size: 4.5rem !important;
-            margin-top: -2rem !important;
-            margin-left: 1rem !important;
-          }
-          .our-story-hero-right {
-            margin-top: 2rem !important;
-          }
-          .our-story-hero-h2 {
-            font-size: 2rem !important;
-            text-align: center !important;
-          }
+          .osh-art { margin-top: 0.5rem; }
+          .osh-mango { max-width: 440px !important; }
           .story-block {
             padding: 3vh 2vw !important;
             gap: 2vw !important;
