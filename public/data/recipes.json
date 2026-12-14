@@ -1,0 +1,947 @@
+[
+ {
+  "slug": "idli-karam-podi-with-soft-idlis",
+  "title": "Idli Karam Podi with Soft Idlis",
+  "category": "Breakfast",
+  "tags": [
+   "Vegetarian",
+   "Quick"
+  ],
+  "product": "Idli Karam Podi",
+  "productSlug": "idli-karam-podi",
+  "image": "/images/products/special-idli-karam-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "15 mins",
+  "serves": "2-3",
+  "intro": "The classic Andhra breakfast. Soft steamed idlis, a spoon of Idli Karam Podi and a little hot ghee or sesame oil poured over the top. Simple, filling and ready in minutes.",
+  "ingredients": [
+   {
+    "group": "For the idlis",
+    "items": [
+     "2 cups idli batter",
+     "A little oil to grease the plates"
+    ]
+   },
+   {
+    "group": "To serve",
+    "items": [
+     "3-4 tablespoons Ambhujakshi Idli Karam Podi",
+     "2 tablespoons ghee or sesame oil (gingelly oil)"
+    ]
+   }
+  ],
+  "steps": [
+   "Grease the idli plates and pour in the batter about three-quarters full.",
+   "Steam for 10-12 minutes until a toothpick comes out clean. Rest 2 minutes, then unmould.",
+   "Put the podi on the side of the plate and make a small well in it.",
+   "Pour warm ghee or sesame oil into the well, mix into a paste and dip each idli in it."
+  ],
+  "tip": "Toss hot mini idlis straight in podi and ghee to make 'podi idli', which travels well in a lunch box.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "podi-dosa",
+  "title": "Podi Dosa",
+  "category": "Breakfast",
+  "tags": [
+   "Vegetarian"
+  ],
+  "product": "Idli Karam Podi",
+  "productSlug": "idli-karam-podi",
+  "image": "/images/products/special-idli-karam-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "10 mins",
+  "serves": "2",
+  "intro": "A crisp dosa with a layer of fiery podi spread on the inside. A favourite at Andhra tiffin centres that is easy to make at home.",
+  "ingredients": [
+   {
+    "group": "Dosa",
+    "items": [
+     "2 cups dosa batter",
+     "Oil or ghee for roasting"
+    ]
+   },
+   {
+    "group": "Filling",
+    "items": [
+     "4 teaspoons Ambhujakshi Idli Karam Podi",
+     "1 small onion, finely chopped (optional)",
+     "Ghee to drizzle"
+    ]
+   }
+  ],
+  "steps": [
+   "Heat a tawa and spread a ladle of batter into a thin circle.",
+   "Drizzle oil around the edges and cook until the bottom turns golden.",
+   "Sprinkle 2 teaspoons of podi evenly, add a little onion and drizzle ghee over it.",
+   "Fold and serve hot with coconut chutney."
+  ],
+  "tip": "Mix the podi with a few drops of ghee before spreading so it sticks to the dosa and does not burn.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "karvepaku-podi-rice",
+  "title": "Karvepaku Podi Rice",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian",
+   "Lunch Box"
+  ],
+  "product": "Karvepaku Karam Podi",
+  "productSlug": "karvepaku-karam-podi",
+  "image": "/images/products/karvepaku-karam-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "5 mins",
+  "serves": "2",
+  "intro": "Curry leaf podi mixed into hot rice with ghee. This is the quick lunch Andhra homes make when there is no time to cook a curry.",
+  "ingredients": [
+   {
+    "group": "Rice",
+    "items": [
+     "2 cups cooked rice, hot",
+     "1 tablespoon ghee",
+     "Salt if needed"
+    ]
+   },
+   {
+    "group": "Tempering (optional)",
+    "items": [
+     "1 teaspoon oil",
+     "1/2 teaspoon mustard seeds",
+     "1 tablespoon peanuts",
+     "A few curry leaves"
+    ]
+   }
+  ],
+  "steps": [
+   "Spread the hot rice on a plate and add the ghee.",
+   "Sprinkle 2-3 tablespoons of Karvepaku Karam Podi and mix gently.",
+   "For extra crunch, heat oil, splutter mustard seeds, fry the peanuts and curry leaves, then pour over the rice.",
+   "Taste, add salt if needed and serve with papad."
+  ],
+  "tip": "Add a squeeze of lemon at the end. It brightens the curry leaf flavour.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "munagaku-podi-rice-with-ghee",
+  "title": "Munagaku Podi Rice with Ghee",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian",
+   "Healthy"
+  ],
+  "product": "Munagaku Karam Podi",
+  "productSlug": "munagaku-karam-podi",
+  "image": "/images/products/munagaku-karam-podi-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "2 mins",
+  "serves": "2",
+  "intro": "Moringa leaf podi mixed into hot rice with a spoon of ghee. Earthy, spicy and comforting.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "2 cups hot cooked rice",
+     "2-3 tablespoons Ambhujakshi Munagaku Karam Podi",
+     "1-2 tablespoons ghee"
+    ]
+   },
+   {
+    "group": "On the side",
+    "items": [
+     "Rice papad or Nuvvula Papad",
+     "Plain curd"
+    ]
+   }
+  ],
+  "steps": [
+   "Put the hot rice on a plate and make a well in the centre.",
+   "Add the ghee and podi to the well.",
+   "Mix with your fingers or a spoon until every grain is coated.",
+   "Serve with papad and a small bowl of curd."
+  ],
+  "tip": "Use rice that is still hot so the ghee melts and carries the podi evenly.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "allam-velluli-podi-egg-fry",
+  "title": "Allam Velluli Podi Egg Fry",
+  "category": "Snacks & Sides",
+  "tags": [
+   "Egg",
+   "Quick"
+  ],
+  "product": "Allam Velluli Karam Podi",
+  "productSlug": "allam-velluli-karam-podi",
+  "image": "/images/products/allam-velluli-karam-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "10 mins",
+  "serves": "2",
+  "intro": "Boiled eggs pan-fried with ginger-garlic podi until crisp outside. A 15-minute side for rice and dal.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "4 eggs, boiled and peeled",
+     "1 tablespoon oil",
+     "1 small onion, sliced",
+     "2 teaspoons Ambhujakshi Allam Velluli Karam Podi",
+     "Salt to taste",
+     "Coriander leaves"
+    ]
+   }
+  ],
+  "steps": [
+   "Make light slits on each boiled egg so the masala can soak in.",
+   "Heat oil and fry the onion until soft and golden.",
+   "Add the eggs and podi. Toss on medium heat for 3-4 minutes until coated and lightly crisp.",
+   "Add salt, garnish with coriander and serve with rice and dal."
+  ],
+  "tip": "Cut the eggs in half before frying for even more crispy, podi-coated edges.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "kura-karam-potato-fry",
+  "title": "Kura Karam Potato Fry",
+  "category": "Snacks & Sides",
+  "tags": [
+   "Vegetarian",
+   "Kid-Friendly"
+  ],
+  "product": "Kura Karam Podi",
+  "productSlug": "kura-karam-podi",
+  "image": "/images/products/special-kura-karam-real.jpg",
+  "prepTime": "10 mins",
+  "cookTime": "20 mins",
+  "serves": "3",
+  "intro": "Crispy potato cubes roasted with Kura Karam Podi. A dry fry that goes with sambar rice, curd rice or rotis.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "3 medium potatoes, peeled and cubed",
+     "2 tablespoons oil",
+     "1/2 teaspoon mustard seeds",
+     "1/2 teaspoon cumin seeds",
+     "A few curry leaves",
+     "1/4 teaspoon Ambhujakshi Haldi Powder",
+     "2 teaspoons Ambhujakshi Kura Karam Podi",
+     "Salt to taste"
+    ]
+   }
+  ],
+  "steps": [
+   "Par-boil the potato cubes for 4-5 minutes and drain well.",
+   "Heat oil, add mustard, cumin and curry leaves.",
+   "Add the potatoes and haldi. Spread them out and roast on medium heat, turning now and then, for 12-15 minutes.",
+   "When golden and crisp, add salt and Kura Karam Podi. Toss for 1 more minute and serve."
+  ],
+  "tip": "Do not cover the pan. Covering steams the potatoes and they will not crisp up.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "putnala-podi-stuffed-brinjal",
+  "title": "Putnala Podi Stuffed Brinjal",
+  "category": "Curries",
+  "tags": [
+   "Vegetarian"
+  ],
+  "product": "Putnala Karam Podi",
+  "productSlug": "putnala-karam-podi",
+  "image": "/images/products/putnala-karam-real.jpg",
+  "prepTime": "15 mins",
+  "cookTime": "20 mins",
+  "serves": "3",
+  "intro": "Small brinjals stuffed with roasted gram podi and slow-cooked until soft. A simple take on the Andhra 'gutti vankaya'.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "8 small round brinjals",
+     "3 tablespoons oil",
+     "1/2 teaspoon mustard seeds",
+     "A few curry leaves",
+     "Salt to taste"
+    ]
+   },
+   {
+    "group": "Stuffing",
+    "items": [
+     "4 tablespoons Ambhujakshi Putnala Karam Podi",
+     "1/4 teaspoon Ambhujakshi Haldi Powder",
+     "1 teaspoon oil"
+    ]
+   }
+  ],
+  "steps": [
+   "Slit each brinjal in a cross from the bottom, keeping the stem end joined. Keep in salted water.",
+   "Mix the stuffing ingredients and fill each brinjal well.",
+   "Heat oil, splutter mustard seeds and curry leaves, then add the brinjals.",
+   "Cover and cook on low heat for 15-20 minutes, turning gently, until soft. Sprinkle any leftover stuffing at the end."
+  ],
+  "tip": "Use small, shiny brinjals. They cook quickly and soak up the podi.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "home-style-sambar",
+  "title": "Home-Style Sambar",
+  "category": "Curries",
+  "tags": [
+   "Vegetarian",
+   "Healthy"
+  ],
+  "product": "Sambhar Masala",
+  "productSlug": "sambhar-masala",
+  "image": "/images/products/sambhar-masala-real.jpg",
+  "prepTime": "15 mins",
+  "cookTime": "30 mins",
+  "serves": "4",
+  "intro": "A comforting toor dal sambar with vegetables and tamarind. It is the everyday sambar served with rice, idli and dosa.",
+  "ingredients": [
+   {
+    "group": "Dal",
+    "items": [
+     "1/2 cup toor dal",
+     "1/4 teaspoon Ambhujakshi Haldi Powder",
+     "2 cups water"
+    ]
+   },
+   {
+    "group": "Sambar",
+    "items": [
+     "2 cups mixed vegetables (drumstick, brinjal, carrot, pumpkin)",
+     "1 onion, cubed",
+     "1 tomato, chopped",
+     "Lemon-sized tamarind, soaked",
+     "2 tablespoons Ambhujakshi Sambhar Masala",
+     "Salt to taste"
+    ]
+   },
+   {
+    "group": "Tempering",
+    "items": [
+     "1 tablespoon oil",
+     "1/2 teaspoon mustard seeds",
+     "2 dry red chillies",
+     "A pinch of hing",
+     "A few curry leaves"
+    ]
+   }
+  ],
+  "steps": [
+   "Pressure cook the toor dal with haldi and water for 3-4 whistles. Mash well.",
+   "Boil the vegetables, onion and tomato in 2 cups of water until just tender.",
+   "Add the tamarind water, Sambhar Masala and salt. Simmer for 5 minutes.",
+   "Add the mashed dal and simmer for another 5-8 minutes.",
+   "Heat oil, add the tempering ingredients and pour over the sambar."
+  ],
+  "tip": "Add the sambar masala after the tamarind so the raw smell boils off and the spices taste fresh.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "andhra-chicken-curry",
+  "title": "Andhra Chicken Curry",
+  "category": "Curries",
+  "tags": [
+   "Non-Veg"
+  ],
+  "product": "Chicken Masala",
+  "productSlug": "chicken-masala",
+  "image": "/images/products/chicken-masala-real.jpg",
+  "prepTime": "15 mins",
+  "cookTime": "35 mins",
+  "serves": "4",
+  "intro": "A spicy, deep red Andhra-style chicken curry. Great with hot rice, rotis or ragi mudde.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "500 g chicken, curry cut",
+     "3 tablespoons oil",
+     "2 onions, finely chopped",
+     "1 tablespoon ginger-garlic paste",
+     "2 tomatoes, chopped",
+     "1/2 teaspoon Ambhujakshi Haldi Powder",
+     "3 tablespoons Ambhujakshi Chicken Masala",
+     "Salt to taste",
+     "Coriander leaves"
+    ]
+   }
+  ],
+  "steps": [
+   "Wash the chicken and marinate with haldi, salt and 1 tablespoon of the masala for 15 minutes.",
+   "Heat oil and fry the onions until golden brown. Add ginger-garlic paste and fry until the raw smell goes.",
+   "Add tomatoes and cook until soft. Add the remaining Chicken Masala and roast for 2 minutes.",
+   "Add the chicken, mix well and cook on high for 5 minutes.",
+   "Add 1 cup water, cover and cook on medium heat for 20 minutes until the chicken is tender. Garnish with coriander."
+  ],
+  "tip": "For a thicker gravy, leave the lid off for the last 5 minutes.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "mutton-curry-sunday-style",
+  "title": "Mutton Curry, Sunday Style",
+  "category": "Curries",
+  "tags": [
+   "Non-Veg"
+  ],
+  "product": "Mutton Masala",
+  "productSlug": "mutton-masala",
+  "image": "/images/products/mutton-masala-real.jpg",
+  "prepTime": "20 mins",
+  "cookTime": "60 mins",
+  "serves": "4",
+  "intro": "A slow-cooked mutton curry for a long Sunday lunch, with a rich, thick masala.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "500 g mutton, with bone",
+     "4 tablespoons oil",
+     "2 bay leaves",
+     "3 onions, sliced",
+     "1.5 tablespoons ginger-garlic paste",
+     "2 tomatoes, chopped",
+     "1/2 cup curd",
+     "1/2 teaspoon Ambhujakshi Haldi Powder",
+     "3 tablespoons Ambhujakshi Mutton Masala",
+     "Salt to taste"
+    ]
+   }
+  ],
+  "steps": [
+   "Marinate the mutton with curd, haldi, salt and 1 tablespoon of the masala for at least 30 minutes.",
+   "Heat oil, add bay leaves and fry the onions until deep golden.",
+   "Add ginger-garlic paste, then tomatoes, and cook until the oil separates.",
+   "Add the remaining Mutton Masala and the marinated mutton. Roast on high for 8-10 minutes.",
+   "Add 2 cups water and pressure cook for 5-6 whistles (or simmer covered for 50 minutes) until tender."
+  ],
+  "tip": "Roasting the mutton well with the masala before adding water gives the curry its deep colour and flavour.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "easy-veg-biryani-with-garam-masala",
+  "title": "Easy Veg Biryani with Garam Masala",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian"
+  ],
+  "product": "Garam Masala",
+  "productSlug": "garam-masala",
+  "image": "/images/products/garam-masala-real.jpg",
+  "prepTime": "20 mins",
+  "cookTime": "30 mins",
+  "serves": "4",
+  "intro": "A one-pot vegetable biryani that is easy enough for a weekday but feels like a treat.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "2 cups basmati rice, soaked 20 minutes",
+     "3 tablespoons ghee or oil",
+     "1 onion, sliced",
+     "1 tablespoon ginger-garlic paste",
+     "2 cups mixed vegetables",
+     "1/2 cup curd",
+     "1.5 teaspoons Ambhujakshi Garam Masala",
+     "1 teaspoon Ambhujakshi Daniya Powder",
+     "1/4 teaspoon Ambhujakshi Haldi Powder",
+     "Mint and coriander leaves",
+     "Salt to taste",
+     "3.5 cups water"
+    ]
+   }
+  ],
+  "steps": [
+   "Heat ghee and fry the onion until golden. Add ginger-garlic paste.",
+   "Add vegetables, curd, garam masala, daniya, haldi and salt. Cook for 5 minutes.",
+   "Add mint, coriander and water. Bring to a boil.",
+   "Add the drained rice, cover and cook on low heat for 15 minutes (or 2 whistles in a cooker).",
+   "Rest for 10 minutes, then fluff gently."
+  ],
+  "tip": "Sprinkle a final pinch of garam masala just before closing the lid for a fresh aroma.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "avakaya-curd-rice",
+  "title": "Avakaya Curd Rice",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian",
+   "Quick"
+  ],
+  "product": "Bellam Avakaya",
+  "productSlug": "bellam-avakaya",
+  "image": "/images/products/bellam-avakaya-real.jpg",
+  "prepTime": "10 mins",
+  "cookTime": "5 mins",
+  "serves": "2",
+  "intro": "Cool, creamy curd rice with a spoon of sweet and spicy Bellam Avakaya on the side. The perfect way to end an Andhra meal.",
+  "ingredients": [
+   {
+    "group": "Curd rice",
+    "items": [
+     "1.5 cups cooked rice, slightly mashed",
+     "1 cup thick curd",
+     "1/4 cup milk",
+     "Salt to taste"
+    ]
+   },
+   {
+    "group": "Tempering",
+    "items": [
+     "1 teaspoon oil",
+     "1/2 teaspoon mustard seeds",
+     "1 green chilli, chopped",
+     "A few curry leaves"
+    ]
+   },
+   {
+    "group": "To serve",
+    "items": [
+     "2 tablespoons Ambhujakshi Bellam Avakaya"
+    ]
+   }
+  ],
+  "steps": [
+   "Mix the cooled rice with curd, milk and salt.",
+   "Heat oil, splutter mustard seeds, add green chilli and curry leaves and pour over the rice.",
+   "Serve with Bellam Avakaya on the side."
+  ],
+  "tip": "Adding a little milk stops the curd rice turning sour if you pack it for lunch.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "allam-pachadi-rice-bowl",
+  "title": "Allam Pachadi Rice Bowl",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian",
+   "Quick"
+  ],
+  "product": "Allam Velluli Pickle",
+  "productSlug": "allam-velluli-pickle",
+  "image": "/images/products/allam-velluli-pickle-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "5 mins",
+  "serves": "1",
+  "intro": "Hot rice, ghee and ginger-garlic pickle mixed together, with crunchy papad. A complete meal in five minutes.",
+  "ingredients": [
+   {
+    "group": "Bowl",
+    "items": [
+     "1 cup hot rice",
+     "1 teaspoon ghee",
+     "1-2 tablespoons Ambhujakshi Allam Velluli Pickle",
+     "1 Ambhujakshi Rice Papad, fried or roasted",
+     "A few cucumber slices"
+    ]
+   }
+  ],
+  "steps": [
+   "Put the hot rice in a bowl and add the ghee.",
+   "Add the pickle and mix well.",
+   "Top with crushed papad and serve with cucumber slices."
+  ],
+  "tip": "Mix the pickle oil into the rice too. Most of the flavour is in it.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "usiri-pickle-lemon-style-rice",
+  "title": "Usiri Pickle Lemon-Style Rice",
+  "category": "Rice & Mains",
+  "tags": [
+   "Vegetarian",
+   "Lunch Box"
+  ],
+  "product": "Usirikaya Pickle",
+  "productSlug": "usirikaya-pickle",
+  "image": "/images/products/usiri-pickle-real.jpg",
+  "prepTime": "10 mins",
+  "cookTime": "5 mins",
+  "serves": "2",
+  "intro": "Tangy amla pickle tossed through rice with a peanut tempering. A twist on lemon rice that is good in a lunch box.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "2 cups cooked rice, cooled",
+     "2 tablespoons Ambhujakshi Usirikaya Pickle, chopped",
+     "1 tablespoon oil",
+     "1/2 teaspoon mustard seeds",
+     "1 teaspoon chana dal",
+     "2 tablespoons peanuts",
+     "A few curry leaves",
+     "1/4 teaspoon Ambhujakshi Haldi Powder"
+    ]
+   }
+  ],
+  "steps": [
+   "Heat oil and fry the mustard seeds, chana dal and peanuts until golden.",
+   "Add curry leaves and haldi, then switch off the heat.",
+   "Add the rice and the pickle. Mix gently until evenly yellow.",
+   "Taste. The pickle has salt, so add more only if needed."
+  ],
+  "tip": "Chop the amla pieces finely so every spoonful gets some of the tang.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "uppava-mango-dal",
+  "title": "Uppava Mango Dal",
+  "category": "Curries",
+  "tags": [
+   "Vegetarian"
+  ],
+  "product": "Uppava",
+  "productSlug": "uppava",
+  "image": "/images/products/uppava-real.jpg",
+  "prepTime": "10 mins",
+  "cookTime": "25 mins",
+  "serves": "3",
+  "intro": "Toor dal cooked with a few pieces of salted mango pickle for a sour, homely dal.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "1/2 cup toor dal",
+     "1/4 teaspoon Ambhujakshi Haldi Powder",
+     "4-5 pieces Ambhujakshi Uppava",
+     "1 green chilli, slit",
+     "2 cups water"
+    ]
+   },
+   {
+    "group": "Tempering",
+    "items": [
+     "1 tablespoon ghee",
+     "1/2 teaspoon cumin seeds",
+     "2 garlic cloves, crushed",
+     "1 dry red chilli",
+     "A pinch of hing"
+    ]
+   }
+  ],
+  "steps": [
+   "Pressure cook the dal with haldi and water until soft. Mash well.",
+   "Rinse the Uppava pieces once, add them with the green chilli and simmer with the dal for 8-10 minutes.",
+   "Heat ghee and add the tempering ingredients. Pour over the dal.",
+   "Taste before adding any salt, because Uppava is already salted."
+  ],
+  "tip": "Start with fewer mango pieces and add more if you want it more sour.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "pandu-mirchi-chutney-upma",
+  "title": "Pandu Mirchi Chutney Upma",
+  "category": "Breakfast",
+  "tags": [
+   "Vegetarian"
+  ],
+  "product": "Pandu Mirapakaya",
+  "productSlug": "pandu-mirapakaya",
+  "image": "/images/products/pandu-mirchi-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "15 mins",
+  "serves": "2",
+  "intro": "Soft rava upma served with a spoon of red chilli pickle. The pickle's heat goes well with the mild upma.",
+  "ingredients": [
+   {
+    "group": "Upma",
+    "items": [
+     "1 cup rava (sooji), dry roasted",
+     "1 tablespoon oil + 1 teaspoon ghee",
+     "1/2 teaspoon mustard seeds",
+     "1 teaspoon urad dal",
+     "1 onion, chopped",
+     "1 green chilli, chopped",
+     "A few curry leaves",
+     "2.5 cups hot water",
+     "Salt to taste"
+    ]
+   },
+   {
+    "group": "To serve",
+    "items": [
+     "1-2 teaspoons Ambhujakshi Pandu Mirapakaya"
+    ]
+   }
+  ],
+  "steps": [
+   "Heat oil and fry the mustard seeds, urad dal, onion, green chilli and curry leaves.",
+   "Add the hot water and salt and bring to a boil.",
+   "Slowly add the roasted rava, stirring all the time so no lumps form.",
+   "Cover and cook on low for 2 minutes. Stir in the ghee.",
+   "Serve hot with a little Pandu Mirapakaya on the side."
+  ],
+  "tip": "Pandu Mirapakaya is very hot, so start with a small amount.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "masala-mixture-chaat",
+  "title": "Masala Mixture Chaat",
+  "category": "Snacks & Sides",
+  "tags": [
+   "Vegetarian",
+   "Quick",
+   "Kid-Friendly"
+  ],
+  "product": "Khara Mixture",
+  "productSlug": "khara-mixture",
+  "image": "/images/products/khara-mixture-real.jpg",
+  "prepTime": "10 mins",
+  "cookTime": "0 mins",
+  "serves": "2",
+  "intro": "A tea-time chaat made in minutes with crunchy Khara Mixture, onion, tomato and lemon.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "1.5 cups Ambhujakshi Khara Mixture",
+     "1 small onion, finely chopped",
+     "1 small tomato, finely chopped",
+     "1 small carrot, grated",
+     "2 tablespoons coriander, chopped",
+     "1/2 lemon",
+     "A pinch of chaat masala (optional)"
+    ]
+   }
+  ],
+  "steps": [
+   "Mix the onion, tomato, carrot and coriander in a bowl.",
+   "Add the lemon juice and chaat masala and toss.",
+   "Add the Khara Mixture just before serving and mix quickly so it stays crunchy."
+  ],
+  "tip": "Mix only just before eating. The vegetables make the mixture soft if left too long.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "bundhi-raita",
+  "title": "Bundhi Raita",
+  "category": "Snacks & Sides",
+  "tags": [
+   "Vegetarian",
+   "Quick"
+  ],
+  "product": "Bundhi",
+  "productSlug": "bundhi",
+  "image": "/images/products/bundhi-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "0 mins",
+  "serves": "3",
+  "intro": "Cool curd with crunchy bundhi and roasted cumin. Serve it with biryani or any spicy meal.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "1.5 cups thick curd, whisked",
+     "1/2 cup Ambhujakshi Bundhi",
+     "1/2 teaspoon roasted cumin powder",
+     "A pinch of red chilli powder",
+     "Salt to taste",
+     "Mint or coriander leaves"
+    ]
+   }
+  ],
+  "steps": [
+   "Whisk the curd with salt and cumin until smooth.",
+   "Add the bundhi just before serving.",
+   "Sprinkle chilli powder and herbs on top."
+  ],
+  "tip": "For soft bundhi raita, soak the bundhi in warm water for 5 minutes and squeeze before adding.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "papad-churi-snack",
+  "title": "Papad Churi Snack",
+  "category": "Snacks & Sides",
+  "tags": [
+   "Vegetarian",
+   "Quick",
+   "Kid-Friendly"
+  ],
+  "product": "Tomato Chilli Papad",
+  "productSlug": "tomato-chilli-papad",
+  "image": "/images/products/tomato-chilli-papad-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "5 mins",
+  "serves": "2",
+  "intro": "Crushed roasted papad tossed with onion, tomato and lemon. A crunchy starter or evening snack.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "4 Ambhujakshi Tomato Chilli Papad",
+     "1 small onion, finely chopped",
+     "1 small tomato, finely chopped",
+     "1 green chilli, finely chopped (optional)",
+     "2 tablespoons coriander",
+     "1/2 lemon"
+    ]
+   }
+  ],
+  "steps": [
+   "Roast or fry the papads until crisp, then let them cool.",
+   "Mix the onion, tomato, chilli and coriander with lemon juice.",
+   "Break the papads into small pieces, toss with the vegetables and serve at once."
+  ],
+  "tip": "Use Nuvvula Papad instead for a nutty sesame version.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "dry-fruits-laddu-milkshake",
+  "title": "Dry Fruits Laddu Milkshake",
+  "category": "Sweets",
+  "tags": [
+   "Vegetarian",
+   "Kid-Friendly"
+  ],
+  "product": "Dry Fruits Laddu",
+  "productSlug": "dry-fruits-laddu",
+  "image": "/images/products/dry-fruits-laddu-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "0 mins",
+  "serves": "2",
+  "intro": "Blend a couple of dry fruit laddus with cold milk for a thick, naturally sweet shake.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "2 Ambhujakshi Dry Fruits Laddu",
+     "2 cups cold milk",
+     "A pinch of cardamom powder",
+     "Ice cubes (optional)"
+    ]
+   }
+  ],
+  "steps": [
+   "Break the laddus into pieces and soak them in 1/2 cup of milk for 5 minutes.",
+   "Blend with the rest of the milk and the cardamom until smooth.",
+   "Pour over ice and serve."
+  ],
+  "tip": "The laddus are already sweet, so taste before adding any sugar.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "sunnunda-laddu-with-warm-milk",
+  "title": "Sunnunda Laddu with Warm Milk",
+  "category": "Sweets",
+  "tags": [
+   "Vegetarian",
+   "Healthy"
+  ],
+  "product": "Sunnunda Laddu",
+  "productSlug": "sunnunda-laddu",
+  "image": "/images/products/sunnunda-laddu-real.jpg",
+  "prepTime": "2 mins",
+  "cookTime": "5 mins",
+  "serves": "1",
+  "intro": "A traditional Andhra combination: a urad dal laddu with a glass of warm milk. A wholesome evening snack.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "1-2 Ambhujakshi Sunnunda Laddu",
+     "1 cup milk",
+     "A pinch of haldi or cardamom (optional)"
+    ]
+   }
+  ],
+  "steps": [
+   "Warm the milk with haldi or cardamom if using.",
+   "Serve the laddu on the side, or crumble it into the warm milk and stir."
+  ],
+  "tip": "Crumbled into warm milk, it turns into a quick, porridge-like dessert.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "gulab-jamun-with-vanilla-ice-cream",
+  "title": "Gulab Jamun with Vanilla Ice Cream",
+  "category": "Sweets",
+  "tags": [
+   "Vegetarian",
+   "Kid-Friendly"
+  ],
+  "product": "Kova Gulab Jamun",
+  "productSlug": "kova-gulab-jamun",
+  "image": "/images/products/kova-gulam-jamun-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "2 mins",
+  "serves": "2",
+  "intro": "Warm gulab jamun with cold vanilla ice cream. The easiest party dessert there is.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "4 Ambhujakshi Kova Gulab Jamun",
+     "2 scoops vanilla ice cream",
+     "Chopped pistachios or almonds"
+    ]
+   }
+  ],
+  "steps": [
+   "Warm the gulab jamuns for 20-30 seconds in a microwave or in their syrup on the stove.",
+   "Put them in a bowl with a scoop of ice cream on the side.",
+   "Top with the chopped nuts and serve straight away."
+  ],
+  "tip": "Cut the jamuns in half so the ice cream melts into them.",
+  "storage": null,
+  "published": true
+ },
+ {
+  "slug": "palli-patti-crumble-yogurt-bowl",
+  "title": "Palli Patti Crumble Yogurt Bowl",
+  "category": "Sweets",
+  "tags": [
+   "Vegetarian",
+   "Healthy",
+   "Kid-Friendly"
+  ],
+  "product": "Palli Patti",
+  "productSlug": "palli-patti",
+  "image": "/images/products/palli-patti-real.jpg",
+  "prepTime": "5 mins",
+  "cookTime": "0 mins",
+  "serves": "1",
+  "intro": "Thick curd topped with banana and crushed peanut chikki for crunch. A quick breakfast or dessert.",
+  "ingredients": [
+   {
+    "group": "Main",
+    "items": [
+     "1 cup thick curd or hung curd",
+     "1 banana, sliced",
+     "1 piece Ambhujakshi Palli Patti, crushed",
+     "1 teaspoon honey (optional)"
+    ]
+   }
+  ],
+  "steps": [
+   "Spoon the curd into a bowl.",
+   "Add the banana slices.",
+   "Sprinkle the crushed Palli Patti on top and drizzle honey if you like."
+  ],
+  "tip": "Thill Patti works just as well for a sesame crunch.",
+  "storage": null,
+  "published": true
+ }
+]

@@ -22,7 +22,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/products', label: 'Products' },
   { href: '/our-story', label: 'Our Story' },
-  { href: '/how-we-make-it', label: 'Process' },
+  { href: '/recipes', label: 'Recipes' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];

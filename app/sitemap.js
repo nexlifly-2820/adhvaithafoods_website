@@ -12,6 +12,7 @@ const PAGES = [
   ['/combo-box', 0.7, 'weekly'],
   ['/pairing', 0.6, 'weekly'],
   ['/about', 0.6, 'monthly'],
+  ['/recipes', 0.8, 'weekly'],
   ['/our-story', 0.6, 'monthly'],
   ['/how-we-make-it', 0.6, 'monthly'],
   ['/contact', 0.6, 'monthly'],
@@ -37,5 +38,9 @@ export default async function sitemap() {
   } catch {
     // Admin not reachable at build time — the page list above is still published.
   }
+  try {
+    const { getRecipes } = await import('@/components/shop/recipesData');
+    for (const r of await getRecipes()) out.push({ url: `${SITE}/recipes/${r.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
+  } catch {}
   return out;
 }
