@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { api, login } from './shopStore';
 import { ui } from './ShopShell';
+import WhatsAppLogin, { WhatsAppButton, useWhatsAppConfig } from './WhatsAppLogin';
 
 export default function LoginBox({ title = 'Log in to continue', subtitle = 'Use the same email as the Adhvaitha app. We will send you a 6-digit code.' }) {
   const [step, setStep] = useState('email');
@@ -12,6 +13,16 @@ export default function LoginBox({ title = 'Log in to continue', subtitle = 'Use
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [info, setInfo] = useState('');
+  const wa = useWhatsAppConfig();
+  const [waOpen, setWaOpen] = useState(false);
+
+  if (waOpen && wa) {
+    return (
+      <div style={{ maxWidth: 520, margin: '0 auto' }}>
+        <WhatsAppLogin mode={wa.mode} onCancel={() => setWaOpen(false)} />
+      </div>
+    );
+  }
 
   const send = async (e) => {
     e?.preventDefault();
@@ -44,6 +55,14 @@ export default function LoginBox({ title = 'Log in to continue', subtitle = 'Use
         <form onSubmit={send} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           <input style={ui.input} type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
           <button style={ui.btn} disabled={busy}>{busy ? 'Sending…' : 'Send code'}</button>
+          {wa && (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: '#8a7563' }}>
+                <span style={{ flex: 1, height: 1, background: '#E6D6BC' }} />or<span style={{ flex: 1, height: 1, background: '#E6D6BC' }} />
+              </div>
+              <WhatsAppButton onClick={() => setWaOpen(true)} />
+            </>
+          )}
         </form>
       ) : (
         <form onSubmit={verify} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
