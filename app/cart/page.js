@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { colorFor } from '@/components/shop/productColors';
 import ShopShell from '@/components/shop/ShopShell';
 import CartSuggest from '@/components/shop/CartSuggest';
+import { CartBoost } from '@/components/shop/BudgetCards';
 import { useShop, api, loadCatalog, repriceCart, setQty, removeLine, lineKey, rupees, cartCount, imgSrc, findShopProduct, comboOf, bundleFields } from '@/components/shop/shopStore';
 
 const COUPON_KEY = 'aj_web_coupon';
@@ -149,6 +150,7 @@ export default function CartPage() {
                   </article>
                 );
               })}
+              <CartBoost />
               <CartSuggest />
               <Link href="/products#shop" className="kc-more">+ Add more from Amma’s kitchen</Link>
             </section>

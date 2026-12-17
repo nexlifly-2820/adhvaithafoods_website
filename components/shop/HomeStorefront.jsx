@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, useShop, loadCatalog, findShopProduct, rupees, bundleFields } from './shopStore';
 import { useWebProducts, useBundles, photoFor, slugify, FALLBACK_IMG } from './shopKit';
+import BudgetCards from './BudgetCards';
 
 const okVar = (v) => v && v.inStock !== false && Number(v.price) > 0;
 const firstVar = (p) => (p?.variants || []).find(okVar);
@@ -31,7 +32,7 @@ function Img({ src, alt = '' }) {
   return <img src={src || FALLBACK_IMG} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />;
 }
 
-function Rail({ children, className, pager }) {
+function Rail({ children, className, pager, auto = 0 }) {
   const ref = useRef(null);
   const [pg, setPg] = useState([1, 1]);
   useEffect(() => {
@@ -41,6 +42,22 @@ function Rail({ children, className, pager }) {
     return () => { el.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
   }, [children]);
   const move = (d) => ref.current?.scrollBy({ left: d * ref.current.clientWidth, behavior: 'smooth' });
+  // auto-slide: next page every `auto` ms, back to the start at the end; pauses while the customer hovers or touches it
+  const hold = useRef(false);
+  useEffect(() => {
+    const el = ref.current; if (!auto || !el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const stop = () => { hold.current = true; }, go = () => { hold.current = false; };
+    el.addEventListener('mouseenter', stop); el.addEventListener('mouseleave', go);
+    el.addEventListener('touchstart', stop, { passive: true }); el.addEventListener('touchend', () => setTimeout(go, 4000), { passive: true });
+    const t = setInterval(() => {
+      if (hold.current || document.hidden) return;
+      const step = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || 0) : el.clientWidth;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: 'smooth' });
+    }, auto);
+    return () => { clearInterval(t); el.removeEventListener('mouseenter', stop); el.removeEventListener('mouseleave', go); el.removeEventListener('touchstart', stop); };
+  }, [auto]);
   return (
     <div className="hs-railw">
       {pg[1] > 1 && <button type="button" className="hs-arr l" onClick={() => move(-1)} aria-label="Previous"><ChevronLeft size={20} /></button>}
@@ -83,7 +100,7 @@ export default function HomeStorefront() {
 
   const deals = useMemo(() => products
     .map((p) => { const v = firstVar(p); return { p, v, off: v.mrp > v.price ? Math.round((1 - v.price / v.mrp) * 100) : 0 }; })
-    .filter((x) => x.off > 0).sort((a, b) => b.off - a.off).slice(0, 6), [products]);
+    .sort((a, b) => b.off - a.off).slice(0, 16), [products]);
 
   const favs = useMemo(() => products.filter((p) => !loved.includes(p)).slice(0, 10), [products, loved]);
 
@@ -126,6 +143,8 @@ export default function HomeStorefront() {
           </>
         )}
 
+        <BudgetCards />
+
         {offers.length > 0 && (
           <>
             <h2 className="hs-h">Offers for you</h2>
@@ -166,17 +185,17 @@ export default function HomeStorefront() {
         {deals.length > 0 && (
           <>
             <h2 className="hs-h">Top deals today</h2>
-            <Rail className="hs-deals" pager>
+            <Rail className="hs-deals" pager auto={3500}>
               {deals.map(({ p, v, off }, i) => {
                 const [bg, hc, tc] = DEAL_TONES[i % DEAL_TONES.length];
                 return (
                   <Link key={p.name} href={href(p)} className="hs-tc" style={{ background: bg, color: tc }}>
-                    <span className="by">{off}% off</span>
+                    {off > 0 ? <span className="by">{off}% off</span> : <span className="by">{p.categoryName || 'Shop'}</span>}
                     <b className="h" style={{ color: hc }}>{p.name}</b>
-                    <span className="s">{short(p.description, 60)}</span>
+                    <span className="s">{short(p.highlight || p.description, 140)}</span>
                     <span className="pr"><strong>{rupees(v.price)}</strong>{v.mrp > v.price && <s>{rupees(v.mrp)}</s>}</span>
                     <span className="go">Buy now</span>
-                    <Img src={photo(p)} alt="" />
+                    <span className={/\/bowls\/|\/specials\/|\.png($|\?)/i.test(photo(p)) ? 'im cut' : 'im tile'}><Img src={photo(p)} alt="" /></span>
                   </Link>
                 );
               })}
@@ -236,7 +255,10 @@ const CSS = `
 .hs-tc .s{position:relative;z-index:1;max-width:55%;font-size:.9rem;opacity:.85;margin-bottom:10px}
 .hs-tc .pr{position:relative;z-index:1;margin-bottom:14px}.hs-tc .pr strong{font-size:1.15rem;font-weight:800}.hs-tc .pr s{margin-left:6px;opacity:.6;font-size:.85rem}
 .hs-tc .go{position:relative;z-index:1;margin-top:auto;background:#fff;color:#2A120A;border-radius:10px;padding:10px 16px;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.hs-tc>img{position:absolute;right:-14px;bottom:-16px;width:46%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+.hs-tc .im{position:absolute;z-index:0}
+.hs-tc .im.cut{right:-14px;bottom:-16px;width:46%}.hs-tc .im.cut img{width:100%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+.hs-tc .im.tile{right:22px;bottom:22px;width:36%;aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.22);transform:rotate(4deg)}.hs-tc .im.tile img{width:100%;height:100%;object-fit:cover}
+.hs-tc .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hs-arr{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;border:none;box-shadow:0 6px 18px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;color:#2A120A}
 .hs-arr.l{left:-16px}.hs-arr.r{right:-16px}
 .hs-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
