@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import SignatureSection from '@/components/SignatureSection';
 import AdhvaithaPromise from '@/components/AdhvaithaPromise';
 import HomeShopRails from '@/components/shop/HomeShopRails';
+import HomeStorefront from '@/components/shop/HomeStorefront';
 import HomeEssentials, { HomeTrustStrip } from '@/components/shop/HomeEssentials';
 import { ShoppingCart, ArrowRight, ChevronRight } from 'lucide-react';
 
@@ -898,7 +899,7 @@ export default function HomePage() {
       <main>
 
         {/* ══ SHOP ROW (Admin → Shop Settings → Website home page) ══ */}
-        <HomeShopRails top />
+        <HomeStorefront />
 
         {/* ══ QUICK ORDER · DELIVERY CHECK · WHATSAPP · COMBO + OFFER ══ */}
         <HomeEssentials />
