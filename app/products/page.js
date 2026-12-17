@@ -16,6 +16,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import AddToCart from '@/components/shop/AddToCart';
 import WishHeart from '@/components/shop/WishHeart';
 import { productHref } from '@/components/shop/shopKit';
+import { Gift, HeartHandshake, TicketPercent, ArrowRight } from 'lucide-react';
 import SpecialsSidebar from '@/components/shop/SpecialsSidebar';
 
 // Constants extracted to avoid magic strings and improve maintainability
@@ -507,8 +508,6 @@ function FilterSidebar({
           </button>
         </div>
 
-        {/* Ambhujakshi Specials — below the filters */}
-        <div style={{ marginTop: '1.5rem' }}><SpecialsSidebar variant="sidebar" /></div>
       </div>
     </aside>
   );
@@ -895,19 +894,23 @@ function ProductsContent() {
 
             {/* ── Main Products Grid ── */}
             <div className="products-main-content" style={{ flex: 1 }}>
-              {/* phones: Ambhujakshi Specials as a swipe row */}
-              <SpecialsSidebar variant="strip" />
+              {/* Ambhujakshi Specials — featured band above the products (all screen sizes) */}
+              <SpecialsSidebar />
               {/* More ways to shop: combo box, pairings, offers */}
               <div className="shop-ways">
                 {[
-                  { href: '/combo-box', emoji: '🎁', title: "Amma's Combo Box", sub: 'Pick your jars, save more', bg: 'linear-gradient(135deg,#2D5A27,#1e3d1a)', fg: '#fff' },
-                  { href: '/pairing', emoji: '💞', title: 'The Art of Pairing', sub: 'Two jars made for each other', bg: 'linear-gradient(135deg,#C4603A,#a34e2e)', fg: '#fff' },
-                  { href: '/offers', emoji: '🏷️', title: 'Offers & Coupons', sub: 'Codes you can use today', bg: 'linear-gradient(135deg,#F6C66A,#E8A820)', fg: '#3D1F0A' },
-                ].map((w) => (
-                  <Link key={w.href} href={w.href} className="shop-way" style={{ background: w.bg, color: w.fg }}>
-                    <span className="shop-way-ic">{w.emoji}</span>
-                    <span className="shop-way-tx"><b>{w.title}</b><small>{w.sub}</small></span>
-                    <span className="shop-way-go" aria-hidden>→</span>
+                  { href: '/combo-box', Icon: Gift, kick: 'Build a box', title: "Amma's Combo Box", sub: 'Pick your jars in one size and save on every box.', cta: 'Start building', tone: '#2D5A27' },
+                  { href: '/pairing', Icon: HeartHandshake, kick: 'Perfect pairs', title: 'The Art of Pairing', sub: 'Two jars that taste better together, chosen by Amma.', cta: 'See pairings', tone: '#A34E2E' },
+                  { href: '/offers', Icon: TicketPercent, kick: 'Save today', title: 'Offers & Coupons', sub: 'Codes you can use at checkout right now.', cta: 'View offers', tone: '#9A6A0C' },
+                ].map(({ href, Icon, kick, title, sub, cta, tone }) => (
+                  <Link key={href} href={href} className="shop-way" style={{ '--tone': tone }}>
+                    <span className="shop-way-top">
+                      <span className="shop-way-ic"><Icon size={20} strokeWidth={1.75} /></span>
+                      <span className="shop-way-kick">{kick}</span>
+                    </span>
+                    <b>{title}</b>
+                    <small>{sub}</small>
+                    <span className="shop-way-go">{cta}<ArrowRight size={15} /></span>
                   </Link>
                 ))}
               </div>
@@ -934,14 +937,17 @@ function ProductsContent() {
               </div>
               <style>{`
                 .shop-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:1.4rem}
-                .shop-way{display:flex;align-items:center;gap:14px;min-height:92px;padding:1rem 1.1rem;border-radius:20px;text-decoration:none;box-shadow:0 14px 30px -20px rgba(61,31,10,.7);transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}
-                .shop-way:hover{transform:translateY(-3px);box-shadow:0 20px 36px -20px rgba(61,31,10,.8)}
-                .shop-way-ic{flex:0 0 46px;height:46px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.6rem}
-                .shop-way-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-family:"Inter",system-ui,sans-serif}
-                .shop-way-tx b{font-family:'Playfair Display',serif;font-weight:900;font-size:1.02rem;line-height:1.15}
-                .shop-way-tx small{font-weight:600;font-size:.78rem;opacity:.88;line-height:1.3}
-                .shop-way-go{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:900;transition:transform .2s}
-                .shop-way:hover .shop-way-go{transform:translateX(3px)}
+                .shop-way{display:flex;flex-direction:column;gap:6px;padding:1.15rem 1.2rem 1.1rem;border-radius:18px;background:#FFFDF8;border:1px solid rgba(61,31,10,.12);color:#3D1F0A;text-decoration:none;font-family:"Inter",system-ui,sans-serif;transition:border-color .2s ease,transform .2s ease;min-width:0}
+                .shop-way:hover{border-color:var(--tone);transform:translateY(-2px)}
+                .shop-way-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+                .shop-way-ic{width:38px;height:38px;border-radius:50%;border:1px solid color-mix(in srgb,var(--tone) 35%,transparent);color:var(--tone);display:grid;place-items:center;flex:none}
+                .shop-way-kick{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tone)}
+                .shop-way b{font-family:'Playfair Display',serif;font-weight:800;font-size:1.15rem;line-height:1.2}
+                .shop-way small{font-size:.84rem;line-height:1.45;color:#7A5A45}
+                .shop-way-go{margin-top:auto;padding-top:.55rem;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.84rem;color:var(--tone)}
+                .shop-way-go svg{transition:transform .2s ease}
+                .shop-way:hover .shop-way-go svg{transform:translateX(3px)}
+                @media (max-width:760px){.shop-ways{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.shop-ways::-webkit-scrollbar{display:none}.shop-way{scroll-snap-align:start}}
                 .shop-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:18px;padding:.7rem .8rem .7rem 1.2rem;margin-bottom:2.4rem;box-shadow:0 10px 24px -20px rgba(61,31,10,.5)}
                 .shop-bar-l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
                 .shop-count{font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;color:#6b5547;margin-right:.4rem}
@@ -953,8 +959,8 @@ function ProductsContent() {
                 .shop-sort button{border:0;background:transparent;border-radius:9px;padding:.55rem 1rem;font:700 .88rem 'Outfit',sans-serif;color:#3b1408;cursor:pointer;transition:background .15s,color .15s}
                 .shop-sort button.on{background:#141414;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
                 .shop-sort button:not(.on):hover{background:rgba(255,255,255,.7)}
-                @media (max-width:1100px){.shop-ways{grid-template-columns:1fr 1fr 1fr}.shop-way{min-height:80px;padding:.8rem}.shop-way-ic{flex-basis:42px;height:42px;font-size:1.3rem}.shop-way-go{display:none}}
-                @media (max-width:760px){.shop-ways{grid-template-columns:1fr}.shop-way-go{display:grid}.shop-bar{padding:.7rem}.shop-sort{width:100%;justify-content:space-between}.shop-sort-l{display:none}.shop-sort button{flex:1}}
+                @media (max-width:1100px) and (min-width:761px){.shop-way small{display:none}}
+                @media (max-width:760px){.shop-bar{padding:.7rem}.shop-sort{width:100%;justify-content:space-between}.shop-sort-l{display:none}.shop-sort button{flex:1}}
               `}</style>
 
               {/* Grid */}
