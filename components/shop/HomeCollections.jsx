@@ -180,8 +180,8 @@ const CSS = `
 .hc-vis:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 50%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%)}
 .hc-vis:after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:linear-gradient(90deg,var(--c2),rgba(0,0,0,0));z-index:3;pointer-events:none;transition:background .7s}
 .hc-vis img{position:absolute;filter:drop-shadow(0 26px 24px rgba(0,0,0,.3));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .26s}
-.hc-vis .b1{width:46%;left:12%;top:14%}.hc-vis .b2{width:42%;right:3%;top:6%}
-.hc-vis .main{width:62%;left:26%;bottom:-10%;z-index:2}
+.hc-vis .b1{width:30%;left:14%;top:20%;opacity:.95}.hc-vis .b2{width:28%;right:6%;top:14%;opacity:.95}
+.hc-vis .main{width:44%;left:30%;bottom:6%;z-index:2}
 .hc-vis .main.sw{opacity:0;transform:translateY(30px) scale(.92)}
 .hc-stage:hover .hc-vis .main{transform:rotate(-4deg) scale(1.03)}
 .hc-ctl{position:absolute;right:20px;top:18px;z-index:5;display:flex;align-items:center;gap:8px}
