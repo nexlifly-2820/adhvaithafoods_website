@@ -59,6 +59,23 @@ export const CUTOUTS = {
   'mutton-masala': '/images/cutouts/mutton-masala.png',
   'daniya-powder': '/images/cutouts/daniya-powder.png',
   'haldi-powder': '/images/cutouts/haldi-powder.png',
+  'chakinalu': '/images/cutouts/chakinalu.png',
+  'khara-mixture': '/images/cutouts/khara-mixture.png',
+  'karam-janthukalu': '/images/cutouts/karam-janthukalu.png',
+  'allu-chips': '/images/cutouts/allu-chips.png',
+  'bundhi': '/images/cutouts/bundhi.png',
+  'onion-whills': '/images/cutouts/onion-whills.png',
+  'nuvvula-papad': '/images/cutouts/nuvvula-papad.png',
+  'rice-papad': '/images/cutouts/rice-papad.png',
+  'tomato-chilli-papad': '/images/cutouts/tomato-chilli-papad.png',
+  'sunnunda-laddu': '/images/cutouts/sunnunda-laddu.png',
+  'dry-fruits-laddu': '/images/cutouts/dry-fruits-laddu.png',
+  'gondh-laddu': '/images/cutouts/gondh-laddu.png',
+  'kova-gulab-jamun': '/images/cutouts/kova-gulab-jamun.png',
+  'millets-laddu': '/images/cutouts/millets-laddu.png',
+  'palli-patti': '/images/cutouts/palli-patti.png',
+  'thill-patti': '/images/cutouts/thill-patti.png',
+  'sweet-chekki': '/images/cutouts/sweet-chekki.png',
 };
 export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
 
