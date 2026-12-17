@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import { useShop, loadCatalog, addToCart, lineKey, rupees } from './shopStore';
-import { useWebProducts, photoFor, slugify, FALLBACK_IMG } from './shopKit';
+import { useWebProducts, photoFor, cutoutFor, slugify, FALLBACK_IMG } from './shopKit';
 
 const CATS = [
   { key: 'pickles', label: 'Pickles', kick: 'Traditional Telugu avakaya', c1: '#8E3420', c2: '#B8452A', link: '/products?category=Prepared%20Foods#shop' },
@@ -41,7 +41,7 @@ export default function HomeCollections({ cms }) {
   const p = items[Math.min(idx, items.length - 1)];
   const vars = (p?.variants || []).filter((v) => Number(v.price) > 0);
   const v = vars.find((x) => x.label === size && okVar(x)) || vars.find(okVar);
-  const photo = (x) => photoFor(web, x.name, /^https?:/.test(x.image || '') ? x.image : '');
+  const photo = (x) => cutoutFor(x.name) || photoFor(web, x.name, /^https?:/.test(x.image || '') ? x.image : '');
   const others = items.filter((x) => x !== p).slice(0, 2);
 
   const go = (n) => {

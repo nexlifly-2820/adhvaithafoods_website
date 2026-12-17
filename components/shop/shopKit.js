@@ -17,7 +17,7 @@ export function loadWebProducts() {
     webPromise = fetch('/api/web-products', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
-        webCache = (Array.isArray(list) ? list : list && typeof list === 'object' ? Object.values(list) : []).filter((p) => p && typeof p === 'object').map((p) => {
+        webCache = (Array.isArray(list) ? list : []).map((p) => {
           const name = p.productName || p.name || '';
           const img = (Array.isArray(p.images) && p.images[0]) || p.img || p.image_url || FALLBACK_IMG;
           return { ...p, name, img, desc: p.productDescription || p.desc || p.description || '' };
@@ -35,6 +35,12 @@ export function useWebProducts() {
 }
 
 /** A real website photo for a product name (app pictures don't exist on the website). */
+// Transparent "bowl" photos for banners/cards. Add one line per product: 'product-slug': '/images/cutouts/file.png'
+export const CUTOUTS = {
+  'idli-karam-podi': '/images/cutouts/idli-karam-podi.png',
+};
+export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
+
 export function photoFor(list, name, given) {
   if (given && /^(https?:)?\/\//.test(given)) return given;
   if (given && given.startsWith('/')) return given;
