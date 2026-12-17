@@ -121,7 +121,7 @@ export default function MegaMenu({ onClose }) {
         .mm-static{cursor:default}
         .mm-thumb{width:58px;height:58px;flex:none;border-radius:14px;overflow:hidden;background:#F3E6CF;display:grid;place-items:center}
         .mm-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-        .mm-thumb.bowl img{object-fit:contain;padding:4px;box-sizing:border-box}
+        .mm-thumb.bowl img[data-f]{object-fit:contain;padding:4px;box-sizing:border-box}
         a.mm-row:hover .mm-thumb img{transform:scale(1.07)}
         .mm-ic{background:#EEF4EA;color:#2D5A27}
         .mm-tx{display:flex;flex-direction:column;min-width:0}
@@ -130,7 +130,8 @@ export default function MegaMenu({ onClose }) {
         .mm-tx small{font-size:.78rem;line-height:1.4;color:#7A5A45;margin-top:2px}
         .mm-feat{display:flex;flex-direction:column;height:calc(100% - 1.9rem);border-radius:20px;overflow:hidden;background:#3A0D16;color:#F7EBDA;text-decoration:none}
         .mm-feat-img{display:block;height:170px;background:#F1E2C6}
-        .mm-feat-img img{width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box;transition:transform .45s}
+        .mm-feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+        .mm-feat-img img[data-f]{object-fit:contain;padding:12px;box-sizing:border-box}
         .mm-feat:hover .mm-feat-img img{transform:scale(1.05)}
         .mm-feat-body{display:flex;flex-direction:column;gap:6px;padding:1.1rem 1.2rem 1.2rem;flex:1}
         .mm-kick{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A}

@@ -16,7 +16,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import AddToCart from '@/components/shop/AddToCart';
 import WishHeart from '@/components/shop/WishHeart';
 import { productHref } from '@/components/shop/shopKit';
-import { Gift, HeartHandshake, TicketPercent, ArrowRight } from 'lucide-react';
+import ShopWays from '@/components/shop/ShopWays';
 import SpecialsSidebar from '@/components/shop/SpecialsSidebar';
 
 // Constants extracted to avoid magic strings and improve maintainability
@@ -897,23 +897,7 @@ function ProductsContent() {
               {/* Ambhujakshi Specials — featured band above the products (all screen sizes) */}
               <SpecialsSidebar />
               {/* More ways to shop: combo box, pairings, offers */}
-              <div className="shop-ways">
-                {[
-                  { href: '/combo-box', Icon: Gift, kick: 'Build a box', title: "Amma's Combo Box", sub: 'Pick your jars in one size and save on every box.', cta: 'Start building', tone: '#2D5A27' },
-                  { href: '/pairing', Icon: HeartHandshake, kick: 'Perfect pairs', title: 'The Art of Pairing', sub: 'Two jars that taste better together, chosen by Amma.', cta: 'See pairings', tone: '#A34E2E' },
-                  { href: '/offers', Icon: TicketPercent, kick: 'Save today', title: 'Offers & Coupons', sub: 'Codes you can use at checkout right now.', cta: 'View offers', tone: '#9A6A0C' },
-                ].map(({ href, Icon, kick, title, sub, cta, tone }) => (
-                  <Link key={href} href={href} className="shop-way" style={{ '--tone': tone }}>
-                    <span className="shop-way-top">
-                      <span className="shop-way-ic"><Icon size={20} strokeWidth={1.75} /></span>
-                      <span className="shop-way-kick">{kick}</span>
-                    </span>
-                    <b>{title}</b>
-                    <small>{sub}</small>
-                    <span className="shop-way-go">{cta}<ArrowRight size={15} /></span>
-                  </Link>
-                ))}
-              </div>
+              <ShopWays />
 
               {/* wide filter bar */}
               <div className="shop-bar">
