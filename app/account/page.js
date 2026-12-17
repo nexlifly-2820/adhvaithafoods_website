@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Package, MapPin, Heart, Tag, ShoppingBag, Gift, MessageCircle, FileText, LogOut, Trash2, ChevronRight } from 'lucide-react';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import LoginBox from '@/components/shop/LoginBox';
+import LinkEmail from '@/components/shop/LinkEmail';
+import { accountLabel } from '@/components/shop/WhatsAppLogin';
 import { useShop, api, logout, cartCount, rupees } from '@/components/shop/shopStore';
 
 const font = '"Inter", system-ui, sans-serif';
@@ -29,11 +31,13 @@ export default function AccountPage() {
     );
   }
 
-  const name = (user?.name || '').trim() || String(user?.email || '').split('@')[0];
-  const initials = name.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '🙂';
+  const name = (user?.name || '').trim() || (user?.email ? String(user.email).split('@')[0] : 'Customer');
+  const initials = name.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'A';
   const active = (orders || []).filter((o) => !/deliver|reject|cancel/i.test(o.status) || /out/i.test(o.status));
   const last = (orders || [])[0];
   const spent = (orders || []).filter((o) => !/reject|cancel/i.test(o.status)).reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+  const phoneAccount = String(user?.id || '').startsWith('USER-PH-') && !user?.email;
 
   const tiles = [
     { href: '/my-orders', icon: Package, title: 'My Orders', sub: orders === null ? '…' : orders.length ? `${orders.length} order${orders.length > 1 ? 's' : ''}${active.length ? ` · ${active.length} on the way` : ''}` : 'No orders yet' },
@@ -51,7 +55,7 @@ export default function AccountPage() {
         <div style={{ minWidth: 0 }}>
           <div className="ac-hi">Namaste,</div>
           <h1 className="ac-name">{name}</h1>
-          <div className="ac-mail">{user?.email}</div>
+          <div className="ac-mail">{accountLabel(user)}</div>
         </div>
         {orders && orders.length > 0 && (
           <div className="ac-stats">
@@ -60,6 +64,8 @@ export default function AccountPage() {
           </div>
         )}
       </section>
+
+      {phoneAccount && <LinkEmail />}
 
       {last && (
         <Link href="/my-orders" className="ac-last">

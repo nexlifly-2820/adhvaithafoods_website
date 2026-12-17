@@ -14,7 +14,7 @@ const ALLOW = [
   /^contact\/submit$/,
   /^newsletter\/subscribe$/,
   /^checkout\/(coupons|cod|pay-init|pay-verify|pay-failed)$/,
-  /^me\/(cart|addresses|orders|wishlist)$/,
+  /^me\/(cart|addresses|orders|wishlist|link-email)$/,
   /^orders\/[A-Za-z0-9_-]{3,60}\/(cancel|report-issue|rate|rate-items)$/,
 ];
 

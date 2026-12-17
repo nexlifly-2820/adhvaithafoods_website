@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import BillBox from '@/components/shop/BillBox';
 import LoginBox from '@/components/shop/LoginBox';
+import { accountLabel } from '@/components/shop/WhatsAppLogin';
 import { useShop, api, loadCatalog, clearCart, cartCount, rupees, bundleFields } from '@/components/shop/shopStore';
 import { useShopSettings, checkPincode, pinPlace, fmtDate } from '@/components/shop/shopKit';
 
@@ -217,7 +218,7 @@ export default function CheckoutPage() {
   return (
     <ShopShell>
       <h1 style={ui.h1}>Checkout</h1>
-      <p style={{ ...ui.muted, marginBottom: '1.5rem' }}>Logged in as {user?.email}</p>
+      <p style={{ ...ui.muted, marginBottom: '1.5rem' }}>Logged in as {accountLabel(user)}</p>
       <div className="aj-cart-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr)', gap: '1.25rem', alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={ui.card}>

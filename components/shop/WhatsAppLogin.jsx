@@ -42,15 +42,24 @@ function Qr({ text }) {
   return <div style={{ width: 150, height: 150 }} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
+// undefined = still loading, null = WhatsApp login switched off (or server not reachable)
 export function useWhatsAppConfig() {
-  const [cfg, setCfg] = useState(null);
+  const [cfg, setCfg] = useState(undefined);
   useEffect(() => {
-    api('auth/login-config').then(({ data }) => {
+    api('auth/login-config').then(({ ok, data }) => {
       const wa = data?.whatsapp;
-      setCfg(wa && wa.enabled !== false ? { mode: wa.mode || 'wa_verify' } : null);
+      setCfg(ok && wa && wa.enabled !== false ? { mode: wa.mode || 'wa_verify' } : null);
     });
   }, []);
   return cfg;
+}
+
+/** What to show for the logged-in customer: their email, or their WhatsApp number. */
+export function accountLabel(user) {
+  if (user?.email) return user.email;
+  const p = String(user?.phone || '').replace(/\D/g, '');
+  if (p.length === 12 && p.startsWith('91')) return `+91 ${p.slice(2, 7)} ${p.slice(7)}`;
+  return p ? `+${p}` : '';
 }
 
 export function WhatsAppButton({ onClick }) {
@@ -61,7 +70,7 @@ export function WhatsAppButton({ onClick }) {
   );
 }
 
-export default function WhatsAppLogin({ mode = 'wa_verify', onCancel }) {
+export default function WhatsAppLogin({ mode = 'wa_verify', onCancel, cancelLabel = 'Use email instead' }) {
   const [s, setS] = useState(null); // {session, secret, code, link}
   const [left, setLeft] = useState(600);
   const [err, setErr] = useState('');
@@ -123,7 +132,7 @@ export default function WhatsAppLogin({ mode = 'wa_verify', onCancel }) {
 
   const mm = Math.floor(left / 60), ss = String(Math.floor(left % 60)).padStart(2, '0');
   const box = { background: '#fff', border: '1px solid #EADCC4', borderRadius: 12, padding: 14 };
-  const back = <button type="button" style={{ ...ui.link, marginTop: 12 }} onClick={onCancel}>Use email instead</button>;
+  const back = <button type="button" style={{ ...ui.link, marginTop: 12 }} onClick={onCancel}>{cancelLabel}</button>;
 
   if (mode === 'wa_otp') {
     return (

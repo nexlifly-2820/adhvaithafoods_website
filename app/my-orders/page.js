@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import LoginBox from '@/components/shop/LoginBox';
+import { accountLabel } from '@/components/shop/WhatsAppLogin';
 import { useShop, api, logout, rupees, imgSrc, addToCart } from '@/components/shop/shopStore';
 import { useRouter } from 'next/navigation';
+import { Truck, RotateCcw, Camera, Wallet, MapPin, Heart, PartyPopper } from 'lucide-react';
 
 const STEPS = ['Placed', 'Preparing', 'Packed', 'Shipped', 'Out for delivery', 'Delivered'];
 function stage(s) {
@@ -83,7 +85,7 @@ function OrderCard({ o, onChanged }) {
     setStars(n); setErr('');
     const { ok, data } = await api(`orders/${encodeURIComponent(o.id)}/rate`, { method: 'POST', body: { stars: n } });
     if (!ok) { setStars(before); setErr(data?.error || 'Could not save your rating.'); return; }
-    setMsg('Thank you! Amma got your rating 💛');
+    setMsg('Thank you! Amma got your rating.');
   };
 
   // same jars again (bundles are rebuilt on their own pages, so they are skipped here)
@@ -129,10 +131,10 @@ function OrderCard({ o, onChanged }) {
         ))}
       </div>
 
-      {refundLine && <p style={{ ...ui.muted, color: 'var(--rich-brown)' }}>💸 {refundLine}</p>}
+      {refundLine && <p style={{ ...ui.muted, color: 'var(--rich-brown)', display: 'flex', gap: 6, alignItems: 'flex-start' }}><Wallet size={16} style={{ flex: 'none', marginTop: 2 }} />{refundLine}</p>}
       {o.rejectionReason && cancelled && <p style={{ ...ui.muted, fontSize: '0.82rem' }}>{o.rejectionReason}</p>}
-      {o.trackingId && !cancelled && <p style={ui.muted}>🚚 {o.courierName || 'Courier'} · AWB {o.trackingId}{o.courierStatus ? ` · ${o.courierStatus}` : ''}</p>}
-      {o.issue && <p style={{ ...ui.muted, color: 'var(--forest-green)' }}>📷 Damage report received — our team will contact you.</p>}
+      {o.trackingId && !cancelled && <p style={{ ...ui.muted, display: 'flex', gap: 6, alignItems: 'center' }}><Truck size={16} style={{ flex: 'none' }} />{o.courierName || 'Courier'} · AWB {o.trackingId}{o.courierStatus ? ` · ${o.courierStatus}` : ''}</p>}
+      {o.issue && <p style={{ ...ui.muted, color: 'var(--forest-green)', display: 'flex', gap: 6, alignItems: 'center' }}><Camera size={16} style={{ flex: 'none' }} />Damage report received. Our team will contact you.</p>}
       {st === 5 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.6rem', padding: '0.7rem 0.9rem', borderRadius: 12, background: '#FFFBF0', border: '1px solid rgba(232,168,32,.3)' }}>
           <span style={{ ...ui.muted, color: 'var(--rich-brown)', fontWeight: 700 }}>{stars ? 'Your rating' : 'How was everything?'}</span>
@@ -148,8 +150,8 @@ function OrderCard({ o, onChanged }) {
 
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.8rem' }}>
         <button style={ui.btnOutline} onClick={() => setOpen(!open)}>{open ? 'Hide bill' : 'View bill'}</button>
-        {trackHref && !cancelled && st < 5 && <a href={trackHref} target="_blank" rel="noreferrer" style={{ ...ui.btnOutline, background: 'var(--forest-green)', color: '#fff', borderColor: 'var(--forest-green)' }}>🚚 Track parcel</a>}
-        {(st === 5 || cancelled) && (o.items || []).some((it) => !it.combo && !it.pair) && <button style={ui.btnOutline} onClick={buyAgain}>↻ Buy again</button>}
+        {trackHref && !cancelled && st < 5 && <a href={trackHref} target="_blank" rel="noreferrer" style={{ ...ui.btnOutline, background: 'var(--forest-green)', color: '#fff', borderColor: 'var(--forest-green)' }}><Truck size={15} style={{ verticalAlign: '-3px', marginRight: 6 }} />Track parcel</a>}
+        {(st === 5 || cancelled) && (o.items || []).some((it) => !it.combo && !it.pair) && <button style={ui.btnOutline} onClick={buyAgain}><RotateCcw size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />Buy again</button>}
         {o.canCancel && <button style={{ ...ui.btnOutline, color: '#B3261E', borderColor: '#B3261E' }} onClick={() => setMode(mode === 'cancel' ? '' : 'cancel')}>Cancel order</button>}
         {canReport && <button style={ui.btnOutline} onClick={() => setMode(mode === 'report' ? '' : 'report')}>Report damage</button>}
       </div>
@@ -159,7 +161,7 @@ function OrderCard({ o, onChanged }) {
           {o.items.map((it, i) => (
             <div key={i}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><span>{it.name} {it.weight}{it.qty > 1 ? ` ×${it.qty}` : ''}</span><span>{rupees(it.price * it.qty)}</span></div>
-              {it.combo?.jars?.length > 0 && <div style={{ fontSize: '0.78rem', paddingLeft: 10, opacity: 0.8 }}>🎁 {it.combo.jars.join(' · ')}</div>}
+              {it.combo?.jars?.length > 0 && <div style={{ fontSize: '0.78rem', paddingLeft: 10, opacity: 0.8 }}>Jars: {it.combo.jars.join(' · ')}</div>}
             </div>
           ))}
           <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>Delivery</span><span>{o.delivery > 0 ? rupees(o.delivery) : 'FREE'}</span></div>
@@ -207,11 +209,37 @@ function OrderCard({ o, onChanged }) {
   );
 }
 
+// same three tabs as the app: Active · Delivered · Cancelled
+function bucket(o) {
+  const st = stage(o.status);
+  return st === -1 ? 'cancelled' : st === 5 ? 'delivered' : 'active';
+}
+
+function OrderTabs({ orders, tab, setTab }) {
+  const n = { active: 0, delivered: 0, cancelled: 0 };
+  orders.forEach((o) => { n[bucket(o)]++; });
+  const tabs = [['active', 'Active'], ['delivered', 'Delivered'], ['cancelled', 'Cancelled']];
+  return (
+    <div role="tablist" aria-label="Order status" style={{ display: 'flex', gap: 6, padding: 5, background: '#fff', borderRadius: 999, border: '1px solid rgba(139,94,60,0.15)', marginBottom: '1rem', overflowX: 'auto' }}>
+      {tabs.map(([k, label]) => {
+        const on = tab === k;
+        return (
+          <button key={k} role="tab" aria-selected={on} type="button" onClick={() => setTab(k)}
+            style={{ flex: '1 0 auto', border: 'none', cursor: 'pointer', borderRadius: 999, padding: '0.6rem 1rem', fontFamily: '"Inter", system-ui, sans-serif', fontWeight: 700, fontSize: '0.9rem', whiteSpace: 'nowrap', background: on ? 'var(--terracotta)' : 'transparent', color: on ? '#fff' : 'var(--rich-brown)' }}>
+            {label}{n[k] > 0 ? ` · ${n[k]}` : ''}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function OrdersContent() {
   const { token, user, hydrated } = useShop();
   const placed = useSearchParams().get('placed');
   const [orders, setOrders] = useState(null);
   const [err, setErr] = useState('');
+  const [tab, setTab] = useState('active');
 
   const load = useCallback(async () => {
     const { ok, data } = await api('me/orders');
@@ -220,6 +248,15 @@ function OrdersContent() {
   }, []);
 
   useEffect(() => { if (token) load(); }, [token, load]);
+  // first load: open the first tab that has orders (Active when an order was just placed)
+  const [picked, setPicked] = useState(false);
+  useEffect(() => {
+    if (picked || !orders || !orders.length) return;
+    setPicked(true);
+    if (placed) return;
+    const first = ['active', 'delivered', 'cancelled'].find((k) => orders.some((o) => bucket(o) === k));
+    if (first) setTab(first);
+  }, [orders, picked, placed]);
   useEffect(() => {
     if (!token) return;
     const t = setInterval(load, 60_000);
@@ -234,27 +271,36 @@ function OrdersContent() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
         <div>
           <h1 style={ui.h1}>My Orders</h1>
-          <p style={ui.muted}>{user?.email} · orders from the website and the app</p>
+          <p style={ui.muted}>{accountLabel(user)} · orders from the website and the app</p>
         </div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <Link href="/addresses" style={{ ...ui.link, textDecoration: 'none' }}>📍 My addresses</Link>
-          <Link href="/wishlist" style={{ ...ui.link, textDecoration: 'none' }}>♡ Wishlist</Link>
+          <Link href="/addresses" style={{ ...ui.link, textDecoration: 'none' }}><MapPin size={15} style={{ verticalAlign: '-3px', marginRight: 4 }} />My addresses</Link>
+          <Link href="/wishlist" style={{ ...ui.link, textDecoration: 'none' }}><Heart size={15} style={{ verticalAlign: '-3px', marginRight: 4 }} />Wishlist</Link>
           <button style={ui.link} onClick={() => logout(true)}>Log out</button>
         </div>
       </div>
       {placed && (
         <div style={{ ...ui.card, background: '#EEF6EA', border: '1px solid rgba(45,90,39,0.25)', marginBottom: '1rem' }}>
-          <h2 style={{ ...ui.h2, color: 'var(--forest-green)' }}>Thank you! Your order is placed 💛</h2>
+          <h2 style={{ ...ui.h2, color: 'var(--forest-green)', display: 'flex', gap: 8, alignItems: 'center' }}><PartyPopper size={22} />Thank you! Your order is placed</h2>
           <p style={ui.muted}>Order #{placed}. You can follow every step of your order right here.</p>
         </div>
       )}
       {err && <p style={ui.error}>{err}</p>}
+      {orders && orders.length > 0 && <OrderTabs orders={orders} tab={tab} setTab={setTab} />}
       {orders === null ? <p style={ui.muted}>Loading your orders…</p> : !orders.length ? (
         <div style={{ ...ui.card, textAlign: 'center', padding: '3rem 1.5rem' }}>
           <h2 style={ui.h2}>No orders yet</h2>
           <Link href="/products#shop" style={{ ...ui.btn, textDecoration: 'none', display: 'inline-block', marginTop: '1rem' }}>Start shopping</Link>
         </div>
-      ) : orders.map((o) => <OrderCard key={o.id} o={o} onChanged={load} />)}
+      ) : (() => {
+        const list = orders.filter((o) => bucket(o) === tab);
+        return list.length ? list.map((o) => <OrderCard key={o.id} o={o} onChanged={load} />) : (
+          <div style={{ ...ui.card, textAlign: 'center', padding: '2.2rem 1.5rem' }}>
+            <p style={ui.muted}>{tab === 'active' ? 'No orders on the way right now.' : tab === 'delivered' ? 'No delivered orders yet.' : 'No cancelled orders.'}</p>
+            {tab === 'active' && <Link href="/products#shop" style={{ ...ui.btn, textDecoration: 'none', display: 'inline-block', marginTop: '1rem' }}>Start shopping</Link>}
+          </div>
+        );
+      })()}
     </>
   );
 }
