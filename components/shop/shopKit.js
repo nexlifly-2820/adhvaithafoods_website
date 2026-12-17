@@ -38,6 +38,15 @@ export function useWebProducts() {
 // Transparent "bowl" photos for banners/cards. Add one line per product: 'product-slug': '/images/cutouts/file.png'
 export const CUTOUTS = {
   'idli-karam-podi': '/images/cutouts/idli-karam-podi.png',
+  'bellam-avakaya': '/images/cutouts/bellam-avakaya.png',
+  'gongura-pickle': '/images/cutouts/gongura-pickle.png',
+  'allam-velluli-pickle': '/images/cutouts/allam-velluli-pickle.png',
+  'usirikaya-pickle': '/images/cutouts/usirikaya-pickle.png',
+  'maagaya-pickle': '/images/cutouts/maagaya-pickle.png',
+  'lemon-pickle': '/images/cutouts/lemon-pickle.png',
+  'pandu-mirapakaya': '/images/cutouts/pandu-mirapakaya.png',
+  'tomato-pickle': '/images/cutouts/tomato-pickle.png',
+  'uppava': '/images/cutouts/uppava.png',
 };
 export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
 
