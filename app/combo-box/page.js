@@ -76,14 +76,36 @@ export default function ComboBoxPage() {
   return (
     <ShopShell max={1200}>
       <section className="cb-hero">
-        <div className="cb-eyebrow">{combo.eyebrow}</div>
-        <h1 className="cb-title">{combo.titleStart} <em>{combo.titleAccent}</em></h1>
-        <p className="cb-sub">Pick any {N} jars, choose one size — Amma packs them together{fullTier ? ` and you save ${fullTier.percent}%` : ''}.</p>
-        {combo.tiers.length > 0 && (
-          <div className="cb-tiers">
-            {combo.tiers.map((t) => <span key={t.jars} className={chosen.length >= t.jars ? 'on' : ''}>{t.jars} jars · {t.percent}% off</span>)}
+        <div className="cb-hero-tx">
+          <div className="cb-eyebrow">{combo.eyebrow}</div>
+          <h1 className="cb-title">{combo.titleStart} <em>{combo.titleAccent}</em></h1>
+          <p className="cb-sub">Pick any {N} jars in one size. Amma packs them together in one box{fullTier ? `, and you save ${fullTier.percent}%` : ''}.</p>
+          {combo.tiers.length > 0 && (
+            <div className="cb-tiers">
+              {combo.tiers.map((t, i) => {
+                const best = i === combo.tiers.length - 1;
+                return (
+                  <div key={t.jars} className={`cb-tier${best ? ' best' : ''}${chosen.length >= t.jars ? ' on' : ''}`}>
+                    {best && <span className="cb-tier-tag">Best value</span>}
+                    <span className="cb-tier-j">{t.jars} jars</span>
+                    <b>{t.percent}% off</b>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <ol className="cb-steps">
+            <li><span>1</span>Choose a size</li>
+            <li><span>2</span>Pick your jars</li>
+            <li><span>3</span>Add the box to cart</li>
+          </ol>
+        </div>
+        <div className="cb-hero-art" aria-hidden>
+          <div className="cb-box">
+            {['cat-pickles', 'cat-podis', 'cat-snacks', 'cat-sweets'].map((n) => <img key={n} src={`/images/mega/${n}.jpg`} alt="" />)}
           </div>
-        )}
+          {fullTier && <span className="cb-seal">Up to<b>{fullTier.percent}%</b>off</span>}
+        </div>
       </section>
 
       <div className="cb-grid">
@@ -159,14 +181,29 @@ export default function ComboBoxPage() {
 }
 
 const css = `
-.cb-hero{text-align:center;padding:clamp(1.6rem,4vw,2.6rem) 1rem;border-radius:28px;background:radial-gradient(circle at 50% 0%,#3d7535,var(--forest-dark) 75%);color:#fff;margin-bottom:1.6rem;position:relative;overflow:hidden}
-.cb-eyebrow{font:800 .74rem ${font};letter-spacing:.2em;color:var(--turmeric-light)}
-.cb-title{color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0}
-.cb-title em{color:var(--turmeric-light)}
-.cb-sub{font:500 1rem ${font};color:#F3EBDD;max-width:560px;margin:0 auto}
-.cb-tiers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:1rem}
-.cb-tiers span{font:800 .76rem ${font};padding:.4rem .8rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.35)}
-.cb-tiers span.on{background:var(--turmeric);color:var(--rich-brown);border-color:var(--turmeric)}
+.cb-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-radius:28px;overflow:hidden;background:#1F3D1B;color:#fff;margin-bottom:1.6rem}
+.cb-hero-tx{display:flex;flex-direction:column;gap:.8rem;padding:clamp(1.4rem,3.4vw,2.6rem) clamp(1.3rem,3.4vw,2.8rem)}
+.cb-eyebrow{font:700 .72rem ${font};letter-spacing:.2em;text-transform:uppercase;color:#E9C97E}
+.cb-title{color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.03;margin:0}
+.cb-title em{color:#F0C25A}
+.cb-sub{font:400 1rem/1.55 ${font};color:rgba(255,255,255,.84);max-width:520px;margin:0}
+.cb-tiers{display:flex;gap:10px;margin-top:.4rem;flex-wrap:wrap}
+.cb-tier{position:relative;display:flex;flex-direction:column;min-width:118px;padding:.7rem 1rem;border-radius:16px;border:1px solid rgba(255,255,255,.24);font-family:${font};transition:border-color .2s,background .2s}
+.cb-tier-j{font-size:.8rem;color:rgba(255,255,255,.75)}
+.cb-tier b{font-size:1.25rem;font-weight:800}
+.cb-tier.on{border-color:#F0C25A}
+.cb-tier.best{background:#F0C25A;border-color:#F0C25A;color:#2A1A06}
+.cb-tier.best .cb-tier-j{color:#5A3A0A}
+.cb-tier-tag{position:absolute;top:-10px;right:10px;background:#fff;color:#1F3D1B;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.cb-steps{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.4rem 0 0;padding:0;font:500 .84rem ${font};color:rgba(255,255,255,.82)}
+.cb-steps li{display:flex;align-items:center;gap:7px}
+.cb-steps span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);font-size:.72rem;font-weight:700}
+.cb-hero-art{position:relative;display:grid;place-items:center;background:#173016;padding:clamp(1.4rem,3vw,2.2rem)}
+.cb-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:330px;padding:12px;background:#C99A5B;border-radius:18px;transform:rotate(-3deg)}
+.cb-box img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.cb-seal{position:absolute;top:20px;right:22px;width:86px;height:86px;border-radius:50%;background:#F0C25A;color:#2A1A06;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 .68rem/1.1 ${font};transform:rotate(8deg)}
+.cb-seal b{font-size:1.5rem;font-weight:800}
+@media (max-width:820px){.cb-hero{grid-template-columns:minmax(0,1fr)}.cb-hero-art{order:-1}.cb-box{max-width:240px}.cb-seal{width:70px;height:70px;top:12px;right:12px}.cb-seal b{font-size:1.2rem}.cb-tiers{flex-wrap:nowrap}.cb-tier{min-width:0;flex:1;padding:.6rem .7rem}.cb-tier b{font-size:1.05rem}}
 .cb-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:1.5rem;align-items:start}
 .cb-bar{position:sticky;top:110px;z-index:3;background:#F4ECD8;padding:.4rem 0 .8rem}
 .cb-chips{display:flex;gap:8px;overflow-x:auto}
