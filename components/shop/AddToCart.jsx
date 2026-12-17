@@ -69,7 +69,7 @@ export default function AddToCart({ product }) {
         {!anyStock || !v.inStock ? (
           <span style={{ ...pill(false, true), textDecoration: 'none' }}>OUT OF STOCK</span>
         ) : inCart ? (
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: '#111', borderRadius: '999px', overflow: 'hidden' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', background: '#2D5A27', borderRadius: '999px', overflow: 'hidden' }}>
             <button type="button" aria-label="Less" onClick={(e) => { stop(e); setQty(lineKey(item), inCart.qty - 1); }} style={stepBtn}>−</button>
             <span style={{ color: '#fff', fontFamily: '"Inter", system-ui, sans-serif', fontWeight: 800, fontSize: '0.8rem', minWidth: 22, textAlign: 'center' }}>{inCart.qty}</span>
             <button type="button" aria-label="More" onClick={(e) => { stop(e); setQty(lineKey(item), inCart.qty + 1); }} style={stepBtn}>+</button>
@@ -78,17 +78,17 @@ export default function AddToCart({ product }) {
           <button
             type="button"
             onClick={(e) => { stop(e); addToCart(item); setFlash(true); setTimeout(() => setFlash(false), 1400); }}
-            style={{ backgroundColor: '#111', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.5rem 1.1rem', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', transition: 'transform .2s ease' }}
+            style={{ backgroundColor: '#fff', color: '#2D5A27', border: '1.8px solid #2D5A27', borderRadius: '999px', padding: '0.45rem 1.3rem', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.02em', cursor: 'pointer', transition: 'transform .2s ease' }}
             onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
             onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
           >
-            + Add to cart
+            Add
           </button>
         )}
       </div>
       {flash && (
         <Link href="/cart" onClick={(e) => e.stopPropagation()} style={{ fontFamily: '"Inter", system-ui, sans-serif', fontSize: '0.75rem', fontWeight: 700, color: 'var(--forest-green)' }}>
-          ✓ Added · View cart →
+          Added · View cart →
         </Link>
       )}
     </div>

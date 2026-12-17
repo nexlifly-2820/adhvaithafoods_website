@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight, Clock } from 'lucide-react';
-import { rupees } from './shopStore';
+import { rupees, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey } from './shopStore';
 import { useWebProducts, useShopSettings, productHref, FALLBACK_IMG } from './shopKit';
 
 const RECENT = 'aj_web_recent_search';
@@ -88,12 +88,13 @@ export default function SearchOverlay({ open, onClose }) {
               <>
                 <ul className="so-hits">
                   {hits.map((p, i) => (
-                    <li key={p.name}>
+                    <li key={p.name} className="so-hit">
                       <button type="button" className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)} onClick={() => goProduct(p)}>
                         <img src={p.img || FALLBACK_IMG} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
                         <span><b>{p.name}</b><small>{p.category}</small></span>
                         {minPrice(p) > 0 && <em>from {rupees(minPrice(p))}</em>}
                       </button>
+                      <QuickAdd p={p} />
                     </li>
                   ))}
                 </ul>
@@ -145,6 +146,10 @@ export default function SearchOverlay({ open, onClose }) {
         .so-close{border:none;background:none;font:700 .85rem ${font};color:var(--terracotta);cursor:pointer}
         .so-body{overflow-y:auto;padding:.6rem .6rem 1rem}
         .so-hits{list-style:none;margin:0;padding:0}
+        .so-hit{display:flex;align-items:center;gap:8px}.so-hit>button:first-child{flex:1;min-width:0}
+        .so-add{flex:none;width:auto !important;border:1.5px solid #2D5A27 !important;background:#fff !important;color:#2D5A27;font:800 .8rem ${font};border-radius:10px !important;padding:.4rem .9rem !important;cursor:pointer}
+        .so-add:hover{background:#2D5A27 !important;color:#fff}
+        .so-step{flex:none;display:inline-flex;align-items:center;background:#2D5A27;color:#fff;border-radius:10px;overflow:hidden}.so-step button{width:30px !important;padding:.35rem 0 !important;border:none;background:transparent !important;color:#fff;font-weight:800;cursor:pointer;justify-content:center}.so-step b{min-width:18px;text-align:center;font:800 .82rem ${font}}
         .so-hits button{width:100%;display:flex;align-items:center;gap:12px;padding:.6rem .7rem;border:none;background:none;border-radius:14px;cursor:pointer;text-align:left}
         .so-hits button.on,.so-hits button:hover{background:#F6ECD8}
         .so-hits img{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#FBF1DC;flex-shrink:0}
@@ -164,5 +169,25 @@ export default function SearchOverlay({ open, onClose }) {
         .so-links a:hover{border-color:var(--terracotta)}
       `}</style>
     </div>
+  );
+}
+
+// Add straight from search: first in-stock size; turns into − n + once in the cart.
+function QuickAdd({ p }) {
+  const { catalog, cart } = useShop();
+  useEffect(() => { loadCatalog(); }, []);
+  const shop = p?.shared && Array.isArray(p.variants) ? { name: p.name, variants: p.variants, category: p.shopCategory || '' } : findShopProduct(catalog, p?.name);
+  const v = (shop?.variants || []).find((x) => x.inStock !== false && x.price > 0);
+  if (!v) return null;
+  const item = { name: shop.name, weight: v.label, price: v.price, image: p.img || '', category: shop.category || '' };
+  const line = cart.find((x) => lineKey(x) === lineKey(item));
+  return line ? (
+    <span className="so-step" onClick={(e) => e.stopPropagation()}>
+      <button type="button" aria-label="One less" onClick={() => setQty(lineKey(line), line.qty - 1)}>−</button>
+      <b>{line.qty}</b>
+      <button type="button" aria-label="One more" onClick={() => setQty(lineKey(line), line.qty + 1)}>+</button>
+    </span>
+  ) : (
+    <button type="button" className="so-add" aria-label={`Add ${shop.name} ${v.label} to cart`} onClick={(e) => { e.stopPropagation(); addToCart(item); }}>Add</button>
   );
 }

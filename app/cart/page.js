@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { colorFor } from '@/components/shop/productColors';
 import ShopShell from '@/components/shop/ShopShell';
+import CartSuggest from '@/components/shop/CartSuggest';
 import { useShop, api, loadCatalog, repriceCart, setQty, removeLine, lineKey, rupees, cartCount, imgSrc, findShopProduct, comboOf, bundleFields } from '@/components/shop/shopStore';
 
 const COUPON_KEY = 'aj_web_coupon';
@@ -72,8 +73,6 @@ export default function CartPage() {
   const lockedOffers = offers.filter((o) => !o.ok);
   const shownOffers = showAll ? [...okOffers, ...lockedOffers] : [...okOffers, ...lockedOffers].slice(0, 3);
 
-  if (!hydrated) return <ShopShell><p style={{ fontFamily: sans, color: MUTED }}>Loading…</p></ShopShell>;
-
   const [cpOpen, setCpOpen] = useState(false);
   useEffect(() => {
     if (!cpOpen) return;
@@ -82,6 +81,8 @@ export default function CartPage() {
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', k); document.body.style.overflow = prev; };
   }, [cpOpen]);
+
+  if (!hydrated) return <ShopShell><p style={{ fontFamily: sans, color: MUTED }}>Loading…</p></ShopShell>;
   const n = cartCount(cart);
   const pct = free > 0 ? Math.min(100, (itemsTotal / free) * 100) : 100;
 
@@ -148,6 +149,7 @@ export default function CartPage() {
                   </article>
                 );
               })}
+              <CartSuggest />
               <Link href="/products#shop" className="kc-more">+ Add more from Amma’s kitchen</Link>
             </section>
 

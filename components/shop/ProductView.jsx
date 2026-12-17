@@ -10,6 +10,7 @@ import ShopShell from './ShopShell';
 import { useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, toggleWish, inWish, api } from './shopStore';
 import { useWebProducts, useBundles, useShopSettings, slugify, productHref, photoFor, checkPincode, fmtDate, FALLBACK_IMG } from './shopKit';
 import LotusSvg from './LotusBg';
+import DeliveryETA from './DeliveryETA';
 
 const font = '"Inter", system-ui, sans-serif';
 const PIN_KEY = 'aj_web_pin';
@@ -278,6 +279,7 @@ export default function ProductView({ slug }) {
                 <NotifyMe product={product.name} size={v.label} />
               )}
               {inCart && <p className="pv-incart">{inCart.qty} in your cart · <Link href="/cart">View cart →</Link></p>}
+              {v.inStock && <DeliveryETA />}
             </div>
           )}
         </div>
