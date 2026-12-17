@@ -17,7 +17,7 @@ export function loadWebProducts() {
     webPromise = fetch('/api/web-products', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
-        webCache = (Array.isArray(list) ? list : []).map((p) => {
+        webCache = (Array.isArray(list) ? list : list && typeof list === 'object' ? Object.values(list) : []).filter((p) => p && typeof p === 'object').map((p) => {
           const name = p.productName || p.name || '';
           const img = (Array.isArray(p.images) && p.images[0]) || p.img || p.image_url || FALLBACK_IMG;
           return { ...p, name, img, desc: p.productDescription || p.desc || p.description || '' };

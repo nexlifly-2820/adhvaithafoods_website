@@ -671,6 +671,20 @@ export default function Navbar() {
         @media (min-width: 961px) {
           .mob-btn { display: none !important; }
         }
+        /* small phones (320–400px): keep logo + icons + menu inside the bar */
+        @media (max-width: 400px) {
+          .nav-bar { padding: 0 0.35rem 0 0.55rem; }
+          .nav-logo-badge { width: 100px !important; padding: 3px 8px; }
+          .nav-right { gap: 0.15rem !important; }
+          .nav-icons { gap: 0 !important; margin-right: 0 !important; }
+          .nav-icons > a, .nav-icons > button { padding: 0.32rem !important; }
+          .nav-icons svg { width: 21px; height: 21px; }
+          .mob-btn { padding: 0.3rem !important; }
+        }
+        @media (max-width: 340px) {
+          .nav-logo-badge { width: 88px !important; }
+          .nav-icons > a, .nav-icons > button { padding: 0.25rem !important; }
+        }
       `}</style>
     </>
   );

@@ -81,7 +81,15 @@ export default function ProductView({ slug }) {
 
   useEffect(() => { loadCatalog(); }, []);
 
-  const product = useMemo(() => (list || []).find((p) => slugify(p.name) === slug) || null, [list, slug]);
+  const product = useMemo(() => {
+    const hit = (list || []).find((p) => slugify(p.name) === slug);
+    if (hit) return hit;
+    // not in the website list yet, but sold in the shop → still show its page
+    const c = (catalog?.products || []).find((p) => slugify(p.name) === slug);
+    if (!c) return null;
+    const img = /^https?:\/\//.test(c.image || '') ? c.image : photoFor(list || [], c.name, '');
+    return { name: c.name, img, images: [img], desc: c.description || '', category: '', variants: c.variants, shopCategory: c.category, shared: true };
+  }, [list, slug, catalog]);
   const shop = useMemo(() => {
     if (!product) return null;
     if (product.shared && Array.isArray(product.variants)) return { name: product.name, category: product.shopCategory || '', variants: product.variants };
@@ -148,12 +156,12 @@ export default function ProductView({ slug }) {
     setTimeout(() => setAdded(false), 2200);
   };
 
-  if (list === null) return <ShopShell><Skeleton /></ShopShell>;
+  if (list === null || (!product && !catalog)) return <ShopShell><Skeleton /></ShopShell>;
   if (!product) {
     return (
       <ShopShell max={720}>
         <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-          <div style={{ fontSize: 54 }}>🫙</div>
+          
           <h1 style={{ fontFamily: 'Playfair Display, serif', fontWeight: 900, color: 'var(--rich-brown)', fontSize: '2rem', margin: '0.6rem 0' }}>We couldn’t find this product</h1>
           <p style={{ fontFamily: font, color: 'var(--aged-wood)' }}>It may have been renamed or is no longer available.</p>
           <Link href="/products#shop" className="pv-btn pv-primary" style={{ display: 'inline-flex', marginTop: '1.4rem' }}>Browse all products</Link>

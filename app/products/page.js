@@ -1103,7 +1103,7 @@ function ProductsContent() {
 
         /* Mobile */
         @media (max-width: 900px) {
-          .products-main-section { padding-left: 1rem !important; padding-right: 1rem !important; overflow-x: hidden; width: 100vw !important; max-width: 100vw !important; box-sizing: border-box !important; }
+          .products-main-section { padding-left: 1rem !important; padding-right: 1rem !important; overflow-x: hidden; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
           .products-layout { flex-direction: column !important; width: 100% !important; max-width: 100% !important; overflow: hidden !important; }
           .products-main-content { width: 100% !important; max-width: 100% !important; overflow: hidden !important; min-width: 0 !important; }
           .sidebar-hide-mobile { display: none; }

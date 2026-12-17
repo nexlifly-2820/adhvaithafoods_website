@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import SignatureSection from '@/components/SignatureSection';
 import AdhvaithaPromise from '@/components/AdhvaithaPromise';
 import HomeShopRails from '@/components/shop/HomeShopRails';
+import HomeEssentials, { HomeTrustStrip } from '@/components/shop/HomeEssentials';
 import { ShoppingCart, ArrowRight, ChevronRight } from 'lucide-react';
 
 /* ── Scroll-reveal hook ───────────────────── */
@@ -899,6 +900,9 @@ export default function HomePage() {
         {/* ══ SHOP ROW (Admin → Shop Settings → Website home page) ══ */}
         <HomeShopRails top />
 
+        {/* ══ QUICK ORDER · DELIVERY CHECK · WHATSAPP · COMBO + OFFER ══ */}
+        <HomeEssentials />
+
         {/* ══ SIGNATURE PICKLES (Banh Mi World Style) ════════════ */}
         <SignatureSection />
 
@@ -954,11 +958,22 @@ export default function HomePage() {
                   gap: 2rem;
                 }
               }
+              /* phones: swipe sideways through each category instead of 4 tall cards stacked */
               @media (max-width: 580px) {
                 .featured-products-grid {
-                  grid-template-columns: 1fr;
-                  gap: 2rem;
+                  grid-template-columns: none;
+                  grid-auto-flow: column;
+                  grid-auto-columns: 82%;
+                  gap: 1rem;
+                  overflow-x: auto;
+                  scroll-snap-type: x mandatory;
+                  padding: 0.25rem 0.25rem 1rem;
+                  margin: 0 -0.25rem;
+                  scrollbar-width: none;
+                  -webkit-overflow-scrolling: touch;
                 }
+                .featured-products-grid::-webkit-scrollbar { display: none; }
+                .featured-products-grid > * { scroll-snap-align: center; min-width: 0; }
               }
             `}</style>
 
@@ -1791,6 +1806,7 @@ export default function HomePage() {
 
       </main>
 
+      <HomeTrustStrip />
       <Footer />
 
       <style>{`

@@ -14,7 +14,7 @@ export default function CartButton({ color }) {
   if (!hydrated || (catalog?.shopEnabled === false && !n && !token)) return null;
   const icon = { color, display: 'inline-flex', alignItems: 'center', position: 'relative', padding: '0.4rem', transition: 'transform .2s ease', background: 'none', border: 'none', cursor: 'pointer' };
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginRight: '0.35rem' }}>
+    <div className="nav-icons" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginRight: '0.35rem' }}>
       <button type="button" onClick={() => setSearching(true)} aria-label="Search products" title="Search" style={icon}>
         <Search size={22} />
       </button>

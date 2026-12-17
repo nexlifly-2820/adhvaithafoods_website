@@ -161,9 +161,9 @@ export default function ComboBoxPage() {
 const css = `
 .cb-hero{text-align:center;padding:clamp(1.6rem,4vw,2.6rem) 1rem;border-radius:28px;background:radial-gradient(circle at 50% 0%,#3d7535,var(--forest-dark) 75%);color:#fff;margin-bottom:1.6rem;position:relative;overflow:hidden}
 .cb-eyebrow{font:800 .74rem ${font};letter-spacing:.2em;color:var(--turmeric-light)}
-.cb-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0}
+.cb-title{color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0}
 .cb-title em{color:var(--turmeric-light)}
-.cb-sub{font:500 1rem ${font};opacity:.88;max-width:560px;margin:0 auto}
+.cb-sub{font:500 1rem ${font};color:#F3EBDD;max-width:560px;margin:0 auto}
 .cb-tiers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:1rem}
 .cb-tiers span{font:800 .76rem ${font};padding:.4rem .8rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.35)}
 .cb-tiers span.on{background:var(--turmeric);color:var(--rich-brown);border-color:var(--turmeric)}
@@ -210,5 +210,5 @@ const css = `
 .cb-sk{border-radius:24px;background:linear-gradient(90deg,#efe3c8 25%,#f7eedb 50%,#efe3c8 75%);background-size:200% 100%;animation:cbsk 1.2s infinite}
 @keyframes cbsk{to{background-position:-200% 0}}
 .cb-mbar{display:none}
-@media (max-width:900px){.cb-grid{grid-template-columns:1fr}.cb-box{position:static;scroll-margin-top:110px}.cb-bar{top:96px}.cb-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:10px;padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;box-shadow:0 -10px 30px rgba(61,31,10,.14);font-family:${font}}.cb-mbar b{color:var(--rich-brown)}.cb-mbar small{display:block;color:var(--aged-wood);font-size:.78rem}.cb-mbar button{border:none;border-radius:999px;background:var(--terracotta);color:#fff;font:800 .88rem ${font};padding:.75rem 1.2rem}}
+@media (max-width:900px){.cb-grid{grid-template-columns:minmax(0,1fr)}.cb-grid>*{min-width:0}.cb-box{position:static;scroll-margin-top:110px}.cb-bar{top:96px}.cb-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:10px;padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;box-shadow:0 -10px 30px rgba(61,31,10,.14);font-family:${font}}.cb-mbar b{color:var(--rich-brown)}.cb-mbar small{display:block;color:var(--aged-wood);font-size:.78rem}.cb-mbar button{border:none;border-radius:999px;background:var(--terracotta);color:#fff;font:800 .88rem ${font};padding:.75rem 1.2rem}}
 `;
