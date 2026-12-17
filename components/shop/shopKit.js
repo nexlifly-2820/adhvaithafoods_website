@@ -51,6 +51,8 @@ export const CUTOUTS = {
 export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
 
 export function photoFor(list, name, given) {
+  const cut = cutoutFor(name);
+  if (cut) return cut;
   if (given && /^(https?:)?\/\//.test(given)) return given;
   if (given && given.startsWith('/')) return given;
   const n = norm(name);
