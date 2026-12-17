@@ -6,7 +6,7 @@
   height: 100vh;
   min-height: 720px;
   overflow: hidden;
-  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   outline: none;
   user-select: none;
   display: flex;
@@ -94,7 +94,7 @@
 .title {
   margin: 0;
   padding: 0 16px;
-  font-family: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  font-family: 'Playfair Display', "Arial Black", system-ui, sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(44px, 8.5vw, 120px);
@@ -291,7 +291,7 @@
 }
 
 .brarCoinRightInner strong {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: 'Playfair Display', sans-serif;
   font-weight: 800;
   font-size: 52px;
   line-height: 0.9;
@@ -300,7 +300,7 @@
 }
 
 .brarCoinRightInner span {
-  font-family: "Manrope", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.22em;

@@ -64,7 +64,7 @@ export default function InteractiveMixer() {
 
       <div style={{ textAlign: 'center', marginBottom: '3rem', position: 'relative', zIndex: 1 }}>
         <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, marginBottom: '0.5rem' }}>The Recipe Mixer</h2>
-        <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '1.2rem', opacity: 0.8, letterSpacing: '0.05em' }}>
+        <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.2rem', opacity: 0.8, letterSpacing: '0.05em' }}>
           Drag a base ingredient into the magic bowl to discover a recipe!
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function InteractiveMixer() {
         
         {/* Ingredients Column */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', flex: 1, minWidth: '250px' }}>
-          <h3 style={{ fontFamily: 'Lato, sans-serif', fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--turmeric)', textAlign: 'center', marginBottom: '1rem' }}>Base Ingredients</h3>
+          <h3 style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--turmeric)', textAlign: 'center', marginBottom: '1rem' }}>Base Ingredients</h3>
           
           {Object.entries(mixingData).map(([key, data]) => (
             <div 
@@ -103,7 +103,7 @@ export default function InteractiveMixer() {
 
         {/* The Magic Bowl */}
         <div style={{ flex: 1.5, display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '300px' }}>
-          <h3 style={{ fontFamily: 'Lato, sans-serif', fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--terracotta)', textAlign: 'center', marginBottom: '1rem' }}>The Magic Bowl</h3>
+          <h3 style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--terracotta)', textAlign: 'center', marginBottom: '1rem' }}>The Magic Bowl</h3>
           
           <div 
             ref={bowlRef}
@@ -130,20 +130,20 @@ export default function InteractiveMixer() {
             ) : (
               <div style={{ textAlign: 'center', opacity: isOver ? 1 : 0.5, transition: 'opacity 0.2s' }}>
                 <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🥣</div>
-                <div style={{ fontFamily: 'Lato, sans-serif', fontSize: '1rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Drop Here</div>
+                <div style={{ fontFamily: 'Inter, sans-serif', fontSize: '1rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Drop Here</div>
               </div>
             )}
           </div>
 
           {result && (
             <div style={{ marginTop: '2rem', textAlign: 'center', animation: 'fadeInUp 0.5s forwards' }}>
-              <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '1.1rem', maxWidth: '300px', marginBottom: '1.5rem', opacity: 0.9 }}>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.1rem', maxWidth: '300px', marginBottom: '1.5rem', opacity: 0.9 }}>
                 {result.desc}
               </p>
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
                 <a href={`#recipe-${result.match}`} style={{
                   padding: '0.8rem 2rem', background: '#fff', color: result.color,
-                  borderRadius: '50px', textDecoration: 'none', fontFamily: 'Lato, sans-serif',
+                  borderRadius: '50px', textDecoration: 'none', fontFamily: 'Inter, sans-serif',
                   fontWeight: 900, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.1em',
                   boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
                 }}>See Full Recipe</a>

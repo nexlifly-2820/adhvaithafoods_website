@@ -83,7 +83,6 @@ export default function AdhvaithaPromise() {
   return (
     <section id="adhvaitha-promise" className="adhvaitha-promise-section">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Oswald:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
         .adhvaitha-promise-section {
           background-color: #F8EFE8; /* Soft warm cream matching signature section and page tone */
@@ -101,7 +100,7 @@ export default function AdhvaithaPromise() {
           border: 4px solid #144E26;
           box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.15) inset, 0 20px 48px rgba(18, 64, 32, 0.16);
           overflow: hidden;
-          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          font-family: 'Inter', system-ui, sans-serif;
           position: relative;
         }
 
@@ -149,7 +148,7 @@ export default function AdhvaithaPromise() {
 
         .promise-portrait-caption {
           margin-top: 1.25rem;
-          font-family: 'Oswald', 'Bebas Neue', 'Arial Black', sans-serif;
+          font-family: 'Playfair Display', 'Arial Black', sans-serif;
           font-size: 1.2rem;
           letter-spacing: 0.05em;
           display: flex;
@@ -188,7 +187,7 @@ export default function AdhvaithaPromise() {
         }
 
         .promise-title-group h2 {
-          font-family: 'Oswald', 'Bebas Neue', 'Arial Black', sans-serif;
+          font-family: 'Playfair Display', 'Arial Black', sans-serif;
           font-size: clamp(2.8rem, 4.8vw, 4.5rem);
           font-weight: 700;
           line-height: 1.02;
@@ -200,7 +199,7 @@ export default function AdhvaithaPromise() {
 
         .promise-title-group .promise-script-sub {
           display: block;
-          font-family: 'Caveat', cursive;
+          font-family: 'Playfair Display', cursive;
           font-size: clamp(2.2rem, 3.8vw, 3.4rem);
           font-weight: 700;
           line-height: 1.1;
@@ -274,7 +273,7 @@ export default function AdhvaithaPromise() {
         }
 
         .promise-social-headline {
-          font-family: 'Oswald', 'Bebas Neue', sans-serif;
+          font-family: 'Playfair Display', sans-serif;
           font-size: clamp(1.8rem, 3.4vw, 3rem);
           font-weight: 700;
           text-align: center;
@@ -313,7 +312,7 @@ export default function AdhvaithaPromise() {
         }
 
         .promise-stamp-title {
-          font-family: 'Bebas Neue', 'Oswald', 'Arial Black', sans-serif;
+          font-family: 'Playfair Display', 'Arial Black', sans-serif;
           font-size: clamp(3.2rem, 5vw, 4.6rem);
           font-weight: 900;
           line-height: 0.95;
@@ -324,7 +323,7 @@ export default function AdhvaithaPromise() {
         }
 
         .promise-stamp-sub {
-          font-family: 'Oswald', 'Bebas Neue', sans-serif;
+          font-family: 'Playfair Display', sans-serif;
           font-size: clamp(2rem, 3.4vw, 3rem);
           font-weight: 700;
           line-height: 1.05;

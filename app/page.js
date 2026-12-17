@@ -600,7 +600,7 @@ function StampSignatureCard({ item, index }) {
       {/* Title */}
       <h3
         style={{
-          fontFamily: '"Montserrat", "Arial Black", sans-serif',
+          fontFamily: 'Inter, "Arial Black", sans-serif',
           fontSize: '1.9rem',
           fontWeight: 900,
           color: '#FFFFFF',
@@ -647,7 +647,7 @@ function StampSignatureCard({ item, index }) {
           <span
             key={tIdx}
             style={{
-              fontFamily: '"Montserrat", sans-serif',
+              fontFamily: 'Inter, sans-serif',
               fontSize: '0.68rem',
               fontWeight: 800,
               letterSpacing: '0.08em',
@@ -1481,7 +1481,6 @@ export default function HomePage() {
           overflow: 'hidden'
         }}>
           <style>{`
-            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
             .cauldron-mission-card {
               max-width: 1360px;
@@ -1501,11 +1500,11 @@ export default function HomePage() {
               display: flex;
               flex-direction: column;
               justify-content: center;
-              font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+              font-family: 'Inter', system-ui, sans-serif;
             }
 
             .cauldron-mission-title {
-              font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+              font-family: 'Inter', system-ui, sans-serif;
               font-size: clamp(3.2rem, 5.2vw, 5rem);
               font-weight: 900;
               line-height: 0.92;

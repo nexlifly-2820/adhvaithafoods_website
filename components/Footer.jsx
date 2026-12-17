@@ -154,7 +154,6 @@ export default function Footer() {
   return (
     <footer className="sp-footer" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
         .sp-footer,
         .sp-footer h1,
@@ -166,7 +165,7 @@ export default function Footer() {
         .sp-footer span,
         .sp-footer input,
         .sp-footer button {
-          font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
         }
 
         .sp-footer {

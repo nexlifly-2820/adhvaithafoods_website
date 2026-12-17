@@ -117,7 +117,7 @@ const RightJarDoodle = () => (
           y="166"
           textAnchor="middle"
           fill="#1E6B3E"
-          fontFamily="'Bebas Neue', sans-serif"
+          fontFamily="'Playfair Display', serif"
           fontSize="34"
           letterSpacing="0.08em"
           transform="rotate(-5 120 166)"
@@ -131,7 +131,7 @@ const RightJarDoodle = () => (
           y="200"
           textAnchor="middle"
           fill="#1E6B3E"
-          fontFamily="'Caveat', cursive"
+          fontFamily="'Playfair Display', serif" fontStyle="italic"
           fontSize="16"
           fontWeight="bold"
         >
@@ -205,15 +205,14 @@ export default function ContactPage() {
       <Navbar />
 
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap');
 
         :root {
           --c-yellow: #F6DA77;
           --c-black: #141414;
           --c-green: #1E6B3E;
           --c-green-dark: #165631;
-          --font-head: 'Bebas Neue', 'Oswald', sans-serif;
-          --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+          --font-head: 'Playfair Display', sans-serif;
+          --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .contact-page-root {

@@ -144,7 +144,7 @@ export default function OurStoryPage() {
               <h2 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, color: '#1C4B36', textTransform: 'uppercase', lineHeight: 1 }}>
                 AMBHUJAKSHI
               </h2>
-              <p style={{ fontFamily: 'var(--font-yellowtail), "Dancing Script", cursive', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', color: '#DA291C', margin: '0.4rem 0 0', lineHeight: 1.2 }}>
+              <p style={{ fontFamily: 'var(--font-yellowtail), Playfair Display, cursive', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', color: '#DA291C', margin: '0.4rem 0 0', lineHeight: 1.2 }}>
                 means lotus-eyed
               </p>
               <p className="story-desc" style={{ maxWidth: '600px', marginLeft: 'auto', marginTop: '1.5rem', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, color: '#333' }}>

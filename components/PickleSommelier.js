@@ -87,7 +87,7 @@ export default function PickleSommelier() {
           <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, marginBottom: '0.5rem', textShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>
             The Taste Finder
           </h2>
-          <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '1.1rem', opacity: 0.9, letterSpacing: '0.05em' }}>
+          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.1rem', opacity: 0.9, letterSpacing: '0.05em' }}>
             Adjust the sliders to find your perfect match.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function PickleSommelier() {
         }}>
           {/* Spiciness Slider */}
           <div style={{ flex: 1 }}>
-            <label style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Lato, sans-serif', fontWeight: 900, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem' }}>
+            <label style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem' }}>
               <span>Spiciness</span>
               <span>{spice}/10</span>
             </label>
@@ -113,7 +113,7 @@ export default function PickleSommelier() {
 
           {/* Tanginess Slider */}
           <div style={{ flex: 1 }}>
-            <label style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Lato, sans-serif', fontWeight: 900, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem' }}>
+            <label style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem' }}>
               <span>Tanginess</span>
               <span>{tang}/10</span>
             </label>
@@ -150,7 +150,7 @@ export default function PickleSommelier() {
 
           <div>
             <span style={{ 
-              fontFamily: 'Lato, sans-serif', fontSize: '0.75rem', fontWeight: 900, 
+              fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', fontWeight: 900, 
               letterSpacing: '0.2em', textTransform: 'uppercase', 
               background: 'rgba(0,0,0,0.2)', padding: '0.4rem 0.8rem', borderRadius: '4px',
               display: 'inline-block', marginBottom: '1rem'
@@ -163,13 +163,13 @@ export default function PickleSommelier() {
             }}>
               {activePickle.name}
             </h3>
-            <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '1.2rem', opacity: 0.9, marginBottom: '2rem', maxWidth: '400px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.2rem', opacity: 0.9, marginBottom: '2rem', maxWidth: '400px', lineHeight: 1.6 }}>
               {activePickle.desc}
             </p>
             <Link href="/products" style={{ 
               display: 'inline-block', padding: '1rem 2.5rem', 
               background: '#fff', color: activePickle.color, 
-              fontFamily: 'Lato, sans-serif', fontSize: '1rem', fontWeight: 900, 
+              fontFamily: 'Inter, sans-serif', fontSize: '1rem', fontWeight: 900, 
               textTransform: 'uppercase', letterSpacing: '0.1em', borderRadius: '50px',
               textDecoration: 'none', transition: 'transform 0.3s ease',
               boxShadow: '0 10px 20px rgba(0,0,0,0.1)'

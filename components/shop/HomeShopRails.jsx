@@ -494,7 +494,7 @@ const CSS = `
 .hsr-wrap{max-width:1400px;margin:0 auto;padding:10px clamp(14px,3vw,32px) 0}
 .hsr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .hsr-eyebrow{color:#c4603a;font-weight:900;letter-spacing:.2em;font-size:12px}
-.hsr-head h2{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(24px,2.6vw,36px);line-height:1;margin:4px 0 4px;color:#3b1408;text-transform:uppercase;letter-spacing:.01em}
+.hsr-head h2{font-family:'Playfair Display',system-ui,sans-serif;font-size:clamp(24px,2.6vw,36px);line-height:1;margin:4px 0 4px;color:#3b1408;text-transform:uppercase;letter-spacing:.01em}
 .hsr-head p{margin:0;color:#7a4a35;font-size:14px}
 .hsr-all{font-weight:800;color:#8b2a1c;text-decoration:none;border:2px solid #8b2a1c;border-radius:999px;padding:6px 16px;font-size:14px;white-space:nowrap;transition:.2s}
 .hsr-all:hover{background:#8b2a1c;color:#fff}
@@ -508,7 +508,7 @@ const CSS = `
 @keyframes hsrIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hsr-chead{position:relative;padding:10px 16px 10px;overflow:hidden;min-height:64px;display:flex;flex-direction:column;justify-content:flex-end}
 .hsr-glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
-.hsr-chead h3{color:inherit;margin:6px 0 0;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(20px,1.7vw,25px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
+.hsr-chead h3{color:inherit;margin:6px 0 0;font-family:'Playfair Display',system-ui,sans-serif;font-size:clamp(20px,1.7vw,25px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;position:relative}
 .hsr-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;position:relative}
 .hsr-tabs{display:flex;gap:6px;padding:10px 14px 2px;overflow-x:auto;scrollbar-width:none}
 .hsr-tabs::-webkit-scrollbar{display:none}
@@ -552,12 +552,12 @@ const CSS = `
 .hsr-feature:hover>img,.hsr-feature:hover>video{transform:scale(1.04)}
 .hsr-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,10,4,.78) 100%)}
 .hsr-ftext{position:relative;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.hsr-ftext b{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-size:clamp(18px,1.5vw,24px);line-height:1;text-transform:uppercase}
+.hsr-ftext b{font-family:'Playfair Display',system-ui,sans-serif;font-size:clamp(18px,1.5vw,24px);line-height:1;text-transform:uppercase}
 .hsr-cta{align-self:flex-start;background:#F5A623;color:#3b1408;font-weight:900;padding:7px 14px;border-radius:999px;font-size:13px}
 .hsr-film{position:absolute;inset:0;overflow:hidden;transition:background .9s ease;display:block}
 .hsr-fshape{position:absolute;left:50%;top:44%;width:120%;max-width:520px;transform:translate(-50%,-50%);animation:hsrSpin 26s linear infinite}
 @keyframes hsrSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.hsr-ftitle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Oswald','Bebas Neue',system-ui,sans-serif;font-weight:700;color:#fff8ed;font-size:clamp(18px,1.6vw,26px);line-height:1;letter-spacing:.01em;animation:hsrTitle .8s cubic-bezier(.2,.8,.2,1) both;padding:0 14px}
+.hsr-ftitle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Playfair Display',system-ui,sans-serif;font-weight:700;color:#fff8ed;font-size:clamp(18px,1.6vw,26px);line-height:1;letter-spacing:.01em;animation:hsrTitle .8s cubic-bezier(.2,.8,.2,1) both;padding:0 14px}
 @keyframes hsrTitle{from{opacity:0;transform:translateY(-18px) scale(.94)}to{opacity:1;transform:none}}
 .hsr-fjar{position:absolute;left:50%;top:46%;right:auto;bottom:auto;width:56%;height:auto;max-height:46%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));animation:hsrJar 3.2s ease both}
 @keyframes hsrJar{0%{opacity:0;transform:translate(-50%,-30%) scale(.7) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(2deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(0)}55%{transform:translate(-50%,-53%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
@@ -568,7 +568,7 @@ const CSS = `
 .hsr-fdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s}.hsr-fdots i.on{width:22px;background:#fff}
 .hsr-feature:hover .hsr-fjar{transform:translate(-50%,-50%)}
 .hss{margin-top:clamp(40px,6vw,72px)}
-.hss-title{display:flex;justify-content:center;align-items:center;gap:14px;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);color:#2b1308;margin:0 0 18px;padding:0 16px;text-align:center}
+.hss-title{display:flex;justify-content:center;align-items:center;gap:14px;font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);color:#2b1308;margin:0 0 18px;padding:0 16px;text-align:center}
 .hss-title span{font-size:.8em}
 .hss-tabbar{background:linear-gradient(180deg,#fdebc8,#fbe2b4);border-top:1px solid #f0d29c;border-bottom:1px solid #f0d29c}
 .hss-tabs{max-width:1400px;margin:0 auto;display:flex;gap:10px;overflow-x:auto;padding:12px clamp(14px,3vw,32px);scrollbar-width:none}
@@ -585,7 +585,7 @@ const CSS = `
 .hss-pic img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(80,40,10,.25));transition:transform .4s}
 .hss-card:hover .hss-pic img{transform:scale(1.06) translateY(-4px)}
 .hss-off{position:absolute;left:6%;top:6%;background:#c62828;color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(198,40,40,.3)}
-.hss-name{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:21px;color:#1c0d05;text-decoration:none;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.hss-name{font-family:'Playfair Display',serif;font-weight:800;font-size:21px;color:#1c0d05;text-decoration:none;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
 .hss-name:hover{color:var(--pc)}
 .hss-feats{list-style:none;margin:6px 0 0;padding:0;font-size:13px;color:#5d4537}
 .hss-feats li::before{content:'✓ ';color:#2f7a52;font-weight:900}

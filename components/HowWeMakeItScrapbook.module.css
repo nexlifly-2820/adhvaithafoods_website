@@ -16,9 +16,9 @@
 }
 
 /* ===== shared type ===== */
-.cond { font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .84; letter-spacing: 0; }
-.script { font-family: "Caveat", cursive; font-weight: 700; color: var(--red); }
-.te { font-family: "Noto Sans Telugu", sans-serif; font-weight: 800; color: var(--red); line-height: 1.05; text-shadow: 3px 3px 0 rgba(181,18,27,.16); }
+.cond { font-family: 'Playfair Display', "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .84; letter-spacing: 0; }
+.script { font-family: 'Playfair Display', cursive; font-weight: 700; color: var(--red); }
+.te { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--red); line-height: 1.05; text-shadow: 3px 3px 0 rgba(181,18,27,.16); }
 .small { font-size: 12.5px; line-height: 1.55; max-width: 380px; }
 .redText { color: var(--red); }
 

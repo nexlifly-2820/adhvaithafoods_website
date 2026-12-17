@@ -1,14 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Lilita_One, Manrope } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import RecipeCard from '@/components/shop/RecipeCard';
 import { getRecipe, getRecipes } from '@/components/shop/recipesData';
 import '../recipes.css';
 
-const lilita = Lilita_One({ weight: '400', subsets: ['latin'], variable: '--font-lilita' });
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' });
 
 export const revalidate = 60;
 
@@ -48,7 +45,7 @@ export default async function RecipePage({ params }) {
   };
 
   return (
-    <div className={`rx ${lilita.variable} ${manrope.variable}`}>
+    <div className="rx">
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="rx-wrap">

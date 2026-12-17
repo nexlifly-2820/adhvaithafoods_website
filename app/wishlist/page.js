@@ -48,14 +48,14 @@ export default function WishlistPage() {
         ${productGridCss}
         .wl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2.4rem;padding-bottom:1.2rem;border-bottom:2px solid rgba(139,42,28,.12)}
         .wl-kick{font:800 .72rem "Inter",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c4603a}
-        .wl-head h1{font-family:'Oswald','Bebas Neue',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);line-height:1;margin:.3rem 0 .4rem;color:#3b1408;display:flex;align-items:center;gap:.8rem}
+        .wl-head h1{font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);line-height:1;margin:.3rem 0 .4rem;color:#3b1408;display:flex;align-items:center;gap:.8rem}
         .wl-head h1 em{font-style:normal;font:800 .85rem "Inter",system-ui,sans-serif;text-transform:none;color:#8b2a1c;background:#f8e6cf;padding:.35rem .75rem;border-radius:999px}
         .wl-head p{margin:0;font:500 .9rem "Inter",system-ui,sans-serif;color:#7a6457}
         .wl-more{font:800 .95rem "Inter",system-ui,sans-serif;color:#8b2a1c;text-decoration:none;border:2px solid #8b2a1c;border-radius:999px;padding:.55rem 1.2rem}
         .wl-more:hover{background:#8b2a1c;color:#fff}
         .wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:3rem}
         .wl-empty{text-align:center;background:#fffdf8;border:1px solid #efdfcb;border-radius:24px;padding:3rem 1.5rem}
-        .wl-empty h2{font-family:'Oswald',system-ui,sans-serif;text-transform:uppercase;font-size:1.8rem;color:#3b1408;margin:.4rem 0}
+        .wl-empty h2{font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:1.8rem;color:#3b1408;margin:.4rem 0}
         .wl-empty p{color:#7a6457;margin:0 0 1.4rem}
         .wl-btn{display:inline-block;background:#8b2a1c;color:#fff;text-decoration:none;font-weight:800;padding:.9rem 1.6rem;border-radius:14px}
         @media (max-width:640px){.wl-grid{grid-template-columns:1fr 1fr;gap:1rem}}

@@ -271,10 +271,9 @@ export default function CartPage() {
       </div>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
         .kc{font-family:${sans};color:#1c0d05;padding-top:.4rem}
         .kc-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.3rem}
-        .kc-head h1{margin:0;font-family:'Archivo Black','Oswald',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:.9;letter-spacing:-.03em;color:#1c0d05}
+        .kc-head h1{margin:0;font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:.9;letter-spacing:-.03em;color:#1c0d05}
         .kc-count{background:#1c0d05;color:#fff;font-weight:800;font-size:.75rem;padding:.3rem .65rem;border-radius:999px}
         .kc-steps{margin:0 0 0 auto;display:flex;gap:.4rem;list-style:none;padding:0;font-size:.76rem;font-weight:700;color:#a48b7c}
         .kc-steps li{display:flex;align-items:center;gap:.45rem}
@@ -293,7 +292,7 @@ export default function CartPage() {
         .kc-line:hover .kc-pic img{transform:scale(1.06) rotate(-3deg)}
         .kc-body{padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
         .kc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-        .kc-top h3{margin:0;font-family:'Archivo Black','Oswald',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(.95rem,1.3vw,1.12rem);line-height:1.05;letter-spacing:-.01em}
+        .kc-top h3{margin:0;font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(.95rem,1.3vw,1.12rem);line-height:1.05;letter-spacing:-.01em}
         .kc-x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:#f4ece3;color:#7a6457;cursor:pointer;font-size:.8rem;transition:background .2s,color .2s}
         .kc-x:hover{background:#1c0d05;color:#fff}
         .kc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -305,7 +304,7 @@ export default function CartPage() {
         .kc-qty button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .15s}
         .kc-qty button:hover:not(:disabled){background:rgba(255,255,255,.15)}.kc-qty button:disabled{opacity:.3}
         .kc-qty span{min-width:24px;font-size:.9rem;text-align:center;color:#fff;font-weight:800}
-        .kc-amt{display:flex;align-items:baseline;gap:.55rem}.kc-amt s{color:#a8968a;font-size:.8rem}.kc-amt b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.08rem;letter-spacing:-.02em}
+        .kc-amt{display:flex;align-items:baseline;gap:.55rem}.kc-amt s{color:#a8968a;font-size:.8rem}.kc-amt b{font-family:'Playfair Display',system-ui,sans-serif;font-size:1.08rem;letter-spacing:-.02em}
         .kc-more{display:block;text-align:center;border:2px dashed #d8c4ac;border-radius:16px;padding:.7rem;font-size:.9rem;color:#3b1408;font-weight:800;text-decoration:none;transition:background .2s,border-color .2s}
         .kc-more:hover{background:#fff;border-color:#1c0d05}
 
@@ -335,7 +334,7 @@ export default function CartPage() {
         .kc-freetag{font-style:normal;color:#7fd99a;font-weight:900;letter-spacing:.06em}
         .kc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:.6rem;padding-top:.75rem;border-top:1.5px dashed rgba(255,255,255,.25)}
         .kc-total span{font-size:.8rem;color:rgba(255,255,255,.75);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
-        .kc-total b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.65rem;letter-spacing:-.03em}
+        .kc-total b{font-family:'Playfair Display',system-ui,sans-serif;font-size:1.65rem;letter-spacing:-.03em}
         .kc-saved{margin-top:.5rem;display:inline-block;background:rgba(127,217,154,.14);color:#9be8b2;font-size:.76rem;font-weight:700;padding:.35rem .7rem;border-radius:999px}
         .kc-go{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;background:#F5C451;color:#1c0d05;border:0;border-radius:16px;padding:1rem 1.5rem;font-weight:900;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
         .kc-go span{width:26px;height:26px;border-radius:8px;background:#1c0d05;color:#fff;display:grid;place-items:center;font-size:1.1rem;line-height:1}
@@ -344,7 +343,7 @@ export default function CartPage() {
         .kc-go.full{width:100%;margin-top:.9rem;justify-content:space-between;height:50px;font-size:.95rem}
         .kc-secure{text-align:center;margin-top:.8rem;font-size:.76rem;color:rgba(255,255,255,.55)}
         .kc-coupons{background:#fff;border-radius:24px;padding:1.2rem;box-shadow:0 18px 40px -32px rgba(28,13,5,.45)}
-        .kc-ch{display:flex;align-items:center;justify-content:space-between;font-family:'Archivo Black',system-ui,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.8rem}
+        .kc-ch{display:flex;align-items:center;justify-content:space-between;font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.8rem}
         .kc-spin{width:16px;height:16px;border-radius:50%;border:2px solid #e6d3bf;border-top-color:#1c0d05;animation:kcSpin .7s linear infinite}
         @keyframes kcSpin{to{transform:rotate(360deg)}}
         .kc-code{display:flex;background:#f4ece3;border-radius:14px;padding:4px}
@@ -406,7 +405,7 @@ export default function CartPage() {
         .kc-hint{font-size:.78rem;color:#8a6a5a;margin-top:.6rem}
         .kc-empty{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:2rem;align-items:center;background:#fff;border-radius:28px;padding:1.5rem}
         .kc-empty img{width:100%;border-radius:20px}
-        .kc-empty h2{font-family:'Archivo Black',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.03em;margin:0 0 .5rem}
+        .kc-empty h2{font-family:'Playfair Display',system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.03em;margin:0 0 .5rem}
         .kc-empty p{color:#7a6457;margin:0 0 1.3rem}
         .kc-mbar{display:none}
         @media (max-width:980px){
@@ -414,7 +413,7 @@ export default function CartPage() {
           .kc-steps{display:none}
           .kc{padding-bottom:90px}
           .kc-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:linear-gradient(90deg,#6d1424,#45091a);color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:1rem}
-          .kc-mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}.kc-mbar b{font-family:'Archivo Black',system-ui,sans-serif;font-size:1.4rem}
+          .kc-mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}.kc-mbar b{font-family:'Playfair Display',system-ui,sans-serif;font-size:1.4rem}
         }
         @media (max-width:600px){
           .kc-line{grid-template-columns:104px 1fr}.kc-pic{min-height:120px}

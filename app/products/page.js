@@ -350,7 +350,7 @@ function FilterSidebar({
             style={{
               border: 'none',
               background: 'transparent',
-              fontFamily: "'Outfit', -apple-system, sans-serif",
+              fontFamily: "'Inter', -apple-system, sans-serif",
               fontSize: '1.15rem',
               fontWeight: 700,
               color: '#141414',
@@ -388,7 +388,7 @@ function FilterSidebar({
           <h3
             style={{
               margin: 0,
-              fontFamily: "'Outfit', -apple-system, sans-serif",
+              fontFamily: "'Inter', -apple-system, sans-serif",
               fontSize: '1.15rem',
               fontWeight: 800,
               color: '#141414',
@@ -453,7 +453,7 @@ function FilterSidebar({
                 </div>
                 <span
                   style={{
-                    fontFamily: "'Outfit', -apple-system, sans-serif",
+                    fontFamily: "'Inter', -apple-system, sans-serif",
                     fontSize: '1.15rem',
                     fontWeight: 700,
                     color: '#141414',
@@ -477,7 +477,7 @@ function FilterSidebar({
             style={{
               background: '#141414',
               color: '#FFFFFF',
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'Inter', sans-serif",
               fontWeight: 700,
               fontSize: '0.95rem',
               borderRadius: '8px',
@@ -495,7 +495,7 @@ function FilterSidebar({
             style={{
               background: '#FFFFFF',
               color: '#141414',
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'Inter', sans-serif",
               fontWeight: 700,
               fontSize: '0.95rem',
               borderRadius: '8px',
@@ -532,7 +532,7 @@ function EmptyState({ onClearFilters }) {
       <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2.5rem', fontWeight: 900, color: 'var(--rich-brown)', marginBottom: '1rem' }}>
         No foods found under this category
       </h3>
-      <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '1.15rem', color: 'var(--aged-wood)', marginBottom: '2.5rem' }}>
+      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.15rem', color: 'var(--aged-wood)', marginBottom: '2.5rem' }}>
         Our pantry doesn't have any foods under this category right now.
       </p>
       <button
@@ -541,7 +541,7 @@ function EmptyState({ onClearFilters }) {
           background: 'transparent',
           border: '2px solid var(--forest-green)',
           color: 'var(--forest-green)',
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Inter, sans-serif',
           fontSize: '0.9rem',
           fontWeight: 900,
           letterSpacing: '0.15em',
@@ -686,7 +686,6 @@ function ProductsContent() {
       <main>
         {/* ── FEELING HUNGRY? DISCOVER OUR PRODUCTS Hero matching reference ── */}
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Titan+One&family=Lilita+One&family=Outfit:wght@500;700;800;900&display=swap');
 
           .discover-hero-section {
             background-color: #F5B82A;
@@ -702,7 +701,7 @@ function ProductsContent() {
           }
 
           .discover-eyebrow {
-            font-family: 'Outfit', -apple-system, sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
             font-size: clamp(1rem, 1.35vw, 1.3rem);
             font-weight: 900;
             letter-spacing: 0.08em;
@@ -712,7 +711,7 @@ function ProductsContent() {
           }
 
           .discover-main-title {
-            font-family: 'Titan One', 'Lilita One', cursive, sans-serif;
+            font-family: 'Playfair Display', cursive, sans-serif;
             font-size: clamp(3.6rem, 8vw, 7.6rem);
             line-height: 0.94;
             color: #141414;
@@ -748,7 +747,7 @@ function ProductsContent() {
           .discover-tab-btn {
             border: none;
             background: transparent;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-size: clamp(0.95rem, 1.1vw, 1.12rem);
             font-weight: 600;
             color: #FFFFFF;
@@ -934,13 +933,13 @@ function ProductsContent() {
                 @media (max-width:760px){.shop-ways{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.shop-ways::-webkit-scrollbar{display:none}.shop-way{scroll-snap-align:start}}
                 .shop-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#fff;border:1px solid rgba(139,94,60,.14);border-radius:18px;padding:.7rem .8rem .7rem 1.2rem;margin-bottom:2.4rem;box-shadow:0 10px 24px -20px rgba(61,31,10,.5)}
                 .shop-bar-l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
-                .shop-count{font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;color:#6b5547;margin-right:.4rem}
+                .shop-count{font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;color:#6b5547;margin-right:.4rem}
                 .shop-count b{color:#141414;font-size:1.05rem}
-                .shop-chip{display:inline-flex;align-items:center;gap:6px;border:0;background:#F5EFE0;color:#3b1408;border-radius:999px;padding:.35rem .5rem .35rem .8rem;font:700 .8rem 'Outfit',sans-serif;cursor:pointer}
+                .shop-chip{display:inline-flex;align-items:center;gap:6px;border:0;background:#F5EFE0;color:#3b1408;border-radius:999px;padding:.35rem .5rem .35rem .8rem;font:700 .8rem 'Inter',sans-serif;cursor:pointer}
                 .shop-chip i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#3b1408;color:#fff;display:grid;place-items:center;font-size:.75rem}
                 .shop-sort{display:flex;align-items:center;gap:4px;background:#F5EFE0;border-radius:12px;padding:4px}
-                .shop-sort-l{font:700 .78rem 'Outfit',sans-serif;color:#8a6a5a;letter-spacing:.08em;text-transform:uppercase;padding:0 .6rem 0 .5rem}
-                .shop-sort button{border:0;background:transparent;border-radius:9px;padding:.55rem 1rem;font:700 .88rem 'Outfit',sans-serif;color:#3b1408;cursor:pointer;transition:background .15s,color .15s}
+                .shop-sort-l{font:700 .78rem 'Inter',sans-serif;color:#8a6a5a;letter-spacing:.08em;text-transform:uppercase;padding:0 .6rem 0 .5rem}
+                .shop-sort button{border:0;background:transparent;border-radius:9px;padding:.55rem 1rem;font:700 .88rem 'Inter',sans-serif;color:#3b1408;cursor:pointer;transition:background .15s,color .15s}
                 .shop-sort button.on{background:#141414;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
                 .shop-sort button:not(.on):hover{background:rgba(255,255,255,.7)}
                 @media (max-width:1100px) and (min-width:761px){.shop-way small{display:none}}
@@ -954,7 +953,7 @@ function ProductsContent() {
                 ))}
 
                 {isLoading ? (
-                  <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '4rem', fontFamily: 'Lato, sans-serif', color: 'var(--aged-wood)' }}>
+                  <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '4rem', fontFamily: 'Inter, sans-serif', color: 'var(--aged-wood)' }}>
                     Loading artisanal products...
                   </div>
                 ) : filteredProducts.length === 0 ? (
@@ -977,7 +976,7 @@ function ProductsContent() {
                       color: currentPage === 1 ? 'rgba(139,94,60,0.4)' : '#fff',
                       border: currentPage === 1 ? '1px solid rgba(139,94,60,0.2)' : 'none',
                       borderRadius: '8px',
-                      fontFamily: 'Lato, sans-serif',
+                      fontFamily: 'Inter, sans-serif',
                       fontWeight: 700,
                       cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
                       transition: 'all 0.2s ease'
@@ -986,7 +985,7 @@ function ProductsContent() {
                     Previous
                   </button>
 
-                  <span style={{ fontFamily: 'Lato, sans-serif', fontWeight: 700, color: 'var(--rich-brown)' }}>
+                  <span style={{ fontFamily: 'Inter, sans-serif', fontWeight: 700, color: 'var(--rich-brown)' }}>
                     Page {currentPage} of {totalPages}
                   </span>
 
@@ -1002,7 +1001,7 @@ function ProductsContent() {
                       color: currentPage === totalPages ? 'rgba(139,94,60,0.4)' : '#fff',
                       border: currentPage === totalPages ? '1px solid rgba(139,94,60,0.2)' : 'none',
                       borderRadius: '8px',
-                      fontFamily: 'Lato, sans-serif',
+                      fontFamily: 'Inter, sans-serif',
                       fontWeight: 700,
                       cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
                       transition: 'all 0.2s ease'
@@ -1178,7 +1177,7 @@ function ProductsContent() {
 export default function ProductsPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream)', color: 'var(--rich-brown)', fontFamily: 'Lato, sans-serif' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream)', color: 'var(--rich-brown)', fontFamily: 'Inter, sans-serif' }}>
         Loading our delicious foods...
       </div>
     }>

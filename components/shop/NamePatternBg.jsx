@@ -22,7 +22,7 @@ export default function NamePatternBg({ name = '', color = '#B8321F', active = f
         .npb-rows{position:absolute;inset:-35%;display:flex;flex-direction:column;justify-content:center;gap:2px;transform:rotate(-12deg)}
         .npb-row{display:flex;white-space:nowrap;width:max-content;animation:npbSlide 18s linear infinite;animation-play-state:paused}
         .npb.on .npb-row{animation-play-state:running}
-        .npb-row span{font-family:'Lilita One','Bebas Neue',sans-serif;font-size:34px;line-height:1.05;letter-spacing:.02em;color:rgba(255,255,255,.17);padding-right:.4em}
+        .npb-row span{font-family:'Playfair Display',sans-serif;font-size:34px;line-height:1.05;letter-spacing:.02em;color:rgba(255,255,255,.17);padding-right:.4em}
         @keyframes npbSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @media (prefers-reduced-motion:reduce){.npb-row{animation:none}}
       `}</style>

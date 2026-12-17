@@ -42,7 +42,7 @@ const MegaphoneDoodle = () => (
         y="76"
         textAnchor="middle"
         fill="#FFFFFF"
-        fontFamily="'Caveat', cursive"
+        fontFamily="'Playfair Display', serif" fontStyle="italic"
         fontSize="32"
         fontWeight="bold"
         transform="rotate(-4 115 76)"
@@ -85,7 +85,7 @@ const JarDoodle = () => (
           y="112"
           textAnchor="middle"
           fill="#1E6B3E"
-          fontFamily="'Bebas Neue', sans-serif"
+          fontFamily="'Playfair Display', serif"
           fontSize="18"
           letterSpacing="0.08em"
         >
@@ -97,7 +97,7 @@ const JarDoodle = () => (
           y="136"
           textAnchor="middle"
           fill="#1E6B3E"
-          fontFamily="'Caveat', cursive"
+          fontFamily="'Playfair Display', serif" fontStyle="italic"
           fontSize="15"
           fontWeight="bold"
         >
@@ -147,16 +147,15 @@ export default function AboutPage() {
       <Navbar />
 
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Lobster&family=Archivo+Black&family=Outfit:wght@400;500;600;700;800&display=swap');
 
         :root {
           --sp-yellow: #F6DA77;
           --sp-black: #141414;
           --sp-green: #1E6B3E;
           --sp-card-bg: #FFFFFF;
-          --font-head: 'League Gothic', 'Bebas Neue', 'Oswald', sans-serif;
-          --font-script: 'Lobster', cursive;
-          --font-body: 'Outfit', sans-serif;
+          --font-head: 'Playfair Display', sans-serif;
+          --font-script: 'Playfair Display', cursive;
+          --font-body: 'Inter', sans-serif;
         }
 
         .about-page-root {
@@ -438,7 +437,7 @@ export default function AboutPage() {
 
         .punchline-title {
           font-family: var(--font-head);
-          font-family: 'Archivo Black', var(--font-head);
+          font-family: 'Playfair Display', var(--font-head);
           font-size: clamp(1.6rem, 2.4vw, 2.5rem);
           line-height: 1.22;
           letter-spacing: 0.04em;

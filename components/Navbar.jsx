@@ -238,7 +238,7 @@ export default function Navbar() {
                     style={{
                       display: 'block',
                       padding: '0.8rem 0',
-                      fontFamily: 'Lato, sans-serif',
+                      fontFamily: 'Inter, sans-serif',
                       fontWeight: 900,
                       fontSize: '0.85rem',
                       letterSpacing: '0.1em',
@@ -317,7 +317,6 @@ export default function Navbar() {
       </nav>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap');
 
         .nav-bar {
           display: grid;
@@ -344,7 +343,7 @@ export default function Navbar() {
           display: inline-flex; align-items: center; gap: 10px;
           height: 46px; padding: 0 8px 0 18px;
           border-radius: 12px;
-          font-family: 'Manrope', 'Inter', sans-serif; font-weight: 800; font-size: 0.95rem;
+          font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.95rem;
           text-decoration: none; white-space: nowrap;
           transition: transform .2s ease, background .2s ease, color .2s ease;
         }
@@ -361,7 +360,7 @@ export default function Navbar() {
         .nav-cta-outline:hover { background: rgba(251,243,228,0.08); }
 
         .nav-link {
-          font-family: 'Manrope', 'Inter', sans-serif;
+          font-family: 'Inter', sans-serif;
           font-weight: 800;
           font-size: 1.02rem;
           letter-spacing: -0.01em;
