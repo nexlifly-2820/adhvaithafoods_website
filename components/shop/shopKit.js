@@ -47,6 +47,18 @@ export const CUTOUTS = {
   'pandu-mirapakaya': '/images/cutouts/pandu-mirapakaya.png',
   'tomato-pickle': '/images/cutouts/tomato-pickle.png',
   'uppava': '/images/cutouts/uppava.png',
+  'allam-velluli-karam-podi': '/images/cutouts/allam-velluli-karam-podi.png',
+  'karvepaku-karam-podi': '/images/cutouts/karvepaku-karam-podi.png',
+  'munagaku-karam-podi': '/images/cutouts/munagaku-karam-podi.png',
+  'kura-karam-podi': '/images/cutouts/kura-karam-podi.png',
+  'putnala-karam-podi': '/images/cutouts/putnala-karam-podi.png',
+  'menthi-podi': '/images/cutouts/menthi-podi.png',
+  'sambhar-masala': '/images/cutouts/sambhar-masala.png',
+  'garam-masala': '/images/cutouts/garam-masala.png',
+  'chicken-masala': '/images/cutouts/chicken-masala.png',
+  'mutton-masala': '/images/cutouts/mutton-masala.png',
+  'daniya-powder': '/images/cutouts/daniya-powder.png',
+  'haldi-powder': '/images/cutouts/haldi-powder.png',
 };
 export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
 
