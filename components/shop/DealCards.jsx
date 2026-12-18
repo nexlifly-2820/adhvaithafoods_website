@@ -38,7 +38,7 @@ const DEALS = [
     theme: { card: '#E2EEF6', h1: '#18466B', h2: '#2E73A8', ink: '#F0F8FF', accent: '#1E5A88' } },
 ];
 const ROWS = 4;
-const PROMO_AT = 4; // the full-card animated poster sits before the 5th list card
+const PROMO_AT = 0; // the full-card animated poster is the first card in the row
 const AUTO_MS = 3500;
 // ---------------------------------------------------------------------------------------------
 
@@ -99,20 +99,26 @@ function Scene({ scene }) {
 }
 
 // ---- Full-card animated poster (reference: "Deals you'll love · Grab before gone · Up to 70% off") ----
+// Heavy motion: sunburst spins, bowls spring in one by one, the % counts up and slams in, a gold ribbon draws,
+// confetti and sparks burst, a shine sweeps the text, and the button pulses. 6-second loop.
 function PromoCard({ pct }) {
-  const bowls = ['Bellam Avakaya', 'Sunnunda Laddu', 'Kura Karam Podi', 'Chakinalu'].map(cutoutFor).filter(Boolean);
+  const bowls = ['Bellam Avakaya', 'Sunnunda Laddu', 'Kura Karam Podi', 'Chakinalu', 'Gongura Pickle'].map(cutoutFor).filter(Boolean);
   return (
-    <Link href="/combo-box" className="dc-card dc-promo" aria-label={`Combo Box: up to ${pct}% off`}>
-      <svg className="pr-swoosh" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden>
-        <path d="M-20 300 C 60 180, 140 420, 210 250 S 320 120, 330 190" />
+    <Link href="/combo-box" className="dc-card dc-promo" aria-label={`Combo Box: up to ${pct}% off`} style={{ '--pct': pct }}>
+      <span className="pr-rays" aria-hidden />
+      <span className="pr-ring" aria-hidden />
+      <svg className="pr-swoosh" viewBox="0 0 300 470" preserveAspectRatio="none" aria-hidden>
+        <path className="w1" d="M-30 330 C 50 200, 150 470, 220 290 S 330 150, 340 220" />
+        <path className="w2" d="M-30 140 C 60 60, 120 220, 200 120 S 320 40, 340 90" />
       </svg>
+      {Array.from({ length: 14 }).map((_, i) => <i key={i} className={`pr-cf c${i % 4}`} style={{ '--a': `${i * 26}deg`, '--dl': `${(i % 5) * 0.05}s` }} aria-hidden />)}
       <div className="pr-top"><small>Deals you’ll love</small><b>Grab before they’re gone!</b></div>
       <div className="pr-big" aria-hidden>
         <span className="l1">Up to</span>
-        <span className="l2">{pct}%</span>
+        <span className="l2"><span className="num" />%</span>
         <span className="l3">OFF</span>
       </div>
-      <Zap className="pr-zap z1" size={30} aria-hidden /><Zap className="pr-zap z2" size={22} aria-hidden />
+      <Zap className="pr-zap z1" size={34} aria-hidden /><Zap className="pr-zap z2" size={24} aria-hidden /><Zap className="pr-zap z3" size={18} aria-hidden />
       {bowls.map((src, i) => <img key={src} src={src} alt="" className={`pr-bw p${i}`} />)}
       <span className="pr-cta">Build your Combo Box<ChevronRight size={15} /></span>
     </Link>
@@ -324,24 +330,45 @@ const CSS = `
 
 .dc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* poster card */
-.dc-promo{position:relative;background:radial-gradient(120% 80% at 70% 60%,#7A1E14 0,#4A0E0A 55%,#2E0806 100%);color:#FFF4E6;text-decoration:none;overflow:hidden;min-height:470px;justify-content:flex-start}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.dc-promo{position:relative;background:radial-gradient(120% 85% at 50% 52%,#8E2418 0,#5A120C 50%,#2E0806 100%);color:#FFF4E6;text-decoration:none;overflow:hidden;min-height:470px;justify-content:flex-start;isolation:isolate}
+.pr-rays{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,200,110,.13) 0 9deg,transparent 9deg 22deg);border-radius:50%;animation:prRays 18s linear infinite;z-index:0;-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%)}
+.pr-ring{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;translate:-50% -44%;border-radius:50%;border:3px solid rgba(242,181,68,.7);animation:prRing 6s ease-out infinite;z-index:1}
 .pr-swoosh{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.pr-swoosh path{fill:none;stroke:#E8A820;stroke-width:9;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:prDraw 4.5s ease-in-out infinite;opacity:.9}
-.pr-top{position:relative;z-index:3;text-align:center;padding:26px 16px 0}
-.pr-top small{display:block;font:800 11px 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F2B544}
+.pr-swoosh path{fill:none;stroke-linecap:round;stroke-dasharray:760;stroke-dashoffset:760;animation:prDraw 6s cubic-bezier(.6,0,.2,1) infinite}
+.pr-swoosh .w1{stroke:#F2B544;stroke-width:10}
+.pr-swoosh .w2{stroke:#E8613A;stroke-width:5;animation-delay:.35s;opacity:.85}
+.pr-top{position:relative;z-index:3;text-align:center;padding:26px 16px 0;animation:prTop 6s ease-out infinite}
+.pr-top small{display:block;font:800 11px 'Inter',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#F2B544}
 .pr-top b{display:block;font:800 26px/1.15 'Playfair Display',Georgia,serif;margin-top:6px}
-.pr-big{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin-top:30px;transform:rotate(-6deg);animation:prPop 4.5s cubic-bezier(.3,1.6,.5,1) infinite}
-.pr-big span{font-family:'Inter',sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:2px #2E0806;paint-order:stroke fill;text-shadow:4px 5px 0 #C8452C,8px 10px 0 rgba(0,0,0,.25);line-height:.9}
-.pr-big .l1{font-size:30px}.pr-big .l2{font-size:96px;letter-spacing:-.04em}.pr-big .l3{font-size:58px}
-.pr-zap{position:absolute;z-index:4;color:#F2B544;fill:#F2B544;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:prZap 1.6s ease-in-out infinite}
-.pr-zap.z1{right:12%;top:52%}.pr-zap.z2{left:14%;top:40%;animation-delay:-.8s}
-.pr-bw{position:absolute;z-index:2;width:30%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));animation:prFloat 3.6s ease-in-out infinite}
-.pr-bw.p0{left:-6%;bottom:16%}.pr-bw.p1{right:-6%;bottom:22%;animation-delay:-1s}.pr-bw.p2{left:10%;top:30%;width:20%;animation-delay:-2s}.pr-bw.p3{right:8%;top:30%;width:20%;animation-delay:-2.6s}
-.pr-cta{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#F2B544;color:#3E0D0A;font:800 13px 'Inter',sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
-@keyframes prDraw{0%{stroke-dashoffset:700}40%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-700}}
-@keyframes prPop{0%,100%{transform:rotate(-6deg) scale(1)}8%{transform:rotate(-6deg) scale(1.12)}16%{transform:rotate(-6deg) scale(.97)}24%{transform:rotate(-6deg) scale(1)}}
-@keyframes prZap{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.25) rotate(-12deg);opacity:.75}}
-@keyframes prFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.pr-big{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;margin-top:26px;rotate:-6deg;animation:prSlam 6s cubic-bezier(.2,1.6,.4,1) infinite;overflow:hidden;padding:0 10px}
+.pr-big .l1,.pr-big .l2,.pr-big .l3{font-family:'Inter',sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:2px #2E0806;paint-order:stroke fill;text-shadow:4px 5px 0 #C8452C,8px 10px 0 rgba(0,0,0,.28);line-height:.92}
+.pr-big .l1{font-size:30px}.pr-big .l2{font-size:100px;letter-spacing:-.04em}.pr-big .l3{font-size:60px}
+.pr-big .num{--n:var(--pct);animation:prCount 6s linear infinite;counter-reset:n var(--n)}
+.pr-big .num::after{content:counter(n)}
+.pr-big .l2{animation:prGlow 6s ease-in-out infinite}
+.pr-cf{position:absolute;left:50%;top:48%;width:8px;height:14px;border-radius:2px;z-index:3;opacity:0;animation:prConf 6s cubic-bezier(.15,.7,.3,1) var(--dl) infinite}
+.pr-cf.c0{background:#F2B544}.pr-cf.c1{background:#E8613A}.pr-cf.c2{background:#FFF4E6;width:6px;height:6px;border-radius:50%}.pr-cf.c3{background:#7BC67B;height:10px}
+.pr-zap{position:absolute;z-index:5;color:#F2B544;fill:#F2B544;filter:drop-shadow(0 0 8px rgba(242,181,68,.8));animation:prZap 1.2s steps(2,jump-none) infinite}
+.pr-zap.z1{right:9%;top:50%}.pr-zap.z2{left:10%;top:38%;animation-delay:-.4s}.pr-zap.z3{right:22%;top:30%;animation-delay:-.8s}
+.pr-bw{position:absolute;z-index:2;width:30%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));opacity:0;animation:prBowlIn 6s cubic-bezier(.25,1.7,.45,1) infinite}
+.pr-bw.p0{left:-6%;bottom:15%;animation-delay:.1s}
+.pr-bw.p1{right:-6%;bottom:20%;animation-delay:.25s}
+.pr-bw.p2{left:6%;top:31%;width:21%;animation-delay:.4s}
+.pr-bw.p3{right:4%;top:33%;width:21%;animation-delay:.55s}
+.pr-bw.p4{left:36%;bottom:6%;width:26%;animation-delay:.7s;z-index:1}
+.pr-cta{position:absolute;z-index:6;left:50%;bottom:22px;translate:-50% 0;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#F2B544;color:#3E0D0A;font:800 13px 'Inter',sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 0 rgba(242,181,68,.6);animation:prCta 1.8s ease-out infinite}
+@keyframes prRays{to{rotate:360deg}}
+@keyframes prRing{0%,30%{scale:.2;opacity:0}36%{opacity:1}60%,100%{scale:1.9;opacity:0}}
+@keyframes prDraw{0%,8%{stroke-dashoffset:760}38%,72%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:-760}}
+@keyframes prTop{0%{opacity:0;translate:0 -14px}8%,90%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -14px}}
+@keyframes prSlam{0%,14%{scale:3.2;opacity:0;filter:blur(6px)}22%{scale:.92;opacity:1;filter:blur(0)}26%{scale:1.06}30%,88%{scale:1;opacity:1}28%{translate:-4px 2px}29%{translate:4px -2px}31%{translate:0 0}96%,100%{scale:.6;opacity:0}}
+@keyframes prCount{0%,14%{--n:0}30%,100%{--n:var(--pct)}}
+@keyframes prGlow{0%,40%{filter:drop-shadow(0 0 0 rgba(242,181,68,0))}50%{filter:drop-shadow(0 0 18px rgba(242,181,68,.95))}62%,100%{filter:drop-shadow(0 0 0 rgba(242,181,68,0))}}
+@keyframes prConf{0%,22%{opacity:0;transform:rotate(var(--a)) translateY(0) rotate(0)}26%{opacity:1}55%{opacity:1;transform:rotate(var(--a)) translateY(-170px) rotate(420deg)}70%,100%{opacity:0;transform:rotate(var(--a)) translateY(-200px) rotate(600deg)}}
+@keyframes prZap{0%{opacity:1;scale:1}50%{opacity:.25;scale:1.3}100%{opacity:1;scale:1}}
+@keyframes prBowlIn{0%{opacity:0;translate:0 60px;scale:.4;rotate:-25deg}12%{opacity:1;translate:0 0;scale:1;rotate:0deg}50%{translate:0 -10px;rotate:4deg}82%{opacity:1;translate:0 0;rotate:-3deg}94%,100%{opacity:0;translate:0 50px;scale:.5}}
+@keyframes prCta{0%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 0 rgba(242,181,68,.6)}70%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 16px rgba(242,181,68,0)}100%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 0 rgba(242,181,68,0)}}
 /* offers card */
 .dc-offers{background:#F1E6F6;padding:0 12px 14px}
 .of-head{position:relative;height:150px;overflow:hidden}
@@ -365,5 +392,5 @@ const CSS = `
 .of-tile b svg{color:#8A2A4E;flex:none}
 .of-tile small{font-size:11px;color:#8C6E5C;margin-top:2px}
 .of-tile img{width:68%;margin:auto -6% -12% auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
-@media (prefers-reduced-motion: reduce){.pr-swoosh path,.pr-big,.pr-zap,.pr-bw,.of-a,.of-b,.of-roll span{animation:none}.of-b{opacity:0}.pr-swoosh path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.pr-rays,.pr-ring,.pr-cf,.pr-shine,.pr-top,.pr-cta,.pr-big .num,.pr-swoosh path,.pr-big,.pr-zap,.pr-bw,.of-a,.of-b,.of-roll span{animation:none}.of-b{opacity:0}.pr-swoosh path{stroke-dashoffset:0}.pr-bw{opacity:1}.pr-cf,.pr-ring{display:none}}
 `;
