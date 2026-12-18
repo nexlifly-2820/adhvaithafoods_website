@@ -12,7 +12,7 @@ import { cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
 // ---- Edit the cards here -------------------------------------------------------------------
 // video: put the MP4 at public/videos/deals/<file>. If the file is missing, the animated banner is shown instead.
 const DEALS = [
-  { key: 'pickles', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
+  { key: 'pickles', fx: 'burst', word: 'AVAKAYA', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
     // Motion-graphics scene: the bowl + flying pieces cut from one image; each piece bursts out, floats and returns.
     scene: { dir: '/images/deals/pickles/', aspect: 1.012, layers: [
       { src: 'bowl.webp', x: 0.0509, y: 0.2191, w: 0.8918, dx: 0.003, dy: -0.042, r: 0, base: true },
@@ -26,15 +26,15 @@ const DEALS = [
       { src: 'specksR.webp', x: 0.4968, y: 0.0, w: 0.5032, dx: -0.248, dy: 0.07, r: 0, specks: true },
     ] }, link: '/products?category=Prepared%20Foods#shop',
     theme: { card: '#FCE9E2', h1: '#B5321C', h2: '#E8613A', ink: '#FFF6EE', accent: '#B5321C' } },
-  { key: 'podis', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
+  { key: 'podis', fx: 'puff', word: 'KARAM', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
     theme: { card: '#FDF2D6', h1: '#B27A06', h2: '#E8A820', ink: '#3A2205', accent: '#9A6604' } },
-  { key: 'snacks', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
+  { key: 'snacks', fx: 'drop', word: 'CRUNCH', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
     theme: { card: '#E4F1E3', h1: '#1F5A2E', h2: '#3E8A4C', ink: '#F2FFF0', accent: '#1F6A34' } },
-  { key: 'sweets', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
+  { key: 'sweets', fx: 'sparkle', word: 'MITHAI', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
     theme: { card: '#F5E4EC', h1: '#6B1D3A', h2: '#A8345F', ink: '#FFF2F7', accent: '#8A2A4E' } },
-  { key: 'bestsellers', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
+  { key: 'bestsellers', fx: 'orbit', word: 'AMMA’S', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
     theme: { card: '#FBEBD8', h1: '#5A1A12', h2: '#8E3420', ink: '#FFF4E6', accent: '#7A2E17' } },
-  { key: 'budget', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
+  { key: 'budget', fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
     theme: { card: '#E2EEF6', h1: '#18466B', h2: '#2E73A8', ink: '#F0F8FF', accent: '#1E5A88' } },
 ];
 const ROWS = 4;
@@ -54,25 +54,85 @@ function pickItems(all, d) {
   return list.slice(0, ROWS);
 }
 
-function Banner({ d, items }) {
-  const [videoOk, setVideoOk] = useState(Boolean(d.video));
-  const bowls = items.map((p) => cutoutFor(p.name)).filter(Boolean).slice(0, 3);
-  const off = items.reduce((m, p) => { const v = cheapest(p); return v?.mrp > v.price ? Math.max(m, Math.round((1 - v.price / v.mrp) * 100)) : m; }, 0);
+function Title({ text }) {
+  // Kinetic title: each letter rises in with a stagger, holds with a moving gold shimmer, then slides out.
+  let n = 0;
   return (
-    <div className="dc-ban" style={{ background: `linear-gradient(135deg, ${d.theme.h1}, ${d.theme.h2})`, color: d.theme.ink }}>
-      {videoOk && (
-        <video className="dc-vid" src={d.video} autoPlay muted loop playsInline preload="metadata" aria-hidden onError={() => setVideoOk(false)} />
-      )}
-      {!videoOk && d.scene && <Scene scene={d.scene} />}
-      {!videoOk && !d.scene && (
-        <div className="dc-anim" aria-hidden>
-          <span className="sp s1" /><span className="sp s2" /><span className="sp s3" /><span className="sp s4" />
-          {bowls.map((src, i) => <img key={src} src={src} alt="" className={`bw b${i}`} />)}
-        </div>
-      )}
-      <div className="dc-btx">
-        <b>{d.title}</b>
-        <span className="dc-pill" style={{ color: d.theme.h1 }}>{off ? `Up to ${off}% off` : d.pill}</span>
+    <b className="kt" aria-label={text}>
+      {text.split(' ').map((w, wi) => (
+        <span key={wi} className="kt-w">
+          {Array.from(w).map((ch) => { n += 1; return <span key={n} className="kt-c" style={{ '--i': n }} aria-hidden>{ch}</span>; })}
+        </span>
+      ))}
+    </b>
+  );
+}
+
+function Fx({ fx, bowls }) {
+  const [a, b, c] = bowls;
+  const img = (src, cls) => (src ? <img src={src} alt="" className={cls} /> : null);
+  if (fx === 'puff') {
+    return (
+      <div className="fx fx-puff" aria-hidden>
+        <span className="cl c0" /><span className="cl c1" /><span className="cl c2" />
+        {Array.from({ length: 10 }).map((_, i) => <i key={i} className="dust" style={{ '--x': `${52 + (i * 4.3) % 44}%`, '--dl': `${(i % 5) * 0.5}s` }} />)}
+        {img(b, 'bw q1')}{img(c, 'bw q2')}{img(a, 'bw q0')}
+      </div>
+    );
+  }
+  if (fx === 'drop') {
+    return (
+      <div className="fx fx-drop" aria-hidden>
+        {img(a, 'bw d0')}{img(b, 'bw d1')}{img(c, 'bw d2')}
+        {Array.from({ length: 12 }).map((_, i) => <i key={i} className="crumb" style={{ '--a': `${-170 + i * 14}deg`, '--dl': `${i % 3 * 0.04}s` }} />)}
+      </div>
+    );
+  }
+  if (fx === 'sparkle') {
+    return (
+      <div className="fx fx-sparkle" aria-hidden>
+        <span className="halo" />
+        {Array.from({ length: 9 }).map((_, i) => <i key={i} className="star" style={{ '--x': `${46 + (i * 6.1) % 50}%`, '--y': `${10 + (i * 23) % 80}%`, '--dl': `${(i % 4) * 0.45}s`, '--s': `${0.6 + (i % 3) * 0.3}` }} />)}
+        {img(b, 'bw s1')}{img(c, 'bw s2')}{img(a, 'bw s0')}
+      </div>
+    );
+  }
+  if (fx === 'orbit') {
+    return (
+      <div className="fx fx-orbit" aria-hidden>
+        <span className="plate" />
+        {[a, b, c].map((src, i) => src && <img key={src} src={src} alt="" className="bw ob" style={{ '--o': `${-i * 2.333}s` }} />)}
+        {Array.from({ length: 10 }).map((_, i) => <i key={i} className="petal" style={{ '--x': `${40 + (i * 6.7) % 58}%`, '--dl': `${(i * 0.7) % 7}s`, '--r': `${(i * 47) % 360}deg` }} />)}
+      </div>
+    );
+  }
+  if (fx === 'tag') {
+    return (
+      <div className="fx fx-tag" aria-hidden>
+        <span className="tagw"><span className="tag">₹199<small>&amp; under</small></span></span>
+        {img(a, 'bw t0')}{img(b, 'bw t1')}{img(c, 'bw t2')}
+        {Array.from({ length: 12 }).map((_, i) => <i key={i} className={`cf k${i % 3}`} style={{ '--x': `${44 + (i * 4.7) % 54}%`, '--dl': `${(i % 6) * 0.12}s`, '--r': `${i * 31}deg` }} />)}
+      </div>
+    );
+  }
+  return null;
+}
+
+function Banner({ d, items }) {
+  // Instamart-style header: pastel background, chunky sticker title in the centre, offer ribbon, products on both sides.
+  const bowls = items.map((p) => cutoutFor(p.name)).filter(Boolean);
+  const off = items.reduce((m, p) => { const v = cheapest(p); return v?.mrp > v.price ? Math.max(m, Math.round((1 - v.price / v.mrp) * 100)) : m; }, 0);
+  const words = d.title.split(' ');
+  const half = Math.ceil(words.length / 2);
+  return (
+    <div className="qb" style={{ '--c1': d.theme.h1, '--c2': d.theme.h2, '--bg': d.theme.card }}>
+      <span className="qb-glow" aria-hidden />
+      {Array.from({ length: 6 }).map((_, i) => <i key={i} className="qb-sp" style={{ '--x': `${[14, 82, 24, 74, 50, 90][i]}%`, '--y': `${[18, 14, 78, 72, 10, 48][i]}%`, '--dl': `${i * 0.4}s` }} aria-hidden />)}
+      {bowls[0] && <img src={bowls[0]} alt="" className="qb-bw l" aria-hidden />}
+      {bowls[1] && <img src={bowls[1]} alt="" className="qb-bw r" aria-hidden />}
+      <div className="qb-t">
+        <b className="qb-title"><span>{words.slice(0, half).join(' ')}</span>{words.length > 1 && <span>{words.slice(half).join(' ')}</span>}</b>
+        <span className="qb-rib">{off ? `Up to ${off}% off` : d.pill}</span>
       </div>
     </div>
   );
@@ -258,7 +318,7 @@ const CSS = `
 .dc-ban{position:relative;height:150px;overflow:hidden}
 .dc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dc-btx{position:absolute;left:14px;top:14px;right:48%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.dc-btx b{font:800 23px/1.05 'Playfair Display',Georgia,serif;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+
 .dc-pill{background:#FFF8EE;font:800 10px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.15)}
 .dc-anim{position:absolute;inset:0}
 .dc-anim .bw{position:absolute;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));will-change:transform}
@@ -287,7 +347,7 @@ const CSS = `
 @media (max-width:700px){
 .dc-wrap{padding:0 12px}
 .dc-card{flex:0 0 84%}
-.dc-ban{height:140px}.dc-btx b{font-size:20px}
+.dc-ban{height:140px}.kt{font-size:24px}.dc-word span{font-size:80px}
 }
 @media (prefers-reduced-motion: reduce){.dc-anim .bw,.dc-anim .sp{animation:none}}
 
@@ -393,4 +453,93 @@ const CSS = `
 .of-tile small{font-size:11px;color:#8C6E5C;margin-top:2px}
 .of-tile img{width:68%;margin:auto -6% -12% auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
 @media (prefers-reduced-motion: reduce){.pr-rays,.pr-ring,.pr-cf,.pr-shine,.pr-top,.pr-cta,.pr-big .num,.pr-swoosh path,.pr-big,.pr-zap,.pr-bw,.of-a,.of-b,.of-roll span{animation:none}.of-b{opacity:0}.pr-swoosh path{stroke-dashoffset:0}.pr-bw{opacity:1}.pr-cf,.pr-ring{display:none}}
+
+/* ===== Banner motion graphics (7s loops) ===== */
+.dc-ban{isolation:isolate}
+.dc-word{position:absolute;left:0;top:50%;translate:0 -50%;display:flex;white-space:nowrap;z-index:0;pointer-events:none;animation:dcMarq 14s linear infinite}
+.dc-word span{font:900 92px/1 'Playfair Display',Georgia,serif;color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.16);padding-right:.3em;font-style:italic}
+@keyframes dcMarq{to{transform:translateX(-50%)}}
+.dc-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 70% 50%,rgba(255,240,200,.55),transparent 60%);opacity:0;animation:dcFlash 7s ease-out infinite}
+@keyframes dcFlash{0%,14%{opacity:0}17%{opacity:1}30%,100%{opacity:0}}
+.dc-btx{z-index:6}
+.kt{display:flex;flex-wrap:wrap;column-gap:.28em;font:900 27px/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.01em;text-shadow:0 3px 12px rgba(0,0,0,.28)}
+.kt-w{display:inline-flex;overflow:hidden;padding-bottom:.08em}
+.kt-c{display:inline-block;background:linear-gradient(100deg,currentColor 0 40%,#FFE2A0 50%,currentColor 60% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ktIn 7s cubic-bezier(.2,1.4,.4,1) infinite,ktShine 7s ease-in-out infinite;animation-delay:calc(var(--i) * 40ms),0s}
+@keyframes ktIn{0%{transform:translateY(110%) rotate(8deg);opacity:0}10%,86%{transform:translateY(0) rotate(0);opacity:1}94%,100%{transform:translateY(-110%);opacity:0}}
+@keyframes ktShine{0%,30%{background-position:100% 0}55%,100%{background-position:0 0}}
+.dc-pill{animation:pillPop 7s cubic-bezier(.3,1.8,.5,1) infinite}
+@keyframes pillPop{0%,12%{scale:0;rotate:-12deg}20%{scale:1.15;rotate:3deg}25%,86%{scale:1;rotate:0deg}92%,100%{scale:0}}
+.fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fx .bw{position:absolute;filter:drop-shadow(0 10px 12px rgba(0,0,0,.38));will-change:transform}
+/* podi: colour clouds puff from each bowl in turn */
+.fx-puff .q0{width:46%;right:2%;bottom:-22%;z-index:3;animation:qJump 7s ease-in-out infinite}
+.fx-puff .q1{width:28%;right:42%;top:-6%;animation:qJump 7s ease-in-out -2.3s infinite}
+.fx-puff .q2{width:28%;right:12%;top:-14%;animation:qJump 7s ease-in-out -4.6s infinite}
+.fx-puff .cl{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(14px);opacity:0;mix-blend-mode:screen;animation:qPuff 7s ease-out infinite}
+.fx-puff .c0{right:-6%;bottom:-20%;background:radial-gradient(circle,#FF6A2B,transparent 65%)}
+.fx-puff .c1{right:32%;top:-30%;background:radial-gradient(circle,#FFB23A,transparent 65%);animation-delay:2.3s}
+.fx-puff .c2{right:2%;top:-34%;background:radial-gradient(circle,#9BC24A,transparent 65%);animation-delay:4.6s}
+.fx-puff .dust{position:absolute;left:var(--x);bottom:-6px;width:5px;height:5px;border-radius:50%;background:#FFD27A;opacity:0;animation:qDust 3.5s ease-out var(--dl) infinite}
+@keyframes qJump{0%,100%{translate:0 0}6%{translate:0 -10%;rotate:-4deg}12%{translate:0 0;rotate:0deg;scale:1.04 .96}16%{scale:1}}
+@keyframes qPuff{0%{opacity:0;scale:.2}8%{opacity:.95}30%{opacity:0;scale:1.6}100%{opacity:0}}
+@keyframes qDust{0%{opacity:0;translate:0 0}20%{opacity:1}100%{opacity:0;translate:-20px -150px}}
+/* snacks: bowls drop in and slam, crumbs burst, card shakes */
+.fx-drop .d0{width:48%;right:-2%;bottom:-26%;z-index:3;animation:dDrop 7s cubic-bezier(.5,0,.75,0) infinite}
+.fx-drop .d1{width:30%;right:40%;top:-10%;animation:dDrop 7s cubic-bezier(.5,0,.75,0) .35s infinite}
+.fx-drop .d2{width:30%;right:6%;top:-18%;animation:dDrop 7s cubic-bezier(.5,0,.75,0) .7s infinite}
+.fx-drop .crumb{position:absolute;right:24%;bottom:20%;width:7px;height:5px;border-radius:2px;background:#F2B544;opacity:0;animation:dCrumb 7s ease-out var(--dl) infinite}
+.fx-drop .crumb:nth-child(odd){background:#E8613A}
+.fx-drop{animation:dShake 7s linear infinite}
+@keyframes dDrop{0%{translate:0 -170%;opacity:0}3%{opacity:1}13%{translate:0 0;scale:1.08 .9;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}20%{scale:1}24%,82%{translate:0 0;opacity:1}86%{translate:0 -8%}94%,100%{translate:0 160%;opacity:0}}
+@keyframes dCrumb{0%,12%{opacity:0;transform:rotate(var(--a)) translateX(0)}14%{opacity:1}34%{opacity:0;transform:rotate(var(--a)) translateX(90px) rotate(200deg)}100%{opacity:0}}
+@keyframes dShake{0%,12.5%,16%,100%{translate:0 0}13%{translate:-3px 2px}14%{translate:3px -2px}15%{translate:-2px 1px}}
+/* sweets: halo glow, twinkling stars, bowls float like a dream */
+.fx-sparkle .halo{position:absolute;right:-8%;top:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.55),transparent 62%);animation:sHalo 7s ease-in-out infinite}
+.fx-sparkle .s0{width:46%;right:2%;bottom:-24%;z-index:3;animation:sFloat 7s ease-in-out infinite}
+.fx-sparkle .s1{width:28%;right:42%;top:-8%;animation:sFloat 7s ease-in-out -2s infinite}
+.fx-sparkle .s2{width:28%;right:12%;top:-16%;animation:sFloat 7s ease-in-out -4s infinite}
+.fx-sparkle .star{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;scale:var(--s);background:#FFE7A8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px #FFD27A);opacity:0;animation:sTw 1.8s ease-in-out var(--dl) infinite;z-index:4}
+@keyframes sHalo{0%,100%{opacity:.5;scale:.9}50%{opacity:1;scale:1.12}}
+@keyframes sFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -12px;rotate:3deg}}
+@keyframes sTw{0%,100%{opacity:0;transform:rotate(0) scale(.3)}50%{opacity:1;transform:rotate(90deg) scale(1)}}
+/* favourites: bowls orbit a glowing thali like a 3D carousel, marigold petals fall */
+.fx-orbit .plate{position:absolute;right:4%;bottom:-6%;width:64%;height:34%;border-radius:50%;background:radial-gradient(ellipse,rgba(242,181,68,.55),rgba(242,181,68,.08) 60%,transparent 70%);box-shadow:0 0 30px rgba(242,181,68,.35)}
+.fx-orbit .ob{width:36%;right:18%;bottom:6%;animation:oOrbit 7s linear var(--o) infinite}
+.fx-orbit .petal{position:absolute;left:var(--x);top:-14px;width:10px;height:7px;border-radius:60% 40% 60% 40%;background:#FF9F1C;opacity:0;animation:oPetal 7s linear var(--dl) infinite;z-index:4}
+.fx-orbit .petal:nth-child(3n){background:#FFD23F}
+@keyframes oOrbit{0%{translate:0 0;scale:1;z-index:3;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4)) brightness(1)}25%{translate:62% -30%;scale:.62;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3)) brightness(.8)}50%{translate:0 -52%;scale:.5;z-index:1}75%{translate:-62% -30%;scale:.62;z-index:1}100%{translate:0 0;scale:1;z-index:3}}
+@keyframes oPetal{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}10%{opacity:1}100%{opacity:0;transform:translate(-30px,180px) rotate(calc(var(--r) + 540deg))}}
+/* under 199: swinging price tag, bowls pop in, confetti */
+.fx-tag .tagw{position:absolute;right:5%;top:-4px;transform-origin:50% 0;animation:tSwing 3.5s ease-in-out infinite;z-index:4}
+.fx-tag .tagw::before{content:'';position:absolute;left:50%;top:0;width:2px;height:22px;background:#FFE9B8;translate:-50% 0}
+.fx-tag .tag{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:20px;background:#F2B544;color:#13355A;font:900 22px/1 'Inter',sans-serif;padding:9px 12px 7px 16px;border-radius:6px 12px 12px 6px;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);box-shadow:0 8px 14px rgba(0,0,0,.3)}
+.fx-tag .tag small{font:800 8px 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.fx-tag .t0{width:44%;right:-2%;bottom:-24%;z-index:3;animation:tPop 7s cubic-bezier(.3,1.8,.5,1) infinite}
+.fx-tag .t1{width:26%;right:40%;bottom:-18%;animation:tPop 7s cubic-bezier(.3,1.8,.5,1) .25s infinite}
+.fx-tag .t2{width:24%;right:30%;top:-14%;animation:tPop 7s cubic-bezier(.3,1.8,.5,1) .5s infinite}
+.fx-tag .cf{position:absolute;left:var(--x);top:-10px;width:7px;height:11px;border-radius:2px;opacity:0;animation:tConf 7s ease-in var(--dl) infinite;z-index:5}
+.fx-tag .k0{background:#F2B544}.fx-tag .k1{background:#FFFFFF}.fx-tag .k2{background:#7FD3FF}
+@keyframes tSwing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+@keyframes tPop{0%,8%{scale:0;rotate:-30deg}18%{scale:1.12;rotate:6deg}24%,84%{scale:1;rotate:0deg}92%,100%{scale:0}}
+@keyframes tConf{0%,16%{opacity:0;transform:translateY(0) rotate(var(--r))}20%{opacity:1}60%{opacity:1}75%,100%{opacity:0;transform:translateY(170px) rotate(calc(var(--r) + 720deg))}}
+@media (prefers-reduced-motion: reduce){.dc-word,.dc-flash,.kt-c,.dc-pill,.fx *,.fx-drop{animation:none!important}.kt-c{opacity:1;transform:none}.dc-flash,.dust,.crumb,.star,.petal,.cf,.cl{display:none}}
+
+/* ===== Instamart-style banner ===== */
+.qb{position:relative;height:150px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#fff 0,var(--bg) 70%);border-bottom:1px solid rgba(0,0,0,.04)}
+.qb-glow{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),transparent 65%);animation:qbGlow 4s ease-in-out infinite}
+.qb-sp{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;background:var(--c2);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:.0;animation:qbTw 2.4s ease-in-out var(--dl) infinite}
+.qb-bw{position:absolute;bottom:-14%;width:34%;filter:drop-shadow(0 8px 10px rgba(60,25,10,.25));animation:qbBob 3.6s ease-in-out infinite}
+.qb-bw.l{left:-7%;rotate:-8deg}.qb-bw.r{right:-7%;rotate:8deg;animation-delay:-1.8s}
+.qb-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;padding:0 26%}
+.qb-title{display:flex;flex-direction:column;align-items:center;font:900 26px/.95 'Inter',system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-align:center;color:var(--c1);-webkit-text-stroke:5px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 var(--c2)) drop-shadow(0 6px 8px rgba(0,0,0,.15));animation:qbPop 5s cubic-bezier(.3,1.6,.5,1) infinite;white-space:nowrap}
+.qb-title span:nth-child(2){font-size:30px;color:var(--c2);-webkit-text-stroke:5px #fff}
+.qb-rib{margin-top:8px;background:var(--c1);color:#fff;font:800 10.5px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:6px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.15);position:relative;overflow:hidden}
+.qb-rib::after{content:'';position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);rotate:15deg;animation:qbShine 3s ease-in-out infinite}
+@keyframes qbGlow{0%,100%{opacity:.7;scale:.95}50%{opacity:1;scale:1.05}}
+@keyframes qbTw{0%,100%{opacity:0;scale:.4}50%{opacity:.9;scale:1}}
+@keyframes qbBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes qbPop{0%,100%{scale:1}6%{scale:1.08}12%{scale:1}}
+@keyframes qbShine{0%,55%{left:-40%}85%,100%{left:130%}}
+@media (max-width:700px){.qb{height:136px}.qb-title{font-size:23px}.qb-title span:nth-child(2){font-size:26px}}
+@media (prefers-reduced-motion: reduce){.qb-glow,.qb-sp,.qb-bw,.qb-title,.qb-rib::after{animation:none}}
 `;
