@@ -183,6 +183,13 @@ const CSS = `
 @media (max-width:700px){
  .bc-row,.bc-row.two{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
  .bc-row::-webkit-scrollbar{display:none}.bc-card{scroll-snap-align:start}.bc-card:hover{transform:none}
- .bc-h h3{font-size:1.05rem}
+ .bc-row,.bc-row.two{grid-auto-columns:88%;gap:12px;scroll-padding-left:2px;padding:2px 2px 6px}
+ .bc-card{padding:16px 14px 14px;box-shadow:0 4px 14px rgba(61,31,10,.06)}
+ .bc-h{min-height:0}
+ .bc-h h3{font-size:1.08rem;color:#2A120A}
+ .bc-h h3 em{color:#B4471F;font-weight:800}
+ .bc-ti b{font-size:.86rem;font-weight:700;color:#2A120A;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .bc-stk{width:48px;height:48px}.bc-stk small{font-size:.55rem}.bc-stk strong{font-size:.82rem}
+ .bc-more{font-size:.86rem}
 }
 `;

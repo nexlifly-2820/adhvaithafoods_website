@@ -459,6 +459,7 @@ const CSS = `
 .sv-dfoot{margin-top:auto;padding-top:16px;border-top:1px dashed #EFE2CF;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#7A5A4A}
 .sv-dfoot b{color:#2A1410}
 .sv-w{background:#0F3D2B;color:#EAF6EE}
+.sv-c h3,.sv-c p{color:inherit}.sv-w h3{color:#FFFFFF}.sv-w .sv-s{color:#CFE8D8;opacity:1}.sv-k h3{color:#FFF4E6}.sv-k .sv-s{color:#F1D7C2;opacity:1}.sv-d h3{color:#2A1410}
 .sv-w:before{content:'';position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#1F8A55 0,transparent 70%);opacity:.55;pointer-events:none}
 .sv-tx{position:relative}
 .sv-chat{margin:20px 0 auto;display:flex;flex-direction:column;gap:8px;position:relative}
