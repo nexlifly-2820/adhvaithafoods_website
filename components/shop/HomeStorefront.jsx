@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, useShop, loadCatalog, findShopProduct, rupees, bundleFields } from './shopStore';
 import { useWebProducts, useBundles, photoFor, slugify, FALLBACK_IMG } from './shopKit';
 import BudgetCards from './BudgetCards';
+import DealCards from './DealCards';
 
 const okVar = (v) => v && v.inStock !== false && Number(v.price) > 0;
 const firstVar = (p) => (p?.variants || []).find(okVar);
@@ -124,6 +125,8 @@ export default function HomeStorefront() {
             </Link>
           ))}
         </Rail>
+
+        <DealCards />
 
         {loved.length > 0 && (
           <>
