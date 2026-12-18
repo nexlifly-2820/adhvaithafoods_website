@@ -12,29 +12,18 @@ import { cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
 // ---- Edit the cards here -------------------------------------------------------------------
 // video: put the MP4 at public/videos/deals/<file>. If the file is missing, the animated banner is shown instead.
 const DEALS = [
-  { key: 'pickles', fx: 'burst', word: 'AVAKAYA', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
-    // Motion-graphics scene: the bowl + flying pieces cut from one image; each piece bursts out, floats and returns.
-    scene: { dir: '/images/deals/pickles/', aspect: 1.012, layers: [
-      { src: 'bowl.webp', x: 0.0509, y: 0.2191, w: 0.8918, dx: 0.003, dy: -0.042, r: 0, base: true },
-      { src: 'a1.webp', x: 0.0487, y: 0.0723, w: 0.3517, dx: 0.275, dy: 0.351, r: -24 },
-      { src: 'a2.webp', x: 0.618, y: 0.2136, w: 0.2489, dx: -0.242, dy: 0.273, r: 30 },
-      { src: 'a3.webp', x: 0.329, y: 0.1588, w: 0.1591, dx: 0.091, dy: 0.324, r: -36 },
-      { src: 'a4.webp', x: 0.4567, y: 0.0832, w: 0.1483, dx: -0.031, dy: 0.404, r: 28 },
-      { src: 'a5.webp', x: 0.6126, y: 0.0, w: 0.2056, dx: -0.215, dy: 0.457, r: -30 },
-      { src: 'a6.webp', x: 0.1331, y: 0.2563, w: 0.1667, dx: 0.284, dy: 0.218, r: 34 },
-      { src: 'specksL.webp', x: 0.0, y: 0.0197, w: 0.5216, dx: 0.239, dy: 0.074, r: 0, specks: true },
-      { src: 'specksR.webp', x: 0.4968, y: 0.0, w: 0.5032, dx: -0.248, dy: 0.07, r: 0, specks: true },
-    ] }, link: '/products?category=Prepared%20Foods#shop',
+  { key: 'pickles', art: { dir: '/images/deals/pickles/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.393, 0.215, 0.237, 0.21, 0.373, 0.366], fill: '#FFF3D6', ext: '#7A1408', rib: '#FFD23F' }, fx: 'burst', word: 'AVAKAYA', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
+link: '/products?category=Prepared%20Foods#shop',
     theme: { card: '#FCE9E2', h1: '#B5321C', h2: '#E8613A', ink: '#FFF6EE', accent: '#B5321C' } },
-  { key: 'podis', fx: 'puff', word: 'KARAM', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
+  { key: 'podis', art: { dir: '/images/deals/podis/', pieces: [0, 1, 2, 3], sizes: [0.278, 0.288, 0.334, 0.193], fill: '#FFFFFF', ext: '#8A3A00', rib: '#7A1408' }, fx: 'puff', word: 'KARAM', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
     theme: { card: '#FDF2D6', h1: '#B27A06', h2: '#E8A820', ink: '#3A2205', accent: '#9A6604' } },
-  { key: 'snacks', fx: 'drop', word: 'CRUNCH', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
+  { key: 'snacks', art: { dir: '/images/deals/snacks/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.38, 0.295, 0.376, 0.205, 0.149, 0.151], fill: '#FFFBE8', ext: '#14451F', rib: '#FFD23F' }, fx: 'drop', word: 'CRUNCH', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
     theme: { card: '#E4F1E3', h1: '#1F5A2E', h2: '#3E8A4C', ink: '#F2FFF0', accent: '#1F6A34' } },
-  { key: 'sweets', fx: 'sparkle', word: 'MITHAI', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
+  { key: 'sweets', art: { dir: '/images/deals/sweets/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.237, 0.161, 0.215, 0.202, 0.127, 0.159], fill: '#FFF1F5', ext: '#7A1240', rib: '#FFD23F' }, fx: 'sparkle', word: 'MITHAI', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
     theme: { card: '#F5E4EC', h1: '#6B1D3A', h2: '#A8345F', ink: '#FFF2F7', accent: '#8A2A4E' } },
-  { key: 'bestsellers', fx: 'orbit', word: 'AMMA’S', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
+  { key: 'bestsellers', art: { dir: '/images/deals/favourites/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.222, 0.232, 0.166, 0.166, 0.176, 0.241], fill: '#FFE7A3', ext: '#4A0A06', rib: '#FFD23F' }, fx: 'orbit', word: 'AMMA’S', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
     theme: { card: '#FBEBD8', h1: '#5A1A12', h2: '#8E3420', ink: '#FFF4E6', accent: '#7A2E17' } },
-  { key: 'budget', fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
+  { key: 'budget', art: { dir: '/images/deals/budget/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.293, 0.185, 0.227, 0.149, 0.229, 0.178], fill: '#FFFFFF', ext: '#0B2E66', rib: '#FFD23F' }, fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
     theme: { card: '#E2EEF6', h1: '#18466B', h2: '#2E73A8', ink: '#F0F8FF', accent: '#1E5A88' } },
 ];
 const ROWS = 4;
@@ -118,16 +107,66 @@ function Fx({ fx, bowls }) {
   return null;
 }
 
+// Slots where the flying pieces settle (percent of the banner), around the bowl group on the right.
+
+function BigTitle({ text, art }) {
+  // Kinetic title: letters flip down one by one, wave mid-loop, then pop out. 3D extrude in the card's colour.
+  const words = text.split(' ');
+  const lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [text];
+  const longest = Math.max(...lines.map((l) => l.length));
+  const size = Math.min(34, Math.round(168 / (longest * 0.66)));
+  const ext = art.ext;
+  const shadow = [1, 2, 3, 4, 5, 6].map((i) => `${i * 0.6}px ${i}px 0 ${ext}`).join(',') + `,0 10px 18px rgba(0,0,0,.35)`;
+  let n = 0;
+  return (
+    <b className="vb-title" aria-label={text} style={{ fontSize: size, color: art.fill, textShadow: shadow }}>
+      {lines.map((l, li) => (
+        <span key={li} className="vb-line">
+          {Array.from(l).map((ch) => { n += 1; return <span key={n} className="vb-ch" style={{ '--i': n }} aria-hidden>{ch === ' ' ? '\u00a0' : ch}</span>; })}
+        </span>
+      ))}
+    </b>
+  );
+}
+
+function ArtBanner({ d, off }) {
+  const a = d.art;
+  return (
+    <div className="vb" aria-hidden={false}>
+      <img src={`${a.dir}bg.webp`} alt="" className="vb-bg" aria-hidden />
+      <span className="vb-rays" aria-hidden />
+      <span className="vb-flash" aria-hidden />
+      <img src={`${a.dir}hero.webp`} alt="" className="vb-hero" aria-hidden />
+      <div className="vb-fan" aria-hidden>
+        {a.pieces.map((p, i) => {
+          const n = a.pieces.length;
+          const ang = -70 + (140 * i) / Math.max(1, n - 1);          // fan from -70deg to +70deg
+          const rad = 24 + (i % 2) * 6;                                 // alternate inner / outer ring (cqw)
+          const w = Math.max(13, Math.min(19, (a.sizes[i] || 0.2) * 52));
+          return (
+            <span key={p} className="vb-f" style={{ '--tx': `${Math.sin(ang * Math.PI / 180) * rad}cqw`, '--ty': `${-Math.cos(ang * Math.PI / 180) * rad * 0.78}cqw`, '--rot': `${ang * 0.35}deg`, '--dl': `${0.35 + i * 0.09}s`, '--ph': `${i * 0.4}s`, width: `${w}cqw` }}>
+              <img src={`${a.dir}p${p}.webp`} alt="" />
+            </span>
+          );
+        })}
+      </div>
+      <div className="vb-txt">
+        <BigTitle text={d.title} art={a} />
+        <span className="vb-rib" style={{ background: a.rib, color: a.rib === '#FFD23F' ? a.ext : '#FFF6E5' }}>{off ? `Up to ${off}% off` : d.pill}</span>
+      </div>
+    </div>
+  );
+}
+
 function Banner({ d, items }) {
-  // Instamart-style header: pastel background, chunky sticker title in the centre, offer ribbon, products on both sides.
   const bowls = items.map((p) => cutoutFor(p.name)).filter(Boolean);
   const off = items.reduce((m, p) => { const v = cheapest(p); return v?.mrp > v.price ? Math.max(m, Math.round((1 - v.price / v.mrp) * 100)) : m; }, 0);
+  if (d.art) return <ArtBanner d={d} off={off} />;
   const words = d.title.split(' ');
   const half = Math.ceil(words.length / 2);
   return (
     <div className="qb" style={{ '--c1': d.theme.h1, '--c2': d.theme.h2, '--bg': d.theme.card }}>
       <span className="qb-glow" aria-hidden />
-      {Array.from({ length: 6 }).map((_, i) => <i key={i} className="qb-sp" style={{ '--x': `${[14, 82, 24, 74, 50, 90][i]}%`, '--y': `${[18, 14, 78, 72, 10, 48][i]}%`, '--dl': `${i * 0.4}s` }} aria-hidden />)}
       {bowls[0] && <img src={bowls[0]} alt="" className="qb-bw l" aria-hidden />}
       {bowls[1] && <img src={bowls[1]} alt="" className="qb-bw r" aria-hidden />}
       <div className="qb-t">
@@ -185,31 +224,36 @@ function PromoCard({ pct }) {
   );
 }
 
-// ---- Last card: "Offers curated for you" (header flips to a rolling ₹ counter) + 4 offer tiles ----
+// ---- Last card: "Offers curated for you": rich animated poster header + 4 colour tiles that pop and shine ----
 function OffersCard({ pct, freeAbove, coupon }) {
   const tiles = [
-    { t: 'Build a Combo Box', s: pct ? `Save up to ${pct}%` : 'Pick any jars', href: '/combo-box', img: cutoutFor('Gongura Pickle'), Icon: Gift },
-    { t: 'Free delivery', s: freeAbove ? `Above ${rupees(freeAbove)}` : 'On bigger orders', href: '/products#shop', img: cutoutFor('Allu Chips'), Icon: Truck },
-    { t: coupon ? `Code ${coupon.code}` : 'Today’s offers', s: coupon ? (coupon.type === 'percent' || coupon.type === 'percentage' ? `${coupon.value}% off` : 'Applied at checkout') : 'See all coupons', href: '/offers', img: cutoutFor('Dry Fruits Laddu'), Icon: Ticket },
-    { t: 'Cash on Delivery', s: 'On most pincodes', href: '/products#shop', img: cutoutFor('Idli Karam Podi'), Icon: Wallet },
+    { t: 'Combo Box', s: pct ? `Save up to ${pct}%` : 'Pick any jars', big: pct ? `${pct}%` : 'Combo', href: '/combo-box', img: cutoutFor('Gongura Pickle'), cls: 'gold', Icon: Gift },
+    { t: 'Free delivery', s: freeAbove ? `On orders above ${rupees(freeAbove)}` : 'On bigger orders', big: 'FREE', href: '/products#shop', img: cutoutFor('Allu Chips'), cls: 'green', Icon: Truck },
+    { t: coupon ? 'Use code' : 'Today’s offers', s: coupon ? (coupon.type === 'percent' || coupon.type === 'percentage' ? `${coupon.value}% off` : 'At checkout') : 'See all coupons', big: coupon ? coupon.code : 'DEALS', href: '/offers', img: cutoutFor('Dry Fruits Laddu'), cls: 'pink', Icon: Ticket },
+    { t: 'Cash on Delivery', s: 'Pay at your door', big: 'COD', href: '/products#shop', img: cutoutFor('Idli Karam Podi'), cls: 'blue', Icon: Wallet },
   ];
+  const word = 'OFFERS';
   return (
     <article className="dc-card dc-offers">
-      <div className="of-head" aria-hidden>
-        <div className="of-a"><b>OFFERS</b><span>curated</span><em>for you</em></div>
-        <div className="of-b"><span className="of-roll"><i>₹</i>{String(freeAbove || 499).split('').map((dg, i) => (
-          <i key={i} className="reel" style={{ '--rd': `${i * 0.15}s` }}>{[(+dg + 3) % 10, (+dg + 7) % 10, (+dg + 1) % 10, dg].map((n, j) => <span key={j}>{n}</span>)}</i>
-        ))}</span><small className="of-cap">{freeAbove ? 'Free delivery above this' : 'Deals under ₹499'}</small></div>
+      <span className="of-rays" aria-hidden />
+      {Array.from({ length: 10 }).map((_, i) => <i key={i} className="of-cf" style={{ '--x': `${8 + i * 9}%`, '--dl': `${(i % 5) * 0.35}s`, '--r': `${i * 37}deg` }} aria-hidden />)}
+      <div className="of-head">
+        <small className="of-k">Curated for you</small>
+        <b className="of-word" aria-label="Offers">{Array.from(word).map((c, i) => <span key={i} style={{ '--i': i }} aria-hidden>{c}</span>)}</b>
+        <span className="of-strip">{freeAbove ? `Free delivery above ${rupees(freeAbove)}` : 'Fresh deals every day'}</span>
       </div>
-      <h3 className="dc-sr">Offers curated for you</h3>
       <div className="of-grid">
-        {tiles.map(({ t, s, href, img, Icon }) => (
-          <Link key={t} href={href} className="of-tile">
-            <b><Icon size={13} />{t}</b><small>{s}</small>
+        {tiles.map(({ t, s: sub, big, href, img, cls, Icon }, i) => (
+          <Link key={t} href={href} className={`of-tile ${cls}`} style={{ '--i': i }}>
+            <span className="of-ic"><Icon size={14} /></span>
+            <b className="of-big">{big}</b>
+            <span className="of-t">{t}</span>
+            <small>{sub}</small>
             {img && <img src={img} alt="" loading="lazy" />}
           </Link>
         ))}
       </div>
+      <Link href="/offers" className="of-cta">Explore all offers<ChevronRight size={15} /></Link>
     </article>
   );
 }
@@ -314,7 +358,7 @@ const CSS = `
 .dc-title{font:800 clamp(1.25rem,2.2vw,1.6rem)/1.2 'Playfair Display',Georgia,serif;margin:0 0 14px;color:#2A1410}
 .dc-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
 .dc-scroll::-webkit-scrollbar{display:none}
-.dc-card{flex:0 0 320px;scroll-snap-align:start;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(60,25,10,.07)}
+.dc-card{flex:0 0 372px;scroll-snap-align:start;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(60,25,10,.07)}
 .dc-ban{position:relative;height:150px;overflow:hidden}
 .dc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dc-btx{position:absolute;left:14px;top:14px;right:48%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
@@ -346,7 +390,7 @@ const CSS = `
 .dc-all{display:flex;justify-content:center;align-items:center;gap:2px;font:800 13px 'Inter',sans-serif;text-decoration:none;padding:12px 0 14px;margin-top:auto}
 @media (max-width:700px){
 .dc-wrap{padding:0 12px}
-.dc-card{flex:0 0 84%}
+.dc-card{flex:0 0 90%}
 .dc-ban{height:140px}.kt{font-size:24px}.dc-word span{font-size:80px}
 }
 @media (prefers-reduced-motion: reduce){.dc-anim .bw,.dc-anim .sp{animation:none}}
@@ -430,29 +474,34 @@ const CSS = `
 @keyframes prBowlIn{0%{opacity:0;translate:0 60px;scale:.4;rotate:-25deg}12%{opacity:1;translate:0 0;scale:1;rotate:0deg}50%{translate:0 -10px;rotate:4deg}82%{opacity:1;translate:0 0;rotate:-3deg}94%,100%{opacity:0;translate:0 50px;scale:.5}}
 @keyframes prCta{0%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 0 rgba(242,181,68,.6)}70%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 16px rgba(242,181,68,0)}100%{box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 0 rgba(242,181,68,0)}}
 /* offers card */
-.dc-offers{background:#F1E6F6;padding:0 12px 14px}
-.of-head{position:relative;height:150px;overflow:hidden}
-.of-a,.of-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.of-a{animation:ofA 6s ease-in-out infinite}.of-b{animation:ofB 6s ease-in-out infinite}
-.of-a b{font:900 44px/1 'Playfair Display',Georgia,serif;color:#6B1D3A;letter-spacing:.02em;transform:rotate(-4deg);text-shadow:3px 3px 0 #F2B544}
-.of-a span{font:800 14px 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6B1D3A;margin-top:4px}
-.of-a em{font:800 11px 'Inter',sans-serif;font-style:normal;background:#6B1D3A;color:#fff;padding:3px 9px;border-radius:6px;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
-.of-roll{display:flex;gap:4px;background:#6B1D3A;color:#fff;padding:8px 14px;border-radius:14px;transform:rotate(-4deg);box-shadow:0 8px 18px rgba(107,29,58,.35)}
-.of-roll i{font:900 34px/1 'Inter',sans-serif;font-style:normal;height:34px;overflow:hidden;display:block}
-.of-roll i span{display:block;height:34px}
-.of-roll .reel span:first-child{animation:ofRoll 6s cubic-bezier(.5,0,.2,1) var(--rd) infinite}
-.of-cap{margin-top:12px;font:800 11px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6B1D3A}
-@keyframes ofA{0%,42%{opacity:1;transform:translateY(0)}50%,92%{opacity:0;transform:translateY(-30px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes ofB{0%,42%{opacity:0;transform:translateY(30px)}50%,92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(30px)}}
-@keyframes ofRoll{0%,50%{margin-top:0}62%{margin-top:-34px}74%{margin-top:-68px}86%,100%{margin-top:-102px}}
-.of-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.of-tile{position:relative;background:#fff;border-radius:16px;padding:12px 10px 0;min-height:136px;text-decoration:none;color:#2A1410;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
-.of-tile:hover{transform:translateY(-2px)}
-.of-tile b{display:flex;gap:5px;align-items:center;font:800 12.5px/1.2 'Inter',sans-serif}
-.of-tile b svg{color:#8A2A4E;flex:none}
-.of-tile small{font-size:11px;color:#8C6E5C;margin-top:2px}
-.of-tile img{width:68%;margin:auto -6% -12% auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
-@media (prefers-reduced-motion: reduce){.pr-rays,.pr-ring,.pr-cf,.pr-shine,.pr-top,.pr-cta,.pr-big .num,.pr-swoosh path,.pr-big,.pr-zap,.pr-bw,.of-a,.of-b,.of-roll span{animation:none}.of-b{opacity:0}.pr-swoosh path{stroke-dashoffset:0}.pr-bw{opacity:1}.pr-cf,.pr-ring{display:none}}
+.dc-offers{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 70% at 50% 0%,#8A1E4A 0,#4E0C2C 55%,#2A0618 100%);padding:0 12px 14px;color:#fff}
+.of-rays{position:absolute;left:50%;top:70px;width:180%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgba(255,200,120,.12) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%);animation:prRays 20s linear infinite;z-index:0}
+.of-cf{position:absolute;left:var(--x);top:-12px;width:7px;height:12px;border-radius:2px;background:#F2B544;opacity:0;z-index:1;animation:ofCf 4s linear var(--dl) infinite}
+.of-cf:nth-child(3n){background:#FF6FA3}.of-cf:nth-child(4n){background:#7FD3FF}
+@keyframes ofCf{0%{opacity:0;transform:translateY(0) rotate(var(--r))}10%{opacity:1}100%{opacity:0;transform:translateY(240px) rotate(calc(var(--r) + 540deg))}}
+.of-head{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:18px 0 14px}
+.of-k{font:800 10.5px 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#F2B544}
+.of-word{display:flex;margin-top:2px;font:900 54px/1 'Inter',sans-serif;letter-spacing:.01em}
+.of-word span{display:inline-block;color:#FFE7A3;text-shadow:1px 2px 0 #C8452C,2px 4px 0 #C8452C,3px 6px 0 #7A1240,4px 8px 0 #7A1240,0 12px 20px rgba(0,0,0,.45);animation:ofLetter 6s cubic-bezier(.25,1.7,.45,1) infinite;animation-delay:calc(var(--i) * 70ms)}
+@keyframes ofLetter{0%{transform:translateY(-140%) rotate(-25deg) scale(.4);opacity:0}12%{transform:translateY(0) rotate(0) scale(1.15);opacity:1}18%,46%{transform:scale(1);opacity:1}50%{transform:translateY(-12%) scale(1.08) rotate(-4deg);opacity:1}54%,90%{transform:none;opacity:1}100%{transform:translateY(-140%) rotate(25deg) scale(.4);opacity:0}}
+.of-strip{margin-top:10px;background:#F2B544;color:#4E0C2C;font:900 10.5px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.35);animation:ofStrip 6s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes ofStrip{0%,14%{transform:rotate(-3deg) scaleX(0)}24%,92%{transform:rotate(-3deg) scaleX(1)}100%{transform:rotate(-3deg) scaleX(0)}}
+.of-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.of-tile{position:relative;overflow:hidden;border-radius:16px;padding:10px 10px 0;min-height:142px;text-decoration:none;color:#fff;display:flex;flex-direction:column;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25);animation:ofTile 6s cubic-bezier(.3,1.6,.5,1) infinite;animation-delay:calc(.5s + var(--i) * .12s);transition:transform .2s}
+.of-tile:hover{transform:translateY(-3px) scale(1.02)}
+.of-tile.gold{background:linear-gradient(150deg,#F7C548,#D98A0B)}.of-tile.green{background:linear-gradient(150deg,#3FB36B,#1D6B3C)}
+.of-tile.pink{background:linear-gradient(150deg,#FF6FA3,#B21F5C)}.of-tile.blue{background:linear-gradient(150deg,#4AA8F0,#1B4F9C)}
+.of-tile::after{content:'';position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);rotate:20deg;animation:ofShine 6s ease-in-out infinite;animation-delay:calc(1.6s + var(--i) * .25s)}
+@keyframes ofShine{0%{left:-60%}18%,100%{left:140%}}
+@keyframes ofTile{0%,4%{transform:scale(.6) rotate(-6deg);opacity:0}14%{transform:scale(1.06) rotate(1deg);opacity:1}20%,92%{transform:none;opacity:1}100%{transform:scale(.6);opacity:0}}
+.of-ic{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.of-big{font:900 24px/1 'Inter',sans-serif;margin-top:6px;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(0,0,0,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of-t{font:800 12px 'Inter',sans-serif;margin-top:3px}
+.of-tile small{font-size:10.5px;opacity:.9;margin-top:1px}
+.of-tile img{position:absolute;right:-12%;bottom:-16%;width:58%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:qbBob 3s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s)}
+.of-tile.gold .of-big,.of-tile.gold{color:#3E1A02}
+.dc-offers{display:flex;flex-direction:column}.of-cta{position:relative;z-index:2;margin:auto auto 0;margin-top:14px;display:inline-flex;align-items:center;gap:4px;background:#FFE7A3;color:#4E0C2C;font:900 13px 'Inter',sans-serif;padding:11px 20px;border-radius:999px;text-decoration:none;animation:prCta 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.of-rays,.of-cf,.of-word span,.of-strip,.of-tile,.of-tile::after,.of-tile img,.pr-rays,.pr-ring,.pr-cf,.pr-shine,.pr-top,.pr-cta,.pr-big .num,.pr-swoosh path,.pr-big,.pr-zap,.pr-bw,.of-a,.of-b,.of-roll span{animation:none}.of-b{opacity:0}.pr-swoosh path{stroke-dashoffset:0}.pr-bw{opacity:1}.pr-cf,.pr-ring{display:none}}
 
 /* ===== Banner motion graphics (7s loops) ===== */
 .dc-ban{isolation:isolate}
@@ -542,4 +591,43 @@ const CSS = `
 @keyframes qbShine{0%,55%{left:-40%}85%,100%{left:130%}}
 @media (max-width:700px){.qb{height:136px}.qb-title{font-size:23px}.qb-title span:nth-child(2){font-size:26px}}
 @media (prefers-reduced-motion: reduce){.qb-glow,.qb-sp,.qb-bw,.qb-title,.qb-rib::after{animation:none}}
+
+/* ===== Video-style art banners ===== */
+.vb{position:relative;height:212px;overflow:hidden;isolation:isolate;background:#222;container-type:size}
+.vb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:vbKen 14s ease-in-out infinite alternate}
+.vb-rays{position:absolute;right:-20%;top:50%;width:110%;aspect-ratio:1;translate:0 -50%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 58%);mask:radial-gradient(circle,#000 12%,transparent 58%);animation:vbRays 18s linear infinite;mix-blend-mode:soft-light}
+.vb-flash{position:absolute;right:2%;top:14%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.85),transparent 60%);opacity:0;animation:vbFlash 7s ease-out infinite;z-index:4}
+.vb-hero{position:absolute;right:0;bottom:-8%;width:50%;z-index:3;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));animation:vbHero 7s cubic-bezier(.3,1.5,.5,1) infinite}
+.vb-fan{position:absolute;left:74%;top:72%;width:0;height:0;z-index:2}
+.vb-f{position:absolute;left:0;top:0;translate:-50% -50%;opacity:0;animation:vbFan 7s cubic-bezier(.22,1.45,.36,1) var(--dl) infinite}
+.vb-f img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.38));animation:vbBreath 2.6s ease-in-out var(--ph) infinite alternate}
+@keyframes vbFan{0%{opacity:0;transform:translate(0,4cqh) rotate(0) scale(.2)}6%{opacity:1}16%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1.1)}22%,78%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1)}90%{opacity:1;transform:translate(0,2cqh) rotate(0) scale(.35)}94%,100%{opacity:0;transform:translate(0,4cqh) scale(.2)}}
+@keyframes vbBreath{from{translate:0 0;rotate:-5deg}to{translate:0 -5px;rotate:5deg}}
+.vb-txt{position:absolute;left:16px;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:11px;z-index:6}
+.vb-title{display:flex;flex-direction:column;gap:2px;font-family:'Inter',system-ui,sans-serif;font-weight:900;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;perspective:400px}
+.vb-line{display:flex;white-space:nowrap}
+.vb-ch{display:inline-block;transform-origin:50% 100%;animation:vbCh 7s cubic-bezier(.25,1.6,.45,1) infinite;animation-delay:calc(var(--i) * 45ms)}
+.vb-rib{position:relative;overflow:hidden;font:900 11px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:7px;box-shadow:0 5px 12px rgba(0,0,0,.3);white-space:nowrap;animation:vbRib 7s cubic-bezier(.3,1.5,.5,1) infinite}
+.vb-rib::after{content:'';position:absolute;inset:0 auto 0 -50%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);rotate:18deg;animation:vbShine 7s ease-in-out infinite}
+@keyframes vbKen{from{scale:1.04;translate:0 0}to{scale:1.16;translate:-3% 2%}}
+@keyframes vbRays{to{rotate:360deg}}
+@keyframes vbFlash{0%,9%{opacity:0;scale:.4}12%{opacity:.95}26%,100%{opacity:0;scale:1.6}}
+@keyframes vbHero{0%{translate:0 70%;scale:.7;rotate:6deg}11%{translate:0 0;scale:1.06;rotate:-2deg}16%{scale:1;rotate:0deg}50%{translate:0 -3%}86%{translate:0 0;scale:1}94%,100%{translate:0 80%;scale:.75}}
+@keyframes vbFlyOld{0%,4%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--rr)) scale(.3)}16%{opacity:1;transform:translate(0,0) rotate(0) scale(1.12)}22%,80%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}90%,100%{opacity:0;transform:translate(calc(var(--fx) * 1.4),calc(var(--fy) * 1.4)) rotate(calc(var(--rr) * -1)) scale(.4)}}
+@keyframes vbBob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@keyframes vbCh{0%,3%{transform:translateY(-120%) rotateX(90deg) scale(.6);opacity:0}12%{transform:translateY(0) rotateX(0) scale(1.15);opacity:1}17%{transform:translateY(0) scale(1);opacity:1}44%{transform:translateY(0);opacity:1}47%{transform:translateY(-14%) scale(1.06);opacity:1}50%,84%{transform:translateY(0) scale(1);opacity:1}92%,100%{transform:translateY(40%) scale(0);opacity:0}}
+@keyframes vbRib{0%,14%{transform:translateX(-140%) skewX(-18deg);opacity:0}22%{transform:translateX(6%) skewX(6deg);opacity:1}27%,86%{transform:translateX(0) skewX(0);opacity:1}93%,100%{transform:translateX(-140%);opacity:0}}
+@keyframes vbShine{0%,30%{left:-50%}48%,100%{left:140%}}
+
+@keyframes vbOrbit{
+ 0%{transform:translate(0,26cqh) scale(1.2);z-index:5;filter:none}
+ 25%{transform:translate(27cqw,2cqh) scale(.95);z-index:5}
+ 37%{z-index:1}
+ 50%{transform:translate(2cqw,-30cqh) scale(.62);z-index:1;filter:blur(.6px) brightness(.85)}
+ 63%{z-index:1}
+ 75%{transform:translate(-27cqw,0) scale(.92);z-index:5;filter:none}
+ 100%{transform:translate(0,26cqh) scale(1.2);z-index:5}}
+@keyframes vbSpin{from{rotate:calc(var(--spin) * -14deg)}to{rotate:calc(var(--spin) * 14deg)}}
+@media (max-width:700px){.vb{height:196px}}
+@media (prefers-reduced-motion: reduce){.vb-f,.vb-f img,.vb-bg,.vb-rays,.vb-flash,.vb-hero,.vb-pc,.vb-ch,.vb-rib,.vb-rib::after{animation:none}.vb-f{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}.vb-flash{display:none}}
 `;
