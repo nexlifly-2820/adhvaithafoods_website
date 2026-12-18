@@ -12,18 +12,18 @@ import { cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
 // ---- Edit the cards here -------------------------------------------------------------------
 // video: put the MP4 at public/videos/deals/<file>. If the file is missing, the animated banner is shown instead.
 const DEALS = [
-  { key: 'pickles', art: { dir: '/images/deals/pickles/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.393, 0.215, 0.237, 0.21, 0.373, 0.366], fill: '#FFF3D6', ext: '#7A1408', rib: '#FFD23F' }, fx: 'burst', word: 'AVAKAYA', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
+  { key: 'pickles', tags: ['Sun-cured', 'Sesame oil', 'Small batch'], art: { dir: '/images/deals/pickles/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.393, 0.215, 0.237, 0.21, 0.373, 0.366], fill: '#FFF3D6', ext: '#7A1408', rib: '#FFD23F' }, fx: 'burst', word: 'AVAKAYA', title: 'Pickle Mela', pill: 'Sun-cured in sesame oil', video: '/videos/deals/pickles.mp4', cat: 'pickles',
 link: '/products?category=Prepared%20Foods#shop',
     theme: { card: '#FCE9E2', h1: '#B5321C', h2: '#E8613A', ink: '#FFF6EE', accent: '#B5321C' } },
-  { key: 'podis', art: { dir: '/images/deals/podis/', pieces: [0, 1, 2, 3], sizes: [0.278, 0.288, 0.334, 0.193], fill: '#FFFFFF', ext: '#8A3A00', rib: '#7A1408' }, fx: 'puff', word: 'KARAM', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
+  { key: 'podis', tags: ['Stone-ground', 'Roasted fresh', 'No colours added'], art: { dir: '/images/deals/podis/', pieces: [0, 1, 2, 3], sizes: [0.278, 0.288, 0.334, 0.193], fill: '#FFFFFF', ext: '#8A3A00', rib: '#7A1408' }, fx: 'puff', word: 'KARAM', title: 'Podi Corner', pill: 'Stone-ground fresh', video: '/videos/deals/podis.mp4', cat: 'podis', link: '/products?category=Salts,%20spices,%20soups#shop',
     theme: { card: '#FDF2D6', h1: '#B27A06', h2: '#E8A820', ink: '#3A2205', accent: '#9A6604' } },
-  { key: 'snacks', art: { dir: '/images/deals/snacks/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.38, 0.295, 0.376, 0.205, 0.149, 0.151], fill: '#FFFBE8', ext: '#14451F', rib: '#FFD23F' }, fx: 'drop', word: 'CRUNCH', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
+  { key: 'snacks', tags: ['Fried fresh', 'Groundnut oil', 'Extra crunchy'], art: { dir: '/images/deals/snacks/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.38, 0.295, 0.376, 0.205, 0.149, 0.151], fill: '#FFFBE8', ext: '#14451F', rib: '#FFD23F' }, fx: 'drop', word: 'CRUNCH', title: 'Tea-time Crunch', pill: 'Fried fresh every week', video: '/videos/deals/snacks.mp4', cat: 'snacks', link: '/products?category=Ready-to-eat%20savouries#shop',
     theme: { card: '#E4F1E3', h1: '#1F5A2E', h2: '#3E8A4C', ink: '#F2FFF0', accent: '#1F6A34' } },
-  { key: 'sweets', art: { dir: '/images/deals/sweets/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.237, 0.161, 0.215, 0.202, 0.127, 0.159], fill: '#FFF1F5', ext: '#7A1240', rib: '#FFD23F' }, fx: 'sparkle', word: 'MITHAI', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
+  { key: 'sweets', tags: ['Pure ghee', 'Jaggery sweet', 'Millet goodness'], art: { dir: '/images/deals/sweets/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.237, 0.161, 0.215, 0.202, 0.127, 0.159], fill: '#FFF1F5', ext: '#7A1240', rib: '#FFD23F' }, fx: 'sparkle', word: 'MITHAI', title: 'Sweet Moments', pill: 'Jaggery, ghee, millets', video: '/videos/deals/sweets.mp4', cat: 'sweets', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
     theme: { card: '#F5E4EC', h1: '#6B1D3A', h2: '#A8345F', ink: '#FFF2F7', accent: '#8A2A4E' } },
-  { key: 'bestsellers', art: { dir: '/images/deals/favourites/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.222, 0.232, 0.166, 0.166, 0.176, 0.241], fill: '#FFE7A3', ext: '#4A0A06', rib: '#FFD23F' }, fx: 'orbit', word: 'AMMA’S', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
+  { key: 'bestsellers', tags: ['Most loved', 'Family picks', 'Made by hand'], art: { dir: '/images/deals/favourites/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.222, 0.232, 0.166, 0.166, 0.176, 0.241], fill: '#FFE7A3', ext: '#4A0A06', rib: '#FFD23F' }, fx: 'orbit', word: 'AMMA’S', title: 'Amma’s Favourites', pill: 'Most loved this month', video: '/videos/deals/favourites.mp4', pick: 'tag', link: '/products#shop',
     theme: { card: '#FBEBD8', h1: '#5A1A12', h2: '#8E3420', ink: '#FFF4E6', accent: '#7A2E17' } },
-  { key: 'budget', art: { dir: '/images/deals/budget/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.293, 0.185, 0.227, 0.149, 0.229, 0.178], fill: '#FFFFFF', ext: '#0B2E66', rib: '#FFD23F' }, fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
+  { key: 'budget', tags: ['Small jars', 'Try them all', 'Big taste'], art: { dir: '/images/deals/budget/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.293, 0.185, 0.227, 0.149, 0.229, 0.178], fill: '#FFFFFF', ext: '#0B2E66', rib: '#FFD23F' }, fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
     theme: { card: '#E2EEF6', h1: '#18466B', h2: '#2E73A8', ink: '#F0F8FF', accent: '#1E5A88' } },
 ];
 const ROWS = 4;
@@ -137,21 +137,13 @@ function ArtBanner({ d, off }) {
       <span className="vb-rays" aria-hidden />
       <span className="vb-flash" aria-hidden />
       <img src={`${a.dir}hero.webp`} alt="" className="vb-hero" aria-hidden />
-      <div className="vb-fan" aria-hidden>
-        {a.pieces.map((p, i) => {
-          const n = a.pieces.length;
-          const ang = -70 + (140 * i) / Math.max(1, n - 1);          // fan from -70deg to +70deg
-          const rad = 24 + (i % 2) * 6;                                 // alternate inner / outer ring (cqw)
-          const w = Math.max(13, Math.min(19, (a.sizes[i] || 0.2) * 52));
-          return (
-            <span key={p} className="vb-f" style={{ '--tx': `${Math.sin(ang * Math.PI / 180) * rad}cqw`, '--ty': `${-Math.cos(ang * Math.PI / 180) * rad * 0.78}cqw`, '--rot': `${ang * 0.35}deg`, '--dl': `${0.35 + i * 0.09}s`, '--ph': `${i * 0.4}s`, width: `${w}cqw` }}>
-              <img src={`${a.dir}p${p}.webp`} alt="" />
-            </span>
-          );
-        })}
-      </div>
       <div className="vb-txt">
         <BigTitle text={d.title} art={a} />
+        {d.tags?.length > 0 && (
+          <span className="vb-tag" style={{ color: a.fill, '--ext': a.ext }} aria-label={d.tags.join(', ')}>
+            {d.tags.map((w, i) => <span key={w} className="vb-tw" style={{ '--n': i }} aria-hidden>✦ {w}</span>)}
+          </span>
+        )}
         <span className="vb-rib" style={{ background: a.rib, color: a.rib === '#FFD23F' ? a.ext : '#FFF6E5' }}>{off ? `Up to ${off}% off` : d.pill}</span>
       </div>
     </div>
@@ -656,4 +648,14 @@ const CSS = `
 .of-tile img{width:50%}
 .of-cta{font-size:11px;padding:8px 14px;margin-top:10px}
 @media (max-width:700px){.dc-card{flex:0 0 62%}.vb{height:108px}}
+
+/* no flying ingredients: bigger bowls + flipping tagline */
+.vb-hero{right:-2%;bottom:-10%;width:58%}
+.vb-txt{gap:5px}
+.vb-tag{position:relative;display:block;height:15px;width:100%;overflow:hidden}
+.vb-tw{position:absolute;left:0;top:0;white-space:nowrap;font:800 10.5px/15px 'Inter',sans-serif;letter-spacing:.02em;text-shadow:1px 1.4px 0 var(--ext);opacity:0;transform:translateY(100%);animation:vbTw 7s cubic-bezier(.3,1.4,.5,1) infinite;animation-delay:calc(.84s + var(--n) * 1.73s)}
+.vb-tw::after{content:'';position:absolute;left:14px;bottom:0;height:1.6px;width:0;background:#FFD23F;animation:vbTwLine 7s ease-out infinite;animation-delay:inherit}
+@keyframes vbTw{0%{opacity:0;transform:translateY(100%) rotateX(80deg)}4%{opacity:1;transform:translateY(0) rotateX(0)}21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-100%)}}
+@keyframes vbTwLine{0%,3%{width:0}12%,20%{width:60%}24%,100%{width:0}}
+@media (prefers-reduced-motion: reduce){.vb-tw{animation:none}.vb-tw:first-child{opacity:1;transform:none}}
 `;
