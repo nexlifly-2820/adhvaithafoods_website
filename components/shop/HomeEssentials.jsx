@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Truck, MapPin, Check, X, MessageCircle, Gift, Ticket, Copy, ShieldCheck, ChefHat, Lock, PackageCheck, RotateCcw, ArrowRight, Plus, Minus } from 'lucide-react';
 import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, bundleFields } from './shopStore';
-import { useWebProducts, photoFor, productHref, checkPincode, useBundles, FALLBACK_IMG } from './shopKit';
+import { useWebProducts, photoFor, productHref, checkPincode, useBundles, FALLBACK_IMG, cutoutFor } from './shopKit';
 
 const COUPON_KEY = 'aj_web_coupon';
 const PIN_KEY = 'aj_web_pin';
@@ -143,6 +143,8 @@ function QuickOrder({ shop, web }) {
 
 /* ───────────────────────── Delivery check ───────────────────────── */
 
+const fmtDay = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
 function DeliveryCard() {
   const [pin, setPin] = useState('');
   const [res, setRes] = useState(null);
@@ -159,29 +161,40 @@ function DeliveryCard() {
     try { const p = localStorage.getItem(PIN_KEY) || ''; if (/^[1-9]\d{5}$/.test(p)) { setPin(p); run(p); } } catch {}
   }, []);
 
-  const when = res && !res.error && res.deliverable
-    ? (res.toDate ? new Date(res.toDate) : new Date(Date.now() + (Number(res.maxDays) || 5) * 86400000)).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
-    : '';
+  const ok = res && !res.error && res.deliverable;
+  const doorDate = ok ? (res.toDate ? new Date(res.toDate) : new Date(Date.now() + (Number(res.maxDays) || 5) * 86400000)) : null;
+  const shipDate = new Date(Date.now() + 86400000);
 
   return (
-    <article className="hx-tile">
-      <div className="hx-ico"><Truck size={20} /></div>
-      <h3>Check delivery</h3>
-      <p className="hx-sub">See when your jars reach you, and if Cash on Delivery is available.</p>
-      <form className="hx-pin" onSubmit={(e) => { e.preventDefault(); run(pin); }}>
-        <MapPin size={16} aria-hidden />
-        <input inputMode="numeric" maxLength={6} placeholder="Your pincode" aria-label="Pincode" value={pin} onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 6)); setRes(null); }} />
+    <article className="sv-c sv-d">
+      <div className="sv-no">01 · Delivery</div>
+      <h3>When will it reach you?</h3>
+      <p className="sv-s">Packed fresh in Deshmukhi, sent straight to your door.</p>
+      <div className="sv-route" aria-hidden>
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M12 22 C120 -6 280 50 388 18" stroke="#D9B98F" strokeWidth="2" strokeDasharray="5 6" fill="none" /><circle cx="12" cy="22" r="7" fill="#B4532A" /><circle cx="200" cy="21" r="5" fill="#E8A33D" /><circle cx="388" cy="18" r="8" fill={ok ? '#1F7A3F' : '#D9B98F'} stroke="#fff" strokeWidth="3" /></svg>
+        <span style={{ left: 0 }}><b>Packed</b>Today</span>
+        <span style={{ left: '44%' }}><b>Shipped</b>{fmtDay(shipDate).split(',')[0]}</span>
+        <span style={{ right: 0, textAlign: 'right' }}><b>At your door</b>{doorDate ? fmtDay(doorDate) : 'Enter pincode'}</span>
+      </div>
+      <form className="sv-pin" onSubmit={(e) => { e.preventDefault(); run(pin); }}>
+        <MapPin size={17} aria-hidden />
+        <input inputMode="numeric" maxLength={6} placeholder="Pincode" aria-label="Pincode" value={pin} onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 6)); setRes(null); }} />
         <button type="submit" disabled={busy || pin.length !== 6}>{busy ? 'Checking…' : 'Check'}</button>
       </form>
-      <div className="hx-res" aria-live="polite">
-        {res?.error && <p className="bad"><X size={15} />{res.error}</p>}
-        {res && !res.error && (res.deliverable ? (
+      <div aria-live="polite">
+        {res?.error && <p className="sv-bad"><X size={14} />{res.error}</p>}
+        {res && !res.error && !res.deliverable && <p className="sv-bad"><X size={14} />{res.note || 'Sorry, we don’t deliver to this pincode yet.'}</p>}
+        {ok && (
           <>
-            <p className="good"><Check size={15} />Delivers{res.place ? ` to ${res.place}` : ''} by <b>{when}</b></p>
-            <p className={res.cod ? 'good' : 'muted'}>{res.cod ? <Check size={15} /> : <X size={15} />}{res.cod ? 'Cash on Delivery available' : 'Pay online for this pincode'}</p>
+            <div className="sv-eta">
+              <div>{res.place || 'Your area'}<b>{fmtDay(doorDate)}</b></div>
+              <div>Payment<b>{res.cod ? 'COD available' : 'Pay online'}</b></div>
+            </div>
+            <p className="sv-res"><Check size={13} />{res.place ? `${res.place.split(',')[0]}, by ` : 'By '}{fmtDay(doorDate)}<span>{res.cod ? 'COD available' : 'Pay online'}</span></p>
           </>
-        ) : <p className="bad"><X size={15} />{res.note || 'Sorry, we don’t deliver to this pincode yet.'}</p>)}
+        )}
       </div>
+      <div className="sv-dfoot"><span>Free delivery above <b>{rupees(500)}</b></span><span>Ships across India</span></div>
     </article>
   );
 }
@@ -204,36 +217,33 @@ function WhatsAppCard({ token, user }) {
   const chat = num ? `https://wa.me/${num}?text=${encodeURIComponent('Hi! I have a question about my Ambhujakshi order')}` : '';
 
   return (
-    <article className="hx-tile hx-wa">
-      <div className="hx-ico"><MessageCircle size={20} /></div>
+    <article className="sv-c sv-w">
+      <div className="sv-tx">
+        <div className="sv-no">02 · {token ? 'Your account' : 'One-tap login'}</div>
+        <h3>{token ? (first ? `Namaste, ${first}` : 'You’re logged in') : 'Log in with WhatsApp'}</h3>
+        <p className="sv-s">{token ? 'Questions about an order or a jar? Message us and our team will reply.' : 'No password, no email code. One account for the website and the app.'}</p>
+      </div>
+      <div className="sv-chat" aria-hidden>
+        <div className="in">{token ? 'Hi! How can we help with your order?' : 'Your Ambhujakshi login code is ready. Tap to continue.'}</div>
+        <div className="out">{token ? 'Where is my order?' : 'Logged in'}</div>
+        <div className="in">Your order is out for delivery.<small>Track anytime</small></div>
+      </div>
       {token ? (
-        <>
-          <h3>{first ? `Namaste, ${first}` : 'You’re logged in'}</h3>
-          <p className="hx-sub">Questions about an order or a jar? Message us on WhatsApp and our team will reply.</p>
-          <div className="hx-actions">
-            {chat && <a href={chat} target="_blank" rel="noopener noreferrer" className="hx-btn wa"><MessageCircle size={16} />Chat on WhatsApp</a>}
-            <Link href="/my-orders" className="hx-link">My orders<ArrowRight size={14} /></Link>
-          </div>
-        </>
+        <div className="sv-wact">
+          {chat && <a href={chat} target="_blank" rel="noopener noreferrer" className="sv-wa"><MessageCircle size={17} />Chat on WhatsApp</a>}
+          <Link href="/my-orders" className="sv-wlink">My orders<ArrowRight size={14} /></Link>
+        </div>
       ) : (
-        <>
-          <h3>Log in with WhatsApp</h3>
-          <p className="hx-sub">No password, no email code. One account for the website and the Adhvaitha app.</p>
-          <ul className="hx-ticks">
-            <li><Check size={14} />Track every order</li>
-            <li><Check size={14} />Saved addresses and wishlist</li>
-            <li><Check size={14} />Reorder your usual in one tap</li>
-          </ul>
-          <div className="hx-actions">
-            <Link href="/account" className="hx-btn wa"><MessageCircle size={16} />Continue with WhatsApp</Link>
-          </div>
-        </>
+        <Link href="/account" className="sv-wa"><MessageCircle size={17} /><span className="full">Continue with WhatsApp</span><span className="short">Continue</span></Link>
       )}
+      <div className="sv-ft"><span>Track orders</span>·<span>Saved addresses</span>·<span>1-tap reorder</span></div>
     </article>
   );
 }
 
 /* ───────────────────────── Combo Box + today's offer ───────────────────────── */
+
+const BOWL_FALLBACK = ['Bellam Avakaya', 'Gongura Pickle', 'Kura Karam Podi'];
 
 function ComboOfferCard({ cart }) {
   const { data } = useBundles();
@@ -253,7 +263,9 @@ function ComboOfferCard({ cart }) {
   const cb = data?.combo;
   const combo = cb && cb.enabled !== false && (cb.products || []).length > 0;
   if (!combo && !offer) return null;
-  const sizes = (cb?.sizes || []).slice(0, 3).join(', ');
+  const tiers = (cb?.tiers || []).filter((t) => Number(t.percent) > 0).sort((a, b) => a.jars - b.jars).slice(0, 3);
+  const best = tiers.length ? tiers[tiers.length - 1] : null;
+  const bowls = [...(cb?.products || []).map((p) => cutoutFor(p?.name)).filter(Boolean), ...BOWL_FALLBACK.map(cutoutFor)].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3);
   const value = (o) => (o.type === 'percent' || o.type === 'percentage' ? `${o.value}% off` : o.type === 'free_delivery' || o.type === 'freeship' ? 'Free delivery' : `${rupees(o.value)} off`);
   const copy = async () => {
     try { await navigator.clipboard.writeText(offer.code); } catch {}
@@ -263,28 +275,34 @@ function ComboOfferCard({ cart }) {
   };
 
   return (
-    <article className="hx-tile hx-combo">
+    <article className="sv-c sv-k">
+      {combo && bowls.length > 0 && (
+        <div className="sv-bowls" aria-hidden>{bowls.map((src, i) => <img key={src} src={src} alt="" className={`b${i}`} loading="lazy" />)}</div>
+      )}
+      <div className="sv-no">03 · {combo ? 'Combo Box' : 'Today’s offer'}</div>
       {combo && (
         <>
-          <div className="hx-ico"><Gift size={20} /></div>
-          <h3>Amma’s Combo Box</h3>
-          <p className="hx-sub">Choose your own jars{sizes ? ` in ${sizes}` : ''}, packed together in one box. More jars, better price.</p>
-          <div className="hx-actions"><Link href="/combo-box" className="hx-btn gold">Build your box<ArrowRight size={15} /></Link></div>
+          <h3>Amma’s <br />Combo Box</h3>
+          <p className="sv-s sv-ks">Pick any jars, any size. The more you add, the more you save.</p>
+          {tiers.length > 0 && (
+            <div className="sv-tiers">
+              {tiers.map((t) => (
+                <div key={t.jars} className={t === best ? 't on' : 't'}><b>{t.percent}%</b><span>{t.jars} jars{t === best ? <em> · Best value</em> : null}</span></div>
+              ))}
+            </div>
+          )}
         </>
       )}
-      {offer && (
-        <div className={combo ? 'hx-offer' : 'hx-offer solo'}>
-          <div className="hx-offer-l">
-            <span className="tag"><Ticket size={13} />Today’s offer</span>
-            <b>{value(offer)}{offer.minOrder ? ` on orders above ${rupees(offer.minOrder)}` : ''}</b>
-            {offer.title && <small>{offer.title}</small>}
-          </div>
-          <button type="button" className="hx-code" onClick={copy} aria-label={`Copy code ${offer.code}`}>
-            <span>{offer.code}</span>{copied ? <Check size={14} /> : <Copy size={14} />}
+      <div className="sv-row2">
+        {combo && <Link href="/combo-box" className="sv-cta">Build your box<ArrowRight size={15} /></Link>}
+        {offer && (
+          <button type="button" className="sv-ticket" onClick={copy} aria-label={`Copy code ${offer.code}`}>
+            <span className="l"><small><Ticket size={11} />Today’s offer</small><b>{value(offer)}{offer.minOrder ? ` above ${rupees(offer.minOrder)}` : ''}</b></span>
+            <span className="r"><b>{offer.code}</b><span>{copied ? <><Check size={11} />Copied</> : <><Copy size={11} />Tap to copy</>}</span></span>
           </button>
-          {copied && <small className="hx-applied">Copied. It’s applied at checkout.</small>}
-        </div>
-      )}
+        )}
+      </div>
+      {copied && <small className="sv-applied">Copied. It’s applied at checkout.</small>}
     </article>
   );
 }
@@ -300,7 +318,11 @@ export default function HomeEssentials() {
       <style>{CSS}</style>
       <div className="hx-wrap">
         <QuickOrder shop={shop} web={web} />
-        <div className="hx-grid">
+        <div className="sv-head">
+          <div><div className="ey">Made easy</div><h2>Order <i>Amma’s kitchen</i>, your way</h2></div>
+          <p>Check the date it arrives, log in with one tap, and build a box that costs less.</p>
+        </div>
+        <div className="sv-grid">
           <DeliveryCard />
           <WhatsAppCard token={shop.token} user={shop.user} />
           <ComboOfferCard cart={shop.cart} />
@@ -408,4 +430,85 @@ const CSS = `
 .hx-trust b{display:block;font-size:.92rem}
 .hx-trust small{display:block;font-size:.8rem;color:var(--aged-wood,#8B5E3C)}
 @media (prefers-reduced-motion:reduce){.hx-card,.hx-img img,.hx-sk{transition:none;animation:none}}
+/* ── Service cards (delivery · WhatsApp · combo) ── */
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:44px 0 22px}
+.sv-head .ey{font:700 12px 'Inter',sans-serif;letter-spacing:.22em;color:#B4532A;text-transform:uppercase}
+.sv-head h2{font:800 clamp(26px,3.2vw,40px)/1.12 'Playfair Display',Georgia,serif;margin:8px 0 0;color:#2A1410;letter-spacing:-.01em}
+.sv-head h2 i{font-style:italic;color:#B4532A;font-weight:700}
+.sv-head p{color:#7A5A4A;max-width:360px;font-size:15px;line-height:1.55;margin:0}
+.sv-grid{display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:20px}
+.sv-c{border-radius:28px;padding:30px;position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column;min-width:0}
+.sv-no{font:700 12px 'Inter',sans-serif;letter-spacing:.2em;opacity:.6;text-transform:uppercase}
+.sv-c h3{font:800 28px/1.1 'Playfair Display',Georgia,serif;margin:10px 0 8px}
+.sv-s{font-size:14.5px;line-height:1.55;opacity:.8;margin:0}
+.sv-d{background:#fff;border:1px solid #EFE2CF;color:#2A1410}
+.sv-route{margin:22px 0 18px;position:relative;height:74px}
+.sv-route svg{position:absolute;inset:0;width:100%;height:40px}
+.sv-route span{position:absolute;top:44px;font-size:11.5px;color:#7A5A4A;font-weight:600;white-space:nowrap}
+.sv-route b{display:block;color:#2A1410;font-size:13px}
+.sv-pin{display:flex;background:#FBF4E8;border-radius:16px;padding:6px 6px 6px 16px;align-items:center;gap:10px;border:1px solid #EFE2CF;color:#B4532A}
+.sv-pin input{flex:1;min-width:0;border:0;background:none;outline:none;font:600 18px 'Inter',sans-serif;letter-spacing:.14em;color:#2A1410}
+.sv-pin input::placeholder{letter-spacing:.04em;font-weight:500;color:#B9A08A}
+.sv-pin button{background:#2A1410;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 14px 'Inter',sans-serif;cursor:pointer}
+.sv-pin button:disabled{opacity:.55;cursor:default}
+.sv-eta{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv-eta div{background:#F2F8F1;border-radius:14px;padding:12px 14px;font-size:12px;color:#4C6B47;font-weight:600;min-width:0}
+.sv-eta b{display:block;font:800 19px 'Playfair Display',Georgia,serif;color:#1F4D1A;margin-top:3px}
+.sv-res{display:none}
+.sv-bad{display:flex;gap:6px;align-items:center;color:#A3341E;font-size:13px;font-weight:600;margin:12px 0 0}
+.sv-dfoot{margin-top:auto;padding-top:16px;border-top:1px dashed #EFE2CF;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#7A5A4A}
+.sv-dfoot b{color:#2A1410}
+.sv-w{background:#0F3D2B;color:#EAF6EE}
+.sv-w:before{content:'';position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#1F8A55 0,transparent 70%);opacity:.55;pointer-events:none}
+.sv-tx{position:relative}
+.sv-chat{margin:20px 0 auto;display:flex;flex-direction:column;gap:8px;position:relative}
+.sv-chat div{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.4}
+.sv-chat .in{background:#174F38;border-top-left-radius:4px}
+.sv-chat .out{background:#DCF5D3;color:#0F3D2B;align-self:flex-end;border-top-right-radius:4px;font-weight:600}
+.sv-chat small{display:block;opacity:.6;font-size:10.5px;margin-top:3px;text-align:right}
+.sv-wa{margin-top:20px;background:#25D366;color:#06281A;border-radius:16px;padding:16px;font:800 15px 'Inter',sans-serif;display:flex;justify-content:center;gap:10px;align-items:center;text-decoration:none;position:relative}
+.sv-wa .short{display:none}
+.sv-wact{display:flex;flex-direction:column;gap:10px;position:relative}
+.sv-wlink{color:#DCF5D3;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center;justify-content:center;text-decoration:none}
+.sv-ft{display:flex;gap:12px;margin-top:12px;font-size:12px;opacity:.75;justify-content:center;white-space:nowrap;position:relative}
+.sv-k{background:linear-gradient(150deg,#6B1A14,#3E0D0A);color:#FBEBD8}
+.sv-bowls{position:absolute;right:-20px;top:24px;width:52%;height:210px;pointer-events:none}
+.sv-bowls img{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.sv-bowls .b0{width:44%;left:4%;top:26px}.sv-bowls .b1{width:42%;right:8%;top:0}.sv-bowls .b2{width:46%;left:26%;top:62px;z-index:2}
+.sv-k h3,.sv-ks{max-width:50%}
+.sv-tiers{display:flex;gap:8px;margin:18px 0}
+.sv-tiers .t{flex:1;border:1px solid rgba(251,235,216,.22);border-radius:14px;padding:10px 12px;min-width:0}
+.sv-tiers b{font:800 22px 'Playfair Display',Georgia,serif;display:block;color:#F2B544}
+.sv-tiers span{font-size:11.5px;opacity:.8}.sv-tiers em{font-style:normal}
+.sv-tiers .on{background:#F2B544;color:#3E0D0A;border-color:#F2B544}.sv-tiers .on b{color:#3E0D0A}
+.sv-row2{margin-top:auto;display:flex;flex-direction:column;gap:16px}
+.sv-cta{display:inline-flex;gap:8px;align-items:center;background:#F2B544;color:#3E0D0A;font:800 14.5px 'Inter',sans-serif;border-radius:14px;padding:13px 20px;align-self:flex-start;text-decoration:none}
+.sv-ticket{display:flex;background:#FBEBD8;color:#3E0D0A;border-radius:16px;overflow:hidden;position:relative;border:0;padding:0;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;width:100%}
+.sv-ticket .l{padding:14px 18px;flex:1;min-width:0}
+.sv-ticket small{font:700 10.5px 'Inter',sans-serif;letter-spacing:.18em;color:#B4532A;text-transform:uppercase;display:flex;gap:5px;align-items:center}
+.sv-ticket .l b{display:block;font:800 17px 'Inter',sans-serif;margin-top:3px}
+.sv-ticket .r{border-left:2px dashed #D9B98F;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.sv-ticket .r b{font:800 18px 'Inter',sans-serif;letter-spacing:.12em}
+.sv-ticket .r span{font-size:10.5px;color:#B4532A;font-weight:700;margin-top:2px;display:flex;gap:4px;align-items:center;text-transform:uppercase}
+.sv-applied{display:block;margin-top:8px;font-size:12px;opacity:.85}
+@media(max-width:1024px) and (min-width:601px){.sv-grid{grid-template-columns:1fr 1fr}.sv-k{grid-column:1/-1}}
+@media(max-width:600px){
+.sv-head{display:block;margin:28px 0 14px}.sv-head p{display:none}.sv-head .ey{font-size:10.5px}
+.sv-grid{grid-template-columns:1fr 1fr;gap:10px}.sv-k{grid-column:1/-1}
+.sv-c{min-height:0;padding:14px 13px;border-radius:20px}
+.sv-no,.sv-route,.sv-eta,.sv-dfoot,.sv-chat,.sv-ft,.sv-wlink{display:none!important}
+.sv-c h3{font-size:16.5px;line-height:1.15;margin:0 0 4px}.sv-s{font-size:11px;line-height:1.4}
+.sv-d .sv-s{display:none}.sv-w .sv-s{margin-bottom:10px}
+.sv-pin{flex-wrap:wrap;padding:8px 10px;gap:6px;margin-top:8px;border-radius:12px}.sv-pin input{font-size:13px;letter-spacing:.1em;width:0}
+.sv-pin button{width:100%;padding:8px;font-size:12px;border-radius:9px}
+.sv-res{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:#1F6A30;font-weight:600;margin:7px 0 0}
+.sv-res svg{display:none}.sv-bad{font-size:11px}
+.sv-wa{margin-top:auto;width:100%;padding:10px;font-size:12.5px;gap:6px;border-radius:12px}.sv-wa .full{display:none}.sv-wa .short{display:inline}
+.sv-wact{margin-top:auto}.sv-wact .sv-wa{margin-top:0}
+.sv-k{padding:16px}.sv-k h3{max-width:none;font-size:19px}.sv-k h3 br{display:none}.sv-ks{max-width:64%;font-size:12px}
+.sv-bowls{width:30%;height:70px;top:12px;right:6px}.sv-bowls img{width:58%!important;top:0!important}.sv-bowls .b0{left:0}.sv-bowls .b1{right:0}.sv-bowls .b2{left:21%;top:22px!important}
+.sv-tiers{margin:10px 0;gap:6px}.sv-tiers .t{padding:6px 8px;border-radius:10px}.sv-tiers b{font-size:15px;display:inline}.sv-tiers span{font-size:10px;margin-left:4px}.sv-tiers em{display:none}
+.sv-row2{flex-direction:row;gap:8px;align-items:stretch}.sv-cta{padding:10px 12px;font-size:12.5px;border-radius:12px;align-self:auto;white-space:nowrap}
+.sv-ticket{flex:1;border-radius:12px}.sv-ticket .l{padding:7px 10px}.sv-ticket small{font-size:8.5px;letter-spacing:.14em}.sv-ticket small svg{display:none}.sv-ticket .l b{font-size:11.5px}.sv-ticket .r{padding:7px 10px}.sv-ticket .r b{font-size:12.5px}.sv-ticket .r span{display:none}
+}
 `;
