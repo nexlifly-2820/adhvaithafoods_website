@@ -1470,6 +1470,18 @@ export default function HomePage() {
                 transform: scale(1.06);
                 box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
               }
+              /* Mobile: smaller cards, the photo sits right under its card, two cards visible */
+              @media (max-width: 640px) {
+                .cauldron-recipes-track { gap: 14px !important; animation-duration: 26s !important; }
+                .cauldron-recipe-item { width: 176px !important; height: 318px !important; margin-right: 0 !important; }
+                .cauldron-text-card { width: 166px !important; height: 166px !important; left: 5px !important; top: 0 !important; padding: 0.85rem !important; border-radius: 14px !important; }
+                .cauldron-recipe-item:nth-child(even) .cauldron-text-card { top: 28px !important; }
+                .cauldron-text-card p { font-size: 0.74rem !important; margin-bottom: 0.5rem !important; -webkit-line-clamp: 5 !important; }
+                .cauldron-text-card > div { font-size: 0.62rem !important; }
+                .cauldron-floating-graphic { width: 124px !important; height: 124px !important; left: 26px !important; top: 178px !important; }
+                .cauldron-recipe-item:nth-child(even) .cauldron-floating-graphic { top: 202px !important; }
+                .cauldron-show-more-btn { font-size: 1.05rem !important; padding: 0.9rem 2.4rem !important; }
+              }
             `}</style>
           </div>
         </section>
