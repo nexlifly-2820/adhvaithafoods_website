@@ -103,7 +103,10 @@ function QuickOrder({ shop, web }) {
     const list = (fav || []).map((x) => findShopProduct(catalog, x?.name)).filter((p) => p && firstVar(p));
     const src = list.length ? list : (catalog.products || []).filter(firstVar);
     const seen = new Set();
-    return src.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 8).map((p) => ({ p }));
+    const top = src.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 8);
+    // keep one grocery in Amma's favourites
+    const g = (catalog?.products || []).find((p) => p.category === 'groceries' && !p.hidden && firstVar(p));
+    return (g && !top.some((p) => p.category === 'groceries') ? [...top.slice(0, 7), g] : top).map((p) => ({ p }));
   }, [catalog, fav]);
 
   const mine = token && usual.length > 0;

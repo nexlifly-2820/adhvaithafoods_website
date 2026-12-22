@@ -97,14 +97,30 @@ export default function HomeStorefront() {
     const list = (fav || []).map((x) => findShopProduct(catalog, x?.name)).filter((p) => p && firstVar(p));
     const src = list.length ? list : products;
     const seen = new Set();
-    return src.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 6);
+    const top = src.filter((p) => (seen.has(p.name) ? false : seen.add(p.name))).slice(0, 6);
+    // keep one grocery card in the row
+    const g = products.find((p) => p.category === 'groceries');
+    if (g && !top.some((p) => p.category === 'groceries')) return [...top.slice(0, 5), g];
+    return top;
   }, [fav, catalog, products]);
 
   const deals = useMemo(() => products
     .map((p) => { const v = firstVar(p); return { p, v, off: v.mrp > v.price ? Math.round((1 - v.price / v.mrp) * 100) : 0 }; })
-    .sort((a, b) => b.off - a.off).slice(0, 16), [products]);
+    .sort((a, b) => b.off - a.off)
+    // best 14 deals + 2 groceries, so kitchen staples show here too
+    .filter((d, _, all) => d.p.category !== 'groceries' || all.filter((x) => x.p.category === 'groceries').indexOf(d) < 2)
+    .sort((a, b) => (a.p.category === 'groceries') - (b.p.category === 'groceries'))
+    .filter((d, i, all) => d.p.category === 'groceries' || i < 14 || all.length <= 16)
+    .slice(0, 16)
+    .sort((a, b) => b.off - a.off), [products]);
 
-  const favs = useMemo(() => products.filter((p) => !loved.includes(p)).slice(0, 10), [products, loved]);
+  const favs = useMemo(() => {
+    const pool = products.filter((p) => !loved.includes(p));
+    const g = pool.filter((p) => p.category === 'groceries').slice(0, 2);
+    const rest = pool.filter((p) => p.category !== 'groceries');
+    return [...rest.slice(0, 4), ...g, ...rest.slice(4)].slice(0, 10);
+  }, [products, loved]);
+  const grocFrom = useMemo(() => Math.min(Infinity, ...products.filter((p) => p.category === 'groceries').map((p) => firstVar(p)?.price || Infinity)), [products]);
 
   const cb = bundles?.combo;
   const best = Math.max(0, ...((cb?.tiers || []).map((t) => Number(t.percent) || 0)));
@@ -112,6 +128,7 @@ export default function HomeStorefront() {
   const offers = [
     cb?.enabled !== false && { href: '/combo-box', tab: ['Ambhujakshi', 'Combo Box'], title: 'Pick, Pack, Save.', sub: best ? `Any jars in one box, up to ${best}% off.` : 'Your favourite jars, packed in one box.', cta: 'Build now', img: '/images/bowls/pickle_gongura.png', bg: '#F3E6D2', fg: '#2A120A', btn: ['#2A120A', '#fff'] },
     bundles?.pairing?.enabled !== false && pairPrices.length > 0 && { href: '/pairing', tab: ["Amma's", 'Pairing'], title: 'Made for each other.', sub: `Two jars that belong together, from ${rupees(Math.min(...pairPrices))}.`, cta: 'Shop pairs', img: '/images/bowls/sp_kura_karam_podi.png', bg: '#F6D9CF', fg: '#2A120A', btn: ['#5A1A12', '#fff'] },
+    Number.isFinite(grocFrom) && { href: '/products?category=Groceries#shop', tab: ['Kitchen', 'Groceries'], title: 'Pantry essentials.', sub: `Flours, spices & rock salt from ${rupees(grocFrom)}.`, cta: 'Shop now', img: '/images/cutouts/ragi-flour.png', bg: '#E4EDD3', fg: '#2F4A1C', btn: ['#2F4A1C', '#fff'] },
     coupon && { href: '/offers', tab: ['Use code', coupon.code], title: coupon.type === 'percent' || coupon.type === 'percentage' ? `${coupon.value}% off today.` : coupon.type === 'free_delivery' || coupon.type === 'freeship' ? 'Free delivery today.' : `Flat ${rupees(coupon.value)} off.`, sub: coupon.title || (coupon.minOrder ? `On orders above ${rupees(coupon.minOrder)}.` : 'Applied at checkout.'), cta: 'View offers', img: '/images/bowls/sweet_sunnunda_laddu.png', bg: '#2D2014', fg: '#F0C25A', btn: ['#F0C25A', '#2A120A'], dark: true },
   ].filter(Boolean);
 

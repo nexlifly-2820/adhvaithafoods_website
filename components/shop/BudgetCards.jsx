@@ -15,8 +15,9 @@ const CAT_LINK = {
   podis: '/products?category=Salts,%20spices,%20soups#shop',
   snacks: '/products?category=Ready-to-eat%20savouries#shop',
   sweets: '/products?category=Indian%20Sweets%20%26%20Snacks#shop',
+  groceries: '/products?category=Groceries#shop',
 };
-const TINTS = { pickles: ['#F8E1D2', '#F3D3C0'], podis: ['#F6D3C6', '#F1C6B6'], snacks: ['#F7E5B8', '#F2DDB0'], sweets: ['#F6DEC9', '#F3D8C0'], combo: ['#E2EDDA', '#D8E6CE'] };
+const TINTS = { pickles: ['#F8E1D2', '#F3D3C0'], podis: ['#F6D3C6', '#F1C6B6'], snacks: ['#F7E5B8', '#F2DDB0'], sweets: ['#F6DEC9', '#F3D8C0'], combo: ['#E2EDDA', '#D8E6CE'], groceries: ['#E4EDD3', '#D9E6C4'] };
 
 function useProducts() {
   const { catalog } = useShop();
@@ -78,12 +79,18 @@ export default function BudgetCards() {
       if (items.length >= 4) out.push({ key: 'combo', accent: `Up to ${pct}% off`, title: 'Combo Box picks', link: '/combo-box', linkText: 'Build your box', items, href: () => '/combo-box', tint: () => TINTS.combo[0], sticker: () => <Sticker top="Save" val={`${pct}%`} /> });
     }
     // 3 & 4. categories (snacks, sweets; podis/pickles fill in if one is short)
+    // groceries always keep one card (the last one) when there are 4+ grocery products
+    const groc = list.filter((p) => p.category === 'groceries').length >= 4;
     const cats = [['snacks', 'Tea-time snacks'], ['sweets', 'Sweets & laddus'], ['podis', 'Karam podis'], ['pickles', 'Andhra pickles']];
     for (const [c, t] of cats) {
-      if (out.length >= 4) break;
+      if (out.length >= (groc ? 3 : 4)) break;
       const items = list.filter((p) => p.category === c).sort((a, b) => cheapest(a).price - cheapest(b).price).slice(0, 4);
       if (items.length < 4) continue;
       out.push({ key: c, accent: `Starting ${rupees(cheapest(items[0]).price)}`, title: t, link: CAT_LINK[c], linkText: 'See all', items, tint: (p, i) => TINTS[c][i % 2], sticker: (p) => <Sticker top="From" val={rupees(cheapest(p).price)} /> });
+    }
+    if (groc) {
+      const items = list.filter((p) => p.category === 'groceries').sort((a, b) => cheapest(a).price - cheapest(b).price).slice(0, 4);
+      out.push({ key: 'groceries', accent: `Starting ${rupees(cheapest(items[0]).price)}`, title: 'Kitchen groceries', link: CAT_LINK.groceries, linkText: 'See all', items, tint: (p, i) => TINTS.groceries[i % 2], sticker: (p) => <Sticker top="From" val={rupees(cheapest(p).price)} /> });
     }
     return out.slice(0, 4);
   }, [list, bundles, catalog]);
