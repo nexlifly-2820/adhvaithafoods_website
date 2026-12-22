@@ -22,7 +22,7 @@ import SpecialsSidebar from '@/components/shop/SpecialsSidebar';
 // Constants extracted to avoid magic strings and improve maintainability
 const FILTER_ALL = 'All';
 // our category names for the website's product groups
-const CAT_LABEL = { 'Prepared Foods': 'Pickles', 'Salts, spices, soups': 'Podis & Powders', 'Ready-to-eat savouries': 'Snacks', 'Indian Sweets & Snacks': 'Sweets' };
+const CAT_LABEL = { 'Prepared Foods': 'Pickles', 'Salts, spices, soups': 'Podis & Powders', 'Ready-to-eat savouries': 'Snacks', 'Indian Sweets & Snacks': 'Sweets', 'Groceries': 'Groceries' };
 const SORT_FEATURED = 'Featured';
 const SORT_TOP_RATED = 'Top Rated';
 const DISPLAY_WEIGHT = 'min 250g - 2kg';
@@ -37,7 +37,8 @@ const CATEGORIES = [
   'Prepared Foods',
   'Ready-to-eat savouries',
   'Salts, spices, soups',
-  'Indian Sweets & Snacks'
+  'Indian Sweets & Snacks',
+  'Groceries'
 ];
 
 const SORT_OPTIONS = [SORT_FEATURED, SORT_TOP_RATED]; // Removed price sort options since price is removed
@@ -405,6 +406,7 @@ function FilterSidebar({
             { id: 'Salts, spices, soups', label: 'Podis & Powders' },
             { id: 'Ready-to-eat savouries', label: 'Snacks' },
             { id: 'Indian Sweets & Snacks', label: 'Sweets' },
+            { id: 'Groceries', label: 'Groceries' },
           ].map((item) => {
             const isChecked = dietaryFilters.includes(item.id);
             return (
@@ -874,6 +876,22 @@ function ProductsContent() {
                   <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
                 </svg>
                 <span>Sweets</span>
+              </button>
+
+              {/* Tab 6: Groceries with Green Starburst */}
+              <button
+                type="button"
+                className={`discover-tab-btn ${activeCategory === 'Groceries' ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveCategory('Groceries');
+                  const el = document.getElementById('shop');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#5E8C3A" style={{ flexShrink: 0 }}>
+                  <path d="M12 1.5L13.8 5.2L17.8 4.3L17.9 8.4L22 9.4L20.2 13.1L22.8 16.2L19 17.6L18.9 21.7L14.8 20.8L13 24.5L10.3 21.4L6.4 22.8L6.3 18.7L2.2 17.7L4 14L1.4 10.9L5.2 9.5L5.3 5.4L9.4 6.4L11.2 2.7L12 1.5Z" />
+                </svg>
+                <span>Groceries</span>
               </button>
             </div>
           </div>

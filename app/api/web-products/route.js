@@ -75,7 +75,7 @@ async function legacyProducts() {
 }
 
 const key = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const WEB_CAT = { pickles: 'Prepared Foods', powders: 'Salts, spices, soups', snacks: 'Ready-to-eat savouries', sweets: 'Indian Sweets & Snacks' };
+const WEB_CAT = { pickles: 'Prepared Foods', powders: 'Salts, spices, soups', snacks: 'Ready-to-eat savouries', sweets: 'Indian Sweets & Snacks', groceries: 'Groceries' };
 
 /** Every product in the shop (Admin → Products) must have a page, even if the old website list doesn't have it yet. */
 async function withShopProducts(list) {
@@ -90,7 +90,7 @@ async function withShopProducts(list) {
       const img = String((/^https?:\/\//.test(p.image || '') ? p.image : '') || old?.img || '').replace(SITE_HOSTS, '') || '/images/products/mango-pickle-real.jpg';
       out.push({
         id: p.id, shopId: p.id, name: p.name,
-        category: WEB_CAT[String(p.category || '').toLowerCase()] || old?.category || 'Prepared Foods',
+        category: WEB_CAT[String(p.category || '').toLowerCase()] || (/grocer/i.test(p.categoryName || '') ? 'Groceries' : '') || old?.category || 'Prepared Foods',
         img, images: [img], image_url: img,
         desc: p.description || old?.desc || '', productDescription: p.description || old?.desc || '',
         spice: p.spice || old?.spice || 3,

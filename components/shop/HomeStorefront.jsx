@@ -21,6 +21,7 @@ const STORES = [
   { label: 'Podis Store', href: '/products?category=Salts,%20spices,%20soups#shop', img: '/images/bowls/sp_kura_karam_podi.png', bg: '#F6CFC0' },
   { label: 'Snacks Store', href: '/products?category=Ready-to-eat%20savouries#shop', img: '/images/bowls/snack_khara_mixture.png', bg: '#F7E2B0' },
   { label: 'Sweets Store', href: '/products?category=Indian%20Sweets%20%26%20Snacks#shop', img: '/images/bowls/sweet_sunnunda_laddu.png', bg: '#F3E3C8' },
+  { label: 'Groceries Store', href: '/products?category=Groceries#shop', img: '/images/cutouts/ragi-flour.png', bg: '#E4EDD3' },
   { label: 'Combo Box', href: '/combo-box', img: '/images/bowls/pickle_gongura.png', bg: '#D9E8D2' },
   { label: 'Art of Pairing', href: '/pairing', img: '/images/bowls/pickle_usirikaya.png', bg: '#E9D7F0' },
   { label: 'Offers', href: '/offers', img: '/images/bowls/sweet_dryfruit_laddu.png', bg: '#FBE7A6' },

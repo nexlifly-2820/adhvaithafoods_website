@@ -14,6 +14,7 @@ const CATS = [
   { label: 'Podis', match: ['salts, spices, soups', 'salt_spices', 'podi', 'masala', 'powder'], bowl: 'Idli Karam Podi', link: '/products?category=Salts,%20spices,%20soups#shop' },
   { label: 'Snacks', match: ['ready-to-eat savouries', 'savour', 'snack'], bowl: 'Chakinalu', link: '/products?category=Ready-to-eat%20savouries#shop' },
   { label: 'Sweets', match: ['indian sweets', 'sweet', 'laddu'], bowl: 'Sunnunda Laddu', link: '/products?category=Indian%20Sweets%20%26%20Snacks#shop' },
+  { label: 'Groceries', match: ['grocer'], bowl: 'Ragi Flour', link: '/products?category=Groceries#shop' },
 ];
 const SHOW = 8;
 const inCat = (p, c) => { const k = String(p?.category || '').toLowerCase(); return c.match.some((m) => k.includes(m)); };

@@ -132,6 +132,7 @@ export default function Footer() {
     { label: 'Salts, Spices & Soups', href: '/products?category=Salts,%20spices,%20soups#shop' },
     { label: 'Ready-to-eat Savouries', href: '/products?category=Ready-to-eat%20savouries#shop' },
     { label: 'Indian Sweets & Snacks', href: '/products?category=Indian%20Sweets%20%26%20Snacks#shop' },
+    { label: 'Groceries', href: '/products?category=Groceries#shop' },
     { label: 'Shop All Products', href: '/products#shop' },
   ];
 

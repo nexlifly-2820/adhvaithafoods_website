@@ -112,6 +112,13 @@ const HOME_CATEGORY_ROWS = [
     eyebrow: 'PURE GHEE & JAGGERY DELIGHTS',
     categoryKey: 'Indian Sweets & Snacks',
     defaultNames: ['Sunnunda Laddu', 'Dry Fruits Laddu', 'Millets Laddu', 'Palli Patti']
+  },
+  {
+    id: 'groceries',
+    name: 'Kitchen Groceries',
+    eyebrow: 'FLOURS, WHOLE SPICES & POWDERS',
+    categoryKey: 'Groceries',
+    defaultNames: ['Ragi Flour', 'Jeera', 'Rock Salt', 'Coriander Powder']
   }
 ];
 

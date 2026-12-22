@@ -12,6 +12,7 @@ const CATEGORIES = [
   { title: 'Podis & masalas', sub: 'Stone-ground karam podis and spice blends', mega: 'cat-podis.jpg', img: '/images/bowls/sp_kura_karam_podi.png', href: '/products?category=Salts,%20spices,%20soups#shop', key: 'powders' },
   { title: 'Snacks', sub: 'Chekkalu, mixture, chakinalu, papads', mega: 'cat-snacks.jpg', img: '/images/bowls/snack_khara_mixture.png', href: '/products?category=Ready-to-eat%20savouries#shop', key: 'snacks' },
   { title: 'Sweets', sub: 'Laddus, sunnundalu and festive sweets', mega: 'cat-sweets.jpg', img: '/images/bowls/sweet_dryfruit_laddu.png', href: '/products?category=Indian%20Sweets%20%26%20Snacks#shop', key: 'sweets' },
+  { title: 'Groceries', sub: 'Flours, whole spices, powders and rock salt', mega: 'cat-podis.jpg', img: '/images/cutouts/jeera.png', href: '/products?category=Groceries#shop', key: 'groceries' },
 ];
 
 const PROMISES = [

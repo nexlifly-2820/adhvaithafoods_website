@@ -17,7 +17,7 @@ const THEME = {
   cream: { head: 'linear-gradient(135deg,#f6e3c6,#fbefdc)', ink: '#5a1a12', accent: '#c4603a', body: '#fffdf8' },
 };
 // catalogue category → website Products page filter
-const CAT_LINK = { pickles: 'Prepared Foods', powders: 'Salts, spices, soups', snacks: 'Ready-to-eat savouries', sweets: 'Indian Sweets & Snacks' };
+const CAT_LINK = { pickles: 'Prepared Foods', powders: 'Salts, spices, soups', snacks: 'Ready-to-eat savouries', sweets: 'Indian Sweets & Snacks', groceries: 'Groceries' };
 const catHref = (name) => {
   const k = String(name || '').toLowerCase();
   return CAT_LINK[k] ? `/products?category=${encodeURIComponent(CAT_LINK[k])}#shop` : `/products?q=${encodeURIComponent(name)}#shop`;
@@ -380,7 +380,7 @@ const FALLBACK_SHOWCASE = {
     { label: 'Best sellers', source: 'bestsellers' }, { label: 'Fresh picks', source: 'fresh' }, { label: 'Most loved', source: 'loved' },
     { label: "Amma's specials", source: 'specials' }, { label: 'Art of Pairing', source: 'pairing' }, { label: 'Under ₹199', source: 'under', value: '199' },
     { label: 'Pickles', source: 'category', value: 'Pickles' }, { label: 'Podis', source: 'category', value: 'Powders' },
-    { label: 'Snacks', source: 'category', value: 'Snacks' }, { label: 'Sweets', source: 'category', value: 'Sweets' },
+    { label: 'Snacks', source: 'category', value: 'Snacks' }, { label: 'Sweets', source: 'category', value: 'Sweets' }, { label: 'Groceries', source: 'category', value: 'Groceries' },
   ],
 };
 const PETAL_COLORS = ['#0f7a86', '#c4603a', '#2f7a52', '#8b2a1c', '#d4751a'];

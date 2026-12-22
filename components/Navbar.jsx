@@ -34,6 +34,7 @@ const PRODUCT_CATEGORIES = [
   { title: 'SALTS, SPICES, SOUPS', sub: 'Aromatic Masalas & Podis', img: '/images/products/biryani-masala.jpg', href: '/products?category=Salts,%20spices,%20soups#shop', iconBg: '#FFF8E1' },
   { title: 'READY-TO-EAT SAVOURIES', sub: 'Crunchy Snacks & Namkeen', img: '/images/products/chakodi.jpg', href: '/products?category=Ready-to-eat%20savouries#shop', iconBg: '#E8F5E9' },
   { title: 'INDIAN SWEETS & SNACKS', sub: 'Traditional Sweets & Laddus', img: '/images/products/Dry_Fruits_Laddu_(premium_dry_fruits_laddu).jpeg', href: '/products?category=Indian%20Sweets%20%26%20Snacks#shop', iconBg: '#F3E5F5' },
+  { title: 'GROCERIES', sub: 'Flours, Spices & Rock Salt', img: '/images/cutouts/ragi-flour.png', href: '/products?category=Groceries#shop', iconBg: '#E8F0DA' },
 ];
 
 const DIETARY_TYPES = [

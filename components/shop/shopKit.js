@@ -79,6 +79,20 @@ export function mergeItems(defaults, over, map = {}) {
 }
 
 export const CUTOUTS = {
+  // Groceries
+  'ragi-flour': '/images/cutouts/ragi-flour.png',
+  'amla-powder': '/images/cutouts/amla-powder.png',
+  'tomato-powder': '/images/cutouts/tomato-powder.png',
+  'amchur-powder': '/images/cutouts/amchur-powder.png',
+  'rock-salt': '/images/cutouts/rock-salt.png',
+  'jeera': '/images/cutouts/jeera.png',
+  'jeera-powder': '/images/cutouts/jeera-powder.png',
+  'dhaniyalu': '/images/cutouts/dhaniyalu.png',
+  'coriander-powder': '/images/cutouts/coriander-powder.png',
+  'menthulu': '/images/cutouts/menthulu.png',
+  'menthi-powder': '/images/cutouts/menthi-powder.png',
+  'black-mustard': '/images/cutouts/black-mustard.png',
+
   'idli-karam-podi': '/images/cutouts/idli-karam-podi.png',
   'bellam-avakaya': '/images/cutouts/bellam-avakaya.png',
   'gongura-pickle': '/images/cutouts/gongura-pickle.png',
