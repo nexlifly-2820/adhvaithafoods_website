@@ -79,7 +79,7 @@ export const CUTOUTS = {
 };
 export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
 // Story/deal cards keep the original bowl art for these products
-const STORY_KEEP = new Set(["allu-chips", "bundhi", "chakinalu", "karam-janthukalu", "onion-whills", "nuvvula-papad", "rice-papad", "tomato-chilli-papad", "sunnunda-laddu", "dry-fruits-laddu", "gondh-laddu", "kova-gulab-jamun", "millets-laddu", "palli-patti", "thill-patti"]);
+const STORY_KEEP = new Set(["allu-chips", "bundhi", "chakinalu", "karam-janthukalu", "onion-whills", "nuvvula-papad", "rice-papad", "tomato-chilli-papad", "sunnunda-laddu", "dry-fruits-laddu", "gondh-laddu", "kova-gulab-jamun", "millets-laddu", "palli-patti", "thill-patti", "bellam-avakaya", "gongura-pickle", "allam-velluli-pickle", "usirikaya-pickle", "maagaya-pickle", "lemon-pickle", "pandu-mirapakaya", "tomato-pickle", "uppava"]);
 export function storyCutoutFor(name) { const k = slugify(name || ''); return STORY_KEEP.has(k) ? `/images/cutouts-story/${k}.png` : cutoutFor(name); }
 
 export function photoFor(list, name, given) {
