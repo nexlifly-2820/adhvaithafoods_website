@@ -108,10 +108,12 @@ export default function ProductView({ slug }) {
   const theme = useMemo(() => pageTheme(product?.name, info), [product, info]);
   const stamp = useMemo(() => {
     const f = (info?.features || []).map((x) => x.toLowerCase());
+    if (isGroc(info, product)) return { ring: 'CLEANED • SORTED • PACKED FRESH', big: '100%', small: 'NATURAL' };
     if (f.some((x) => x.includes('preserv'))) return { ring: 'NO PRESERVATIVES', big: '100%', small: 'NATURAL' };
     if (f.some((x) => x.includes('sun'))) return { ring: 'SUN CURED', big: 'AMMA', small: 'RECIPE' };
     return { ring: 'HANDMADE IN ANDHRA', big: 'AMMA', small: 'RECIPE' };
-  }, [info]);
+  }, [info, product]);
+  const groc = isGroc(info, product);
   const variants = (shop?.variants || []).filter((v) => v.price > 0);
   const v = variants.find((x) => x.label === pick) || variants.find((x) => x.inStock) || variants[0];
   const [extra, setExtra] = useState([]);
@@ -298,7 +300,7 @@ export default function ProductView({ slug }) {
             <li><Truck size={18} />{catalog?.delivery?.free ? `Free delivery above ${rupees(catalog.delivery.free)}` : 'Delivered across India'}</li>
             <li><ShieldCheck size={18} />Secure payment · UPI, cards{catalog?.codEnabled !== false ? ', COD' : ''}</li>
             <li><RotateCcw size={18} />Cancel any time before it ships</li>
-            <li><PackageCheck size={18} />Damaged jar? Report within 48 hours</li>
+            <li><PackageCheck size={18} />{groc ? 'Damaged pack?' : 'Damaged jar?'} Report within 48 hours</li>
           </ul>
           <div className="pv-asks" aria-label="Quick answers">
             {info?.ingredients?.length > 0 && <a href="#inside">What are the ingredients?</a>}
@@ -423,6 +425,9 @@ function Recommends({ items, catalog, cart, list }) {
   );
 }
 
+// groceries (flours, whole spices, salt) get their own wording instead of the pickle/podi text
+const isGroc = (info, product) => info?.category === 'groceries' || /grocer/i.test(String(info?.categoryName || product?.category || ''));
+
 // "THE ADHVAITHA Difference" — what you get with this product
 const FEAT_DESC = [
   [/preserv/, 'Nothing artificial — salt, oil and spices do the work.'],
@@ -442,16 +447,27 @@ function Chilli() {
     </svg>
   );
 }
+const GROC_DESC = [
+  [/preserv/, 'Nothing added — no colours, no preservatives.'],
+  [/clean|sort/, 'Cleaned and sorted by hand before packing.'],
+  [/natural|pure/, 'Pure and natural, just as it comes from the farm.'],
+  [/stone|ground|mill/, 'Ground fresh for a natural aroma and taste.'],
+];
 function Difference({ product, info }) {
   const items = [];
+  const groc = isGroc(info, product);
   for (const f of (info.features || []).slice(0, 3)) {
-    const hit = FEAT_DESC.find(([re]) => re.test(f.toLowerCase()));
-    items.push({ t: f, d: hit ? hit[1] : 'Made the way Amma makes it at home.' });
+    const hit = (groc ? GROC_DESC : FEAT_DESC).find(([re]) => re.test(f.toLowerCase()));
+    items.push({ t: f, d: hit ? hit[1] : groc ? 'Pure, everyday kitchen quality.' : 'Made the way Amma makes it at home.' });
   }
   if (info.process || info.processText) items.push({ t: info.process || 'Handmade', d: info.processText || 'Made in small batches with care.' });
-  if (info.origin) items.push({ t: 'Amma’s recipe', d: `A traditional recipe from ${info.origin}.` });
+  if (info.origin && !groc) items.push({ t: 'Amma’s recipe', d: `A traditional recipe from ${info.origin}.` });
   if (info.shelfLife) items.push({ t: 'Stays fresh', d: `${info.shelfLife}.${info.storage ? ' ' + info.storage : ''}` });
-  const extra = [
+  const extra = groc ? [
+    { t: 'Fresh stock', d: 'Packed fresh in small lots, so it reaches you full of aroma.' },
+    { t: 'Sealed pack', d: 'Packed in sealed, food-safe packs to keep out moisture.' },
+    { t: 'Everyday staple', d: 'A kitchen essential for daily cooking.' },
+  ] : [
     { t: 'Small batches', d: 'Cooked in small quantities so every jar tastes homemade.' },
     { t: 'Sealed & safe', d: 'Leak-proof sealed jars, packed with care for the journey.' },
     { t: 'Real spices', d: 'Whole spices, roasted and ground in our own kitchen.' },
@@ -487,6 +503,7 @@ function Seal({ top, big }) {
   );
 }
 function Quality({ product, info }) {
+  const groc = isGroc(info, product);
   const ings = info.ingredients || [];
   const feats = info.features || [];
   const f = feats.map((x) => x.toLowerCase());
@@ -494,20 +511,23 @@ function Quality({ product, info }) {
   if (f.some((x) => x.includes('preserv'))) seals.push({ big: 'NO', top: 'PRESERVATIVES' });
   if (f.some((x) => x.includes('sun'))) seals.push({ big: 'SUN', top: 'CURED' });
   if (f.some((x) => x.includes('oil') || x.includes('cold'))) seals.push({ big: 'COLD', top: 'PRESSED OIL' });
-  for (const d of [{ big: 'HAND', top: 'MADE' }, { big: 'SMALL', top: 'BATCH' }, { big: 'AMMA’S', top: 'RECIPE' }, { big: '100%', top: 'VEG' }]) if (seals.length < 4) seals.push(d);
+  const fill = groc
+    ? [{ big: '100%', top: 'NATURAL' }, { big: 'CLEAN', top: '& SORTED' }, { big: 'FRESH', top: 'PACKED' }, { big: '100%', top: 'VEG' }]
+    : [{ big: 'HAND', top: 'MADE' }, { big: 'SMALL', top: 'BATCH' }, { big: 'AMMA’S', top: 'RECIPE' }, { big: '100%', top: 'VEG' }];
+  for (const d of fill) if (seals.length < 4) seals.push(d);
   const text = ings.length
     ? `We start with ${ings.slice(0, -1).join(', ')}${ings.length > 1 ? ' and ' : ''}${ings[ings.length - 1]}${info.highlight ? `, made with ${info.highlight}` : ''}. ${info.processText || 'Cooked slowly in small batches, the way Amma does it at home.'}`
-    : (info.about ? info.about.split(/(?<=\.)\s/).slice(0, 2).join(' ') : `${product.name} is made in small batches with real ingredients, the way Amma does it at home.`);
+    : (info.about ? info.about.split(/(?<=\.)\s/).slice(0, 2).join(' ') : groc ? `${product.name}, cleaned and packed fresh for your kitchen.` : `${product.name} is made in small batches with real ingredients, the way Amma does it at home.`);
   return (
     <section className="pv-section pv-qual" id="inside" style={{ scrollMarginTop: 130 }}>
       <h2 className="pv-duo"><span className="pv-duo-a">Quality</span><span className="pv-duo-b">Ingredients</span></h2>
       <div className="pv-qual-card">
         <div className="pv-qual-l">
-          <h3>Real ingredients. Amma’s recipe.</h3>
+          <h3>{groc ? 'Pure and natural. Nothing added.' : 'Real ingredients. Amma’s recipe.'}</h3>
           <p>{text}</p>
           {ings.length > 0 && <div className="pv-qual-pills">{ings.slice(0, 8).map((g) => <span key={g}>{g}</span>)}</div>}
           {feats.length > 0 && <div className="pv-qual-pills feat">{feats.slice(0, 3).map((g) => <span key={g}>{g}</span>)}</div>}
-          <Link href="/how-we-make-it" className="pv-qual-link">See how we make it</Link>
+          {!groc && <Link href="/how-we-make-it" className="pv-qual-link">See how we make it</Link>}
         </div>
         <div className="pv-qual-r">
           {seals.slice(0, 4).map((x, i) => <Seal key={i} big={x.big} top={x.top} />)}
@@ -535,7 +555,7 @@ function About({ text }) {
 function buildFaqs(product, info, variants, pairs) {
   const name = product.name;
   const cat = String(info?.categoryName || product.category || '').toLowerCase();
-  const kind = /pickle|prepared/.test(cat) ? 'pickle' : /powder|spice|salt/.test(cat) ? 'podi' : /snack|savour/.test(cat) ? 'snack' : /sweet/.test(cat) ? 'sweet' : 'other';
+  const kind = isGroc(info, product) ? 'grocery' : /pickle|prepared/.test(cat) ? 'pickle' : /powder|spice|salt/.test(cat) ? 'podi' : /snack|savour/.test(cat) ? 'snack' : /sweet/.test(cat) ? 'sweet' : 'other';
   const feats = (info?.features || []).map((f) => f.toLowerCase());
   const spice = Number(info?.spice ?? product.spice) || 0;
   const out = [];
@@ -549,15 +569,18 @@ function buildFaqs(product, info, variants, pairs) {
     podi: `Mix it with hot rice and a spoon of ghee or sesame oil, or sprinkle it over idli, dosa and upma.`,
     snack: `Enjoy it with evening tea or coffee, pack it for travel, or serve it to guests.`,
     sweet: `Enjoy it after a meal or with a cup of milk, tea or coffee — it also makes a lovely gift.`,
+    grocery: `Use it in your everyday cooking — ${info?.description ? info.description.split(/(?<=\.)\s/).slice(1).join(' ') || 'just the way you would at home.' : 'just the way you would at home.'}`,
     other: `Use it in your everyday cooking just the way you would at home.`,
   }[kind];
-  out.push({ q: kind === 'sweet' || kind === 'snack' ? 'How do I enjoy it best?' : 'How do I eat it?', a: serve });
+  out.push({ q: kind === 'sweet' || kind === 'snack' ? 'How do I enjoy it best?' : kind === 'grocery' ? 'How do I use it?' : 'How do I eat it?', a: serve });
   if (info?.shelfLife) out.push({ q: 'How long does it last?', a: `${info.shelfLife} from the date of packing.${kind === 'pickle' ? ' Always use a dry spoon and keep the pieces under the oil.' : ''}` });
   if (info?.storage) out.push({ q: 'How should I store it?', a: info.storage });
   if (feats.some((f) => f.includes('preserv'))) out.push({ q: 'Does it have preservatives?', a: 'No. It is made the traditional way, without added preservatives.' });
   if (variants?.length > 1) out.push({ q: 'Which sizes can I buy?', a: `${variants.map((v) => v.label).join(', ')}. Pick the size above before adding to cart.` });
   if (pairs?.length) out.push({ q: 'What goes well with it?', a: `Try it as ${pairs.slice(0, 2).map((c) => `${c.a.name} + ${c.b.name}`).join(' or ')} — see “Goes beautifully with” below.` });
-  out.push({ q: 'Will the jar arrive safely?', a: 'Every jar is sealed and packed with care. If anything arrives damaged, tell us within 48 hours from My Orders and we will make it right.' });
+  out.push(kind === 'grocery'
+    ? { q: 'Will the pack arrive safely?', a: 'Every pack is sealed and packed with care. If anything arrives damaged, tell us within 48 hours from My Orders and we will make it right.' }
+    : { q: 'Will the jar arrive safely?', a: 'Every jar is sealed and packed with care. If anything arrives damaged, tell us within 48 hours from My Orders and we will make it right.' });
   return out.slice(0, 8);
 }
 
