@@ -25,6 +25,8 @@ link: '/products?category=Prepared%20Foods#shop',
     theme: { card: '#FBEBD8', h1: '#5A1A12', h2: '#8E3420', ink: '#FFF4E6', accent: '#7A2E17' } },
   { key: 'budget', tags: ['Small jars', 'Try them all', 'Big taste'], art: { dir: '/images/deals/budget/', pieces: [0, 1, 2, 3, 4, 5], sizes: [0.293, 0.185, 0.227, 0.149, 0.229, 0.178], fill: '#FFFFFF', ext: '#0B2E66', rib: '#FFD23F' }, fx: 'tag', word: '₹199', title: 'Under ₹199', pill: 'Small jars, big taste', video: '/videos/deals/under199.mp4', pick: 'budget', link: '/products#shop',
     theme: { card: '#E2EEF6', h1: '#18466B', h2: '#2E73A8', ink: '#F0F8FF', accent: '#1E5A88' } },
+  { key: 'groceries', tags: ['Cleaned & sorted', 'Stone-ground flours', 'Pure spices'], art: { dir: '/images/deals/groceries/', pieces: [0, 1, 2, 3], sizes: [0.2, 0.19, 0.18, 0.18], fill: '#FFFFFF', ext: '#2F4A1C', rib: '#FFD23F' }, fx: 'puff', word: 'PANTRY', title: 'Kitchen Groceries', pill: 'Flours, spices & rock salt', video: '/videos/deals/groceries.mp4', cat: 'groceries', link: '/products?category=Groceries#shop',
+    theme: { card: '#E4EDD3', h1: '#2F4A1C', h2: '#5E8C3A', ink: '#F4FAEC', accent: '#3E6A26' } },
 ];
 const ROWS = 4;
 const PROMO_AT = 0; // the full-card animated poster is the first card in the row
