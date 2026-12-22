@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, Plus, Minus, Zap, Gift, Truck, Wallet, Ticket } from 'lucide-react';
 import { useShop, loadCatalog, addToCart, setQty, lineKey, rupees, api } from './shopStore';
-import { cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
+import { storyCutoutFor as cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
 
 // ---- Edit the cards here -------------------------------------------------------------------
 // video: put the MP4 at public/videos/deals/<file>. If the file is missing, the animated banner is shown instead.
