@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import s from "./HowWeMakeIt.module.css";
+import { useSiteContent, siteSection, mergeItems } from "./shop/shopKit";
 
 const COLORS = ["#E9B48A", "#C9D7A8", "#F0C48C", "#E8A07A", "#D9B58A", "#EBC9A4", "#D98C6A"];
 
@@ -288,11 +289,15 @@ function useTrail(wrapRef, steps) {
 
 /* ───────────── page ───────────── */
 export default function HowWeMakeIt() {
+  // Words and photos come from Admin → Website & App Content (empty = the built-in steps above)
+  const site = siteSection(useSiteContent(), "web_how");
+  const steps = mergeItems(STEPS, site.steps);
+  const podis = mergeItems(PODI_TYPES, site.podis);
   const root = useRef(null);
   const trailWrap = useRef(null);
   useScrollVars(root);
   useReveal(root);
-  const trail = useTrail(trailWrap, STEPS.length);
+  const trail = useTrail(trailWrap, steps.length);
   const [activeMaki, setActiveMaki] = useState(null);
   const [showTopBtn, setShowTopBtn] = useState(false);
 
@@ -334,9 +339,9 @@ export default function HowWeMakeIt() {
           <Pol src="/images/process/stone-grinding.jpg" cls={s.h3} d={s.d3} i={2} a="h3" />
         </section>
 
-        {/* 2 · TIMELINE PROCESS STEPS */}
+        {/* 2 · TIMELINE PROCESS steps */}
         <div className={s.timeline}>
-          {STEPS.map((st, i) => {
+          {steps.map((st, i) => {
             const flip = i % 2 === 1;
             const first = i === 0;
 
@@ -505,19 +510,19 @@ export default function HowWeMakeIt() {
         {/* Spotlight Card at top-left (visible when podi hovered) */}
         {activeMaki !== null && (
           <div className={s.spotlightCard}>
-            <div className={s.popKicker}>{PODI_TYPES[activeMaki].name}</div>
-            <div className={s.popKanji}>{PODI_TYPES[activeMaki].kanji}</div>
+            <div className={s.popKicker}>{podis[activeMaki].name}</div>
+            <div className={s.popKanji}>{podis[activeMaki].kanji}</div>
             <div className={s.popTag}>
-              <span>{PODI_TYPES[activeMaki].tagA}</span>
-              <span>{PODI_TYPES[activeMaki].tagB}</span>
+              <span>{podis[activeMaki].tagA}</span>
+              <span>{podis[activeMaki].tagB}</span>
             </div>
-            <p className={s.popText}>{PODI_TYPES[activeMaki].desc}</p>
+            <p className={s.popText}>{podis[activeMaki].desc}</p>
           </div>
         )}
 
         {/* 4 Podi cutouts with labels */}
         <div className={s.makiTypesRow}>
-          {PODI_TYPES.map((podi, i) => (
+          {podis.map((podi, i) => (
             <div
               key={podi.id}
               className={`${s.makiItem} ${activeMaki === i ? s.makiItemActive : ""}`}

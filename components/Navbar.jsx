@@ -14,6 +14,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import MegaMenu from './MegaMenu';
 import CartButton from '@/components/shop/CartButton';
+import { useSiteContent, siteSection, mergeItems } from './shop/shopKit';
 
 /**
  * List of navigation links used in both desktop and mobile menus.
@@ -54,6 +55,10 @@ const FEATURED_MEGA_ITEM = {
 
 export default function Navbar() {
   const pathname = usePathname();
+  // Menu words and pictures come from Admin → Website & App Content (empty = the built-in menu above)
+  const navSite = siteSection(useSiteContent(), 'web_nav');
+  const navLinks = mergeItems(NAV_LINKS, navSite.links);
+  const productCats = mergeItems(PRODUCT_CATEGORIES, navSite.cats);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
@@ -131,7 +136,7 @@ export default function Navbar() {
 
             {/* Desktop Navigation Links */}
             <div style={{ display: 'flex', gap: 'clamp(1rem, 1.8vw, 1.9rem)', alignItems: 'center' }} className="desk-nav">
-              {NAV_LINKS.filter((l) => l.label !== 'Home' && l.label !== 'Contact').map((link) => {
+              {navLinks.filter((l) => l.href !== '/' && l.href !== '/contact').map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
                 const isProducts = link.label === 'Products';
                 
@@ -229,7 +234,7 @@ export default function Navbar() {
               animation: 'fadeInDown 0.35s ease',
             }}
           >
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <div key={link.href}>
                 <div style={{ display: 'flex', alignItems: 'center', borderBottom: link.label !== 'Products' ? '1px solid rgba(139,94,60,0.1)' : 'none' }}>
                   <Link
@@ -278,7 +283,7 @@ export default function Navbar() {
                 {/* Mobile Submenu for Products */}
                 {link.label === 'Products' && isMobileProductsOpen && (
                   <div style={{ paddingLeft: '1rem', borderBottom: '1px solid rgba(139,94,60,0.1)', paddingBottom: '0.5rem' }}>
-                    {PRODUCT_CATEGORIES.map((cat, i) => (
+                    {productCats.map((cat, i) => (
                       <Link
                         key={i}
                         href={cat.href}

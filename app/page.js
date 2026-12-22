@@ -722,7 +722,8 @@ export default function HomePage() {
                 });
               const fallbackImg = fallbackItem ? fallbackItem.img : '/images/products/mango-pickle-real.jpg';
               const remoteImg = (p.images && p.images.length > 0 && p.images[0]) ? p.images[0] : p.img;
-              const chosenImg = (fallbackItem && fallbackItem.img) ? fallbackItem.img : (remoteImg || fallbackImg);
+              // shared products (Admin → Products) bring their own website photo — same rule as the Products page
+              const chosenImg = p.shared && remoteImg ? remoteImg : (fallbackItem && fallbackItem.img) ? fallbackItem.img : (remoteImg || fallbackImg);
               return {
                 ...p,
                 id: p.id || Math.random().toString(),
@@ -739,8 +740,9 @@ export default function HomePage() {
         }
 
         // Combine API products and local ALL_PRODUCTS (API products take precedence if same id)
+        // Built-in list is only used when the admin list could not be loaded, so products removed in the admin stay removed.
         const combinedProducts = [...apiProducts];
-        for (const localP of ALL_PRODUCTS) {
+        if (!apiProducts.length) for (const localP of ALL_PRODUCTS) {
           if (!combinedProducts.find(p => p.id === localP.id || p.name === localP.name)) {
             combinedProducts.push(localP);
           }
