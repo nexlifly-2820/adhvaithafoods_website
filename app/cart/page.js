@@ -8,6 +8,7 @@ import { colorFor } from '@/components/shop/productColors';
 import ShopShell from '@/components/shop/ShopShell';
 import CartSuggest from '@/components/shop/CartSuggest';
 import { CartBoost } from '@/components/shop/BudgetCards';
+import { cutoutFor } from '@/components/shop/shopKit';
 import { useShop, api, loadCatalog, repriceCart, setQty, removeLine, lineKey, rupees, cartCount, imgSrc, findShopProduct, comboOf, bundleFields } from '@/components/shop/shopStore';
 
 const COUPON_KEY = 'aj_web_coupon';
@@ -122,7 +123,7 @@ export default function CartPage() {
                 return (
                   <article key={k} className={`kc-line ${out ? 'out' : ''}`}>
                     <div className="kc-pic" style={{ background: `radial-gradient(circle at 50% 40%, ${c1} 0%, ${c2} 100%)` }}>
-                      <img src={imgSrc(x.image)} alt="" onError={(e) => { e.currentTarget.src = '/images/products/mango-pickle-real.jpg'; }} />
+                      <img src={cutoutFor(x.name) || imgSrc(x.image)} alt="" onError={(e) => { e.currentTarget.src = '/images/products/mango-pickle-real.jpg'; }} />
                     </div>
                     <div className="kc-body">
                       <div className="kc-top">
@@ -409,14 +410,14 @@ export default function CartPage() {
         .kc-empty p{color:#7a6457;margin:0 0 1.3rem}
         .kc-mbar{display:none}
         @media (max-width:980px){
-          .kc-grid{grid-template-columns:1fr}.kc-side{position:static}
+          .kc-grid{grid-template-columns:minmax(0,1fr)}.kc-grid>*{min-width:0}.kc-side{position:static}
           .kc-steps{display:none}
           .kc{padding-bottom:90px}
           .kc-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:linear-gradient(90deg,#6d1424,#45091a);color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:1rem}
           .kc-mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}.kc-mbar b{font-family:'Playfair Display',system-ui,sans-serif;font-size:1.4rem}
         }
         @media (max-width:600px){
-          .kc-line{grid-template-columns:104px 1fr}.kc-pic{min-height:120px}
+          .kc-line{grid-template-columns:104px minmax(0,1fr)}.kc-pic{min-height:120px}
           .kc-body{padding:.85rem}
           .kc-amt b{font-size:1.1rem}
           .kc-empty{grid-template-columns:1fr;text-align:center}.kc-empty img{max-width:260px;margin:0 auto}
