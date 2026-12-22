@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, Plus, Minus, Zap, Gift, Truck, Wallet, Ticket } from 'lucide-react';
 import { useShop, loadCatalog, addToCart, setQty, lineKey, rupees, api } from './shopStore';
-import { storyCutoutFor as cutoutFor, photoFor, FALLBACK_IMG, useBundles } from './shopKit';
+import { storyCutoutFor as cutoutFor, photoFor, FALLBACK_IMG, useBundles, useSiteContent, siteSection, sectionOn, pick, mergeItems } from './shopKit';
 
 // ---- Edit the cards here -------------------------------------------------------------------
 // video: put the MP4 at public/videos/deals/<file>. If the file is missing, the animated banner is shown instead.
@@ -275,8 +275,12 @@ function Row({ p, accent, cart, photo }) {
   );
 }
 
-export default function DealCards({ title = 'Deals from Amma’s kitchen' }) {
+export default function DealCards({ title: titleProp = 'Deals from Amma’s kitchen' }) {
   const { catalog, cart } = useShop();
+  // Titles, ribbon lines, taglines and on/off come from Admin → Website & App Content (empty = DEALS above)
+  const site = siteSection(useSiteContent(), 'deals');
+  const title = pick(site, 'heading', titleProp);
+  const deals = useMemo(() => mergeItems(DEALS, site.cards), [site]);
   useEffect(() => { loadCatalog(); }, []);
   const rowRef = useRef(null);
   const { data: bundles } = useBundles();
@@ -297,8 +301,8 @@ export default function DealCards({ title = 'Deals from Amma’s kitchen' }) {
   const photo = (p) => cutoutFor(p.name) || photoFor([], p.name, p.image) || FALLBACK_IMG;
   const cards = useMemo(() => {
     const all = (catalog?.products || []).filter((p) => !p.hidden && cheapest(p));
-    return DEALS.map((d) => ({ d, items: pickItems(all, d) })).filter((c) => c.items.length >= 2);
-  }, [catalog]);
+    return deals.map((d) => ({ d, items: pickItems(all, d) })).filter((c) => c.items.length >= 2);
+  }, [catalog, deals]);
 
   // Auto-scroll one card at a time; pauses while the customer touches or hovers.
   useEffect(() => {
@@ -316,7 +320,7 @@ export default function DealCards({ title = 'Deals from Amma’s kitchen' }) {
     return () => clearInterval(t);
   }, [cards.length]);
 
-  if (!cards.length) return null;
+  if (!cards.length || !sectionOn(site)) return null;
   const hold = () => { pause.current = true; };
   const release = () => { pause.current = false; };
 

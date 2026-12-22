@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useSiteContent, siteSection, sectionOn, mergeItems } from './shop/shopKit';
 
 const PROMISE_STORIES = [
   {
@@ -69,16 +70,21 @@ const SOCIAL_CARDS = [
 
 export default function AdhvaithaPromise() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  // Words, pictures and on/off come from Admin → Website & App Content (empty = the stories above)
+  const sec = siteSection(useSiteContent(), 'web_promise');
+  const stories = mergeItems(PROMISE_STORIES, sec.stories);
+  const social = mergeItems(SOCIAL_CARDS, sec.social);
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? PROMISE_STORIES.length - 1 : prev - 1));
+    setCurrentSlide((prev) => (prev === 0 ? stories.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === PROMISE_STORIES.length - 1 ? 0 : prev + 1));
+    setCurrentSlide((prev) => (prev === stories.length - 1 ? 0 : prev + 1));
   };
 
-  const story = PROMISE_STORIES[currentSlide];
+  const story = stories[currentSlide] || stories[0];
+  if (!sectionOn(sec)) return null;
 
   return (
     <section id="adhvaitha-promise" className="adhvaitha-promise-section">
@@ -550,7 +556,7 @@ export default function AdhvaithaPromise() {
 
             {/* Right Column: 5 Tall Vertical Photo Cards */}
             <div className="promise-cards-row">
-              {SOCIAL_CARDS.map((card, idx) => (
+              {social.map((card, idx) => (
                 <div key={idx} className="promise-card-item">
                   <img src={card.src} alt={card.alt} />
                   <div className="promise-card-caption-overlay">

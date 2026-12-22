@@ -16,6 +16,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./SignatureSection.module.css";
+import { useSiteContent, siteSection, sectionOn, pick, mergeItems } from "./shop/shopKit";
 
 // ---- Edit your four cards here ----------------------------------------
 const CARDS = [
@@ -63,6 +64,10 @@ const CARDS = [
 // -----------------------------------------------------------------------
 
 export default function SignatureSection() {
+  // Words, pictures and on/off come from Admin → Website & App Content (empty = the cards above)
+  const sec = siteSection(useSiteContent(), "web_signature");
+  if (!sectionOn(sec)) return null;
+  const cards = mergeItems(CARDS, sec.cards);
   return (
     <section id="signature-section" className={styles.frame} aria-labelledby="sig-title">
       <div className={styles.panel}>
@@ -72,13 +77,13 @@ export default function SignatureSection() {
           <MangoDoodle className={`${styles.doodle} ${styles.mango}`} />
 
           <h2 id="sig-title" className={styles.title}>
-            <span className={styles.big}>SIGNATURE</span>
-            <span className={styles.script}>foods</span>
+            <span className={styles.big}>{pick(sec, "big", "SIGNATURE")}</span>
+            <span className={styles.script}>{pick(sec, "script", "foods")}</span>
           </h2>
         </div>
 
         <div className={styles.cards}>
-          {CARDS.map((c) => (
+          {cards.map((c) => (
             <Link
               key={c.name}
               href={c.href}

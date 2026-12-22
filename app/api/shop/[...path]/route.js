@@ -7,7 +7,7 @@ const ALLOW = [
   /^auth\/login-config$/,
   /^auth\/wa\/(start|status)$/,
   /^auth\/wa\/otp\/(send|verify)$/,
-  /^shop\/(catalog|bundles|reviews|stock-alert|specials|home-rails|app-sections)$/,
+  /^shop\/(catalog|bundles|reviews|stock-alert|specials|home-rails|app-sections|site-content)$/,
   /^reviews\/submit$/,
   /^shop-settings$/,
   /^delivery\/check$/,

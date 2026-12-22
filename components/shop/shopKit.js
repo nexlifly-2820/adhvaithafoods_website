@@ -1,7 +1,7 @@
 'use client';
 // Shared helpers for the shop pages: product links, the website product list, bundles, shop settings.
 import { useEffect, useState } from 'react';
-import { api } from './shopStore';
+import { api, bumpShop } from './shopStore';
 
 export const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 export const productHref = (p) => `/products/${slugify(p?.name)}`;
@@ -29,6 +29,7 @@ export function loadWebProducts() {
   return webPromise;
 }
 export function useWebProducts() {
+  useEffect(() => { loadSiteContent(); }, []);
   const [list, setList] = useState(webCache);
   useEffect(() => { let on = true; loadWebProducts().then((l) => on && setList(l)); return () => { on = false; }; }, []);
   return list;
@@ -36,6 +37,47 @@ export function useWebProducts() {
 
 /** A real website photo for a product name (app pictures don't exist on the website). */
 // Transparent "bowl" photos for banners/cards. Add one line per product: 'product-slug': '/images/cutouts/file.png'
+
+// ---------- Website & App content from the admin (Admin → Website & App Content) ----------
+// Only what the admin changed comes back; everything else keeps the built-in words and pictures.
+let siteContent = { sections: {}, bowls: {} };
+let sitePromise = null;
+const siteListeners = new Set();
+export function loadSiteContent() {
+  if (!sitePromise && typeof window !== 'undefined') {
+    sitePromise = api('shop/site-content').then(({ ok, data }) => {
+      if (ok && data) { siteContent = { sections: data.sections || {}, bowls: data.bowls || {} }; siteListeners.forEach((l) => l(siteContent)); if (Object.keys(siteContent.bowls).length) bumpShop(); }
+      return siteContent;
+    }).catch(() => siteContent);
+  }
+  return sitePromise || Promise.resolve(siteContent);
+}
+// start loading as soon as any shop component is on the page
+if (typeof window !== 'undefined') setTimeout(() => { loadSiteContent(); }, 0);
+
+export function useSiteContent() {
+  const [c, setC] = useState(siteContent);
+  useEffect(() => { siteListeners.add(setC); loadSiteContent().then(setC); return () => { siteListeners.delete(setC); }; }, []);
+  return c;
+}
+// Section overrides: on/off, fields, and item lists merged over the built-in defaults.
+export function siteSection(c, key) { return (c && c.sections && c.sections[key]) || {}; }
+export const sectionOn = (sec) => sec.enabled !== false;
+export const pick = (sec, field, def) => (sec && typeof sec[field] === 'string' && sec[field].trim() ? sec[field] : def);
+export function mergeItems(defaults, over, map = {}) {
+  const arr = Array.isArray(over) ? over : [];
+  return defaults.map((d, i) => {
+    const o = arr[i] || {};
+    const out = { ...d };
+    Object.keys(o).forEach((k) => {
+      const v = String(o[k] || '').trim();
+      if (!v) return;
+      out[map[k] || k] = k === 'tags' ? v.split(',').map((t) => t.trim()).filter(Boolean) : v;
+    });
+    return out;
+  });
+}
+
 export const CUTOUTS = {
   'idli-karam-podi': '/images/cutouts/idli-karam-podi.png',
   'bellam-avakaya': '/images/cutouts/bellam-avakaya.png',
@@ -77,7 +119,7 @@ export const CUTOUTS = {
   'thill-patti': '/images/cutouts/thill-patti.png',
   'sweet-chekki': '/images/cutouts/sweet-chekki.png',
 };
-export function cutoutFor(name) { return CUTOUTS[slugify(name || '')] || ''; }
+export function cutoutFor(name) { const k = slugify(name || ''); return siteContent.bowls[k] || CUTOUTS[k] || ''; }
 // Story/deal cards keep the original bowl art for these products
 const STORY_KEEP = new Set(["allu-chips", "bundhi", "chakinalu", "karam-janthukalu", "onion-whills", "nuvvula-papad", "rice-papad", "tomato-chilli-papad", "sunnunda-laddu", "dry-fruits-laddu", "gondh-laddu", "kova-gulab-jamun", "millets-laddu", "palli-patti", "thill-patti", "bellam-avakaya", "gongura-pickle", "allam-velluli-pickle", "usirikaya-pickle", "maagaya-pickle", "lemon-pickle", "pandu-mirapakaya", "tomato-pickle", "uppava"]);
 export function storyCutoutFor(name) { const k = slugify(name || ''); return STORY_KEEP.has(k) ? `/images/cutouts-story/${k}.png` : cutoutFor(name); }

@@ -9,7 +9,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
-      }
+      },
+      // pictures uploaded in Admin → Website & App Content
+      { protocol: 'https', hostname: 'media.nexlifly.in' },
+      { protocol: 'https', hostname: 'admin.adhvaithafoods.in' },
     ],
   },
   experimental: {

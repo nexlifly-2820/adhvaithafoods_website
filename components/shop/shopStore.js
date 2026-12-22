@@ -52,6 +52,8 @@ export function useShop() {
 }
 
 export const getShop = () => state;
+// Re-draws every shop component (used when admin bowl photos / section content arrive)
+export function bumpShop() { set({ siteRev: (state.siteRev || 0) + 1 }); }
 
 // ---------- server calls ----------
 export async function api(path, { method = 'GET', body } = {}) {
