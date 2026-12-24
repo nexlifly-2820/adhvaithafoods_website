@@ -1103,7 +1103,7 @@ const css = `
 .pv-specs{display:grid;grid-template-columns:auto 1fr;gap:.55rem 3rem;margin:0 0 clamp(1.2rem,2.4vw,1.8rem);max-width:520px}
 .pv-specs dt{font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
 .pv-specs dd{margin:0;font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
-.pv-chili{display:flex;align-items:center;gap:2px}.pv-chili i{font-style:normal;display:inline-flex;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}.pv-chili svg{width:1.25em;height:1.25em}
+.pv-chili{display:flex;align-items:center;gap:2px}.pv-chili i{font-style:normal;display:inline-flex;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}.pv-chili svg{width:1.5em;height:1.5em}
 .pv-band .pv-rating{color:var(--fg);margin:0;font:inherit;text-decoration:underline;text-underline-offset:4px}
 .pv-band .pv-desc{color:var(--fg);font:500 clamp(.98rem,1.25vw,1.12rem) ${font};letter-spacing:-.01em;line-height:1.55;max-width:46ch;margin:0 0 1.3rem}
 .pv-buybox{max-width:560px}

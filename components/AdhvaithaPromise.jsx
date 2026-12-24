@@ -541,10 +541,10 @@ export default function AdhvaithaPromise() {
 
           <div className="promise-social-grid">
             
-            {/* Left Column: PEOPLE Love ADHVAITHA (no star rating — only real reviews are shown, on product pages) */}
+            {/* Left Column: badge (words from Admin → Website & App Content; no star rating — only real reviews are shown, on product pages) */}
             <div className="promise-love-badge">
-              <h4 className="promise-stamp-title">{pick(sec, 'badgeBig', 'PEOPLE')}</h4>
-              <p className="promise-stamp-sub">{pick(sec, 'badgeSmall', 'Love ADHVAITHA')}</p>
+              <h4 className="promise-stamp-title">{pick(sec, 'badgeBig', 'MADE')}</h4>
+              <p className="promise-stamp-sub">{pick(sec, 'badgeSmall', 'with Amma’s Love')}</p>
             </div>
 
             {/* Right Column: 5 Tall Vertical Photo Cards */}

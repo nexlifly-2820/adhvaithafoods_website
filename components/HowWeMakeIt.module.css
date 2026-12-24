@@ -1895,6 +1895,8 @@
   margin: 0 auto;
   position: relative;
   min-height: 430px;
+  /* lets the big heading size itself to this box (cqi units) */
+  container-type: inline-size;
 }
 
 .footMain {
@@ -1908,6 +1910,8 @@
 .outline {
   font-family: 'Playfair Display', sans-serif;
   font-size: clamp(84px, 12.8vw, 178px);
+  /* never wider than the box, so no letters are cut off */
+  font-size: min(clamp(84px, 12.8vw, 178px), 9.6cqi);
   line-height: 0.82;
   color: transparent;
   -webkit-text-stroke: 1.5px #FFF5EA;
@@ -1954,10 +1958,29 @@
   color: #C20606;
 }
 
+@media (min-width: 821px) {
+  /* room for the photo (15 + 325px), the jar that pokes out on its left (70px) and a gap */
+  .footMain > :not(h2) {
+    max-width: calc(100% - 434px);
+  }
+
+  /* on small laptops the long brand word still fits that room */
+  .footBig {
+    font-size: min(clamp(42px, 5.8vw, 76px), calc((100cqi - 434px) / 7.3));
+  }
+
+  .links {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+}
+
 .footPhoto {
   position: absolute;
   right: 15px;
   top: 95px;
+  /* sits just under the big heading, never on top of it */
+  top: calc(min(clamp(84px, 12.8vw, 178px), 9.6cqi) * 0.82 + 24px);
   width: 325px;
   height: 300px;
   z-index: 3;
@@ -2091,6 +2114,10 @@
   .duoTitle,
   .outline {
     white-space: normal;
+  }
+
+  .outline {
+    font-size: min(clamp(84px, 12.8vw, 178px), 24cqi);
   }
 
   .foot {

@@ -19,7 +19,7 @@ export default function RecipesIndex({ recipes = [] }) {
   return (
     <main className="rx-wrap">
       <section className="rx-hero">
-        <div>
+        <div className="rx-hero-text">
           <p className="rx-kicker">From our jars to your plate</p>
           <h1 className="rx-h1">Ambhujakshi <span>Recipes</span></h1>
           {feat && (

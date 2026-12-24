@@ -243,16 +243,17 @@ export default function Footer() {
           padding: 0.5rem 1.4rem;
           font-size: 0.85rem;
           font-weight: 800;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
+          letter-spacing: 0.01em;
           color: #FFFFFF;
         }
+
+        /* keeps a short phrase on one line when the strip wraps on phones */
+        .sp-nowrap { white-space: nowrap; }
 
         .sp-delivery-note {
           font-size: 0.92rem;
           font-weight: 700;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
+          letter-spacing: 0.01em;
           opacity: 0.95;
           color: #FFFFFF;
         }
@@ -580,10 +581,10 @@ export default function Footer() {
         {/* ── Top Heritage Announcement Strip ── */}
         <div className="sp-footer-top-strip">
           <div className="sp-heritage-pill">
-            STRAIGHT FROM OUR FAMILY KITCHEN • HOME-STYLE RECIPES
+            Straight from our family kitchen · <span className="sp-nowrap">Home-style recipes</span>
           </div>
           <div className="sp-delivery-note">
-            {free > 0 ? `FREE DELIVERY ON ORDERS ABOVE ${rupees(free)}` : 'FREE DELIVERY ON ALL ORDERS'} • PAN INDIA SHIPPING
+            {free > 0 ? `Free delivery on orders above ${rupees(free)}` : 'Free delivery on all orders'} · <span className="sp-nowrap">Shipping across India</span>
           </div>
         </div>
 
@@ -758,13 +759,13 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* ── Column 4: SuckerPunch-Styled Newsletter & Legal ── */}
+          {/* ── Column 4: Newsletter & Legal ── */}
           <div className="sp-newsletter-box">
             <h3 className="sp-newsletter-title">
-              Your inbox deserves some emails, too
+              Be the first to know
             </h3>
             <p className="sp-newsletter-desc">
-              Subscribe for new batch updates, festival specials, and traditional Andhra recipe tips.
+              New batches, festival specials and Andhra recipe tips, straight to your inbox.
             </p>
 
             {subscribed ? (

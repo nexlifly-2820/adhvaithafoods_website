@@ -5,54 +5,6 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-// Megaphone Doodle with "Pickles!" in bold retro white script
-const MegaphoneDoodle = () => (
-  <div className="megaphone-box" aria-hidden="true">
-    <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="megaphone-svg">
-      {/* Sound radiating lines */}
-      <path d="M185 40 C 202 55, 202 85, 185 100" stroke="#1E6B3E" strokeWidth="6" strokeLinecap="round" />
-      <path d="M204 28 C 228 48, 228 92, 204 112" stroke="#1E6B3E" strokeWidth="6" strokeLinecap="round" />
-      <line x1="184" y1="18" x2="208" y2="8" stroke="#1E6B3E" strokeWidth="5.5" strokeLinecap="round" />
-      <line x1="186" y1="122" x2="212" y2="132" stroke="#1E6B3E" strokeWidth="5.5" strokeLinecap="round" />
-
-      {/* Megaphone body */}
-      <path
-        d="M65 52 L154 26 C 160 24, 164 28, 164 34 L164 104 C 164 110, 160 114, 154 112 L65 86 Z"
-        fill="#1E6B3E"
-      />
-      {/* Speaker bell rim */}
-      <ellipse cx="158" cy="69" rx="8" ry="43" fill="#175632" stroke="#1E6B3E" strokeWidth="2" />
-
-      {/* Mouthpiece */}
-      <path d="M46 58 L65 54 L65 84 L46 80 Z" fill="#1E6B3E" />
-      <rect x="32" y="63" width="16" height="13" rx="4" fill="#175632" />
-
-      {/* Handle */}
-      <path
-        d="M72 84 L72 116 C 72 124, 82 128, 92 128 C 102 128, 104 122, 104 114 L104 88"
-        stroke="#1E6B3E"
-        strokeWidth="12"
-        strokeLinecap="round"
-        fill="none"
-      />
-
-      {/* "Pickles!" in bold retro white cursive */}
-      <text
-        x="115"
-        y="76"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontFamily="'Playfair Display', serif" fontStyle="italic"
-        fontSize="32"
-        fontWeight="bold"
-        transform="rotate(-4 115 76)"
-      >
-        Pickles!
-      </text>
-    </svg>
-  </div>
-);
-
 // Retro Line-Art Pickle Jar Doodle
 const JarDoodle = () => (
   <div className="jar-box" aria-hidden="true">
@@ -239,7 +191,7 @@ export default function AboutPage() {
         }
 
         /* the brand word sits on its own line, with room above so the tilted word stays clear of the line before */
-        .main-headline .brand-green-highlight { display: block; width: fit-content; margin-left: 0; margin-top: 0.45em; }
+        .main-headline .brand-green-highlight { display: block; width: fit-content; margin-left: 0; margin-top: 0.45em; transform: none; }
 
         .brand-green-highlight .tm {
           font-size: 0.32em;
@@ -275,32 +227,61 @@ export default function AboutPage() {
           position: relative;
         }
 
-        .megaphone-box {
-          width: clamp(150px, 16vw, 220px);
-          transform: rotate(4deg);
-          margin-bottom: 1.5rem;
-          animation: floatSlight 4s ease-in-out infinite alternate;
+        .amma-circle {
+          position: relative;
+          width: min(420px, 88%);
+          aspect-ratio: 1 / 1;
+          border-radius: 50%;
+          background: radial-gradient(circle at 50% 38%, #FFF8EC 0%, #FBE7B8 68%, #F2CF7E 100%);
+          box-shadow: 0 18px 40px rgba(90, 50, 10, 0.18);
+          display: grid;
+          place-items: center;
+          margin: 1rem auto 0;
         }
 
-        @keyframes floatSlight {
-          0% { transform: rotate(4deg) translateY(0); }
-          100% { transform: rotate(8deg) translateY(-6px); }
-        }
-
-        .megaphone-svg {
-          width: 100%;
-          height: auto;
-          filter: drop-shadow(0 6px 14px rgba(0,0,0,0.08));
-        }
-
-        .strongman-img {
-          width: 100%;
-          max-width: clamp(280px, 28vw, 400px);
-          height: auto;
-          mix-blend-mode: multiply;
-          filter: contrast(1.06);
+        .amma-img {
+          width: 82%;
+          height: 82%;
+          object-fit: contain;
+          /* the picture file has a few stray marks on its left edge */
+          clip-path: inset(0 0 0 7%);
           user-select: none;
-          display: block;
+        }
+
+        .amma-tag {
+          position: absolute;
+          font-family: var(--font-body);
+          font-weight: 800;
+          white-space: nowrap;
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+        }
+
+        .amma-tag-place {
+          right: -5%;
+          top: 9%;
+          transform: rotate(7deg);
+          background: #FFFFFF;
+          color: #7A1426;
+          border: 2px solid #7A1426;
+          border-radius: 10px;
+          font-size: 0.82rem;
+          padding: 0.45rem 0.85rem;
+        }
+
+        .amma-tag-batch {
+          left: -7%;
+          bottom: 13%;
+          transform: rotate(-6deg);
+          background: var(--sp-green);
+          color: #FFFFFF;
+          border-radius: 999px;
+          font-size: 0.92rem;
+          padding: 0.6rem 1.05rem;
+        }
+
+        @media (max-width: 480px) {
+          .amma-tag-place { right: -2%; font-size: 0.74rem; }
+          .amma-tag-batch { left: -3%; font-size: 0.8rem; padding: 0.5rem 0.85rem; }
         }
 
         /* ─── SECTION 2: ADVENTURE & QUOTE ─── */
@@ -614,15 +595,15 @@ export default function AboutPage() {
       `}</style>
 
       <main className="story-wrapper">
-        {/* ═══════════ SECTION 1: HERO (TWO-COLUMN SUCKERPUNCH MATCH) ═══════════ */}
+        {/* ═══════════ SECTION 1: HERO (TWO COLUMNS) ═══════════ */}
         <section className="hero-section">
           <div className="hero-grid">
             {/* Left Column: Headline + Intro Story */}
             <div className="hero-left-col">
               <h1 className="main-headline">
-                <span className="headline-row">FLAVOR SO GOOD IT HITS</span>
+                <span className="headline-row">TASTE OF HOME,</span>
                 <span className="headline-row">
-                  YOU LIKE{' '}
+                  IN EVERY JAR OF{' '}
                   <span className="brand-green-highlight">
                     AMBHUJAKSHI<span className="tm">™</span>
                     {/* Brush underline flourish */}
@@ -644,14 +625,13 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Right Column: Megaphone + Vintage Strongman */}
+            {/* Right Column: Amma, the face of Ambhujakshi */}
             <div className="hero-right-col">
-              <MegaphoneDoodle />
-              <img
-                src="/images/cutouts/strongman.png"
-                alt="Ambhujakshi flavour"
-                className="strongman-img"
-              />
+              <div className="amma-circle">
+                <img src="/images/brand/ambhujakshi-icon.png" alt="Amma, the face of Ambhujakshi" className="amma-img" />
+                <span className="amma-tag amma-tag-place">Made in Deshmukhi</span>
+                <span className="amma-tag amma-tag-batch">Amma&apos;s recipes · small batches</span>
+              </div>
             </div>
           </div>
         </section>
