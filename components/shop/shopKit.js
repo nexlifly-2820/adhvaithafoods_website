@@ -182,6 +182,31 @@ export function useShopSettings() {
   return s;
 }
 
+// Free-delivery amount from Admin → delivery settings, as the shop catalogue sends it.
+// ₹500 (the admin's default) until the catalogue arrives, so the server page and the browser show the same words.
+export function freeAbove(catalog) {
+  const n = Number(catalog?.delivery?.free);
+  return catalog?.delivery && Number.isFinite(n) && n >= 0 ? n : 500;
+}
+
+// ---- Admin → Website → Contact (phone, email, address, social links, Google Play link) — one request per page ----
+let contactPromise = null;
+export function useContactInfo() {
+  const [c, setC] = useState(null);
+  useEffect(() => {
+    let on = true;
+    if (!contactPromise) {
+      contactPromise = fetch('/api/web-data?doc_id=contact_web')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => (j && j.success && j.data ? (j.data.data || j.data) : null))
+        .catch(() => null);
+    }
+    contactPromise.then((d) => on && setC(d || {}));
+    return () => { on = false; };
+  }, []);
+  return c;
+}
+
 export const dayLabel = (days) => new Date(Date.now() + days * 86400000).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
 /** Pincode → { deliverable, cod, minDays, maxDays, fromDate, toDate, place, note } or { error } */

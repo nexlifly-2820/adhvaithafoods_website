@@ -5,10 +5,12 @@ import Link from 'next/link';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import LoginBox from '@/components/shop/LoginBox';
 import { useShop, api } from '@/components/shop/shopStore';
+import { House, Building2, MapPin, Phone } from 'lucide-react';
 
 const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
 const EMPTY = { id: '', name: '', phone: '', altPhone: '', house: '', road: '', city: '', state: 'Telangana', pincode: '', type: 'HOME', isDefault: false };
-const TYPES = [['HOME', '🏠 Home'], ['OFFICE', '🏢 Office'], ['OTHER', '📍 Other']];
+const TYPES = [['HOME', 'Home', House], ['OFFICE', 'Office', Building2], ['OTHER', 'Other', MapPin]];
+const typeLabel = ([, label, Icon]) => <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Icon size={14} aria-hidden="true" />{label}</span>;
 
 function problem(a) {
   if (!a.name.trim()) return 'Please enter the receiver name.';
@@ -104,9 +106,9 @@ export default function AddressesPage() {
             <input style={ui.input} placeholder="Alternate number (optional)" inputMode="tel" {...f('altPhone')} />
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0.9rem 0 0.4rem' }}>
-            {TYPES.map(([k, label]) => (
-              <button type="button" key={k} onClick={() => setForm({ ...form, type: k })} style={{ ...ui.btnOutline, padding: '0.45rem 0.9rem', background: form.type === k ? 'var(--rich-brown)' : 'transparent', color: form.type === k ? '#fff' : 'var(--rich-brown)' }}>{label}</button>
-            ))}
+            {TYPES.map((t) => { const [k] = t; return (
+              <button type="button" key={k} onClick={() => setForm({ ...form, type: k })} style={{ ...ui.btnOutline, padding: '0.45rem 0.9rem', background: form.type === k ? 'var(--rich-brown)' : 'transparent', color: form.type === k ? '#fff' : 'var(--rich-brown)' }}>{typeLabel(t)}</button>
+            ); })}
           </div>
           <label style={{ ...ui.muted, display: 'flex', gap: 8, alignItems: 'center', margin: '0.6rem 0' }}>
             <input type="checkbox" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} /> Make this my default address
@@ -121,7 +123,7 @@ export default function AddressesPage() {
 
       {list === null ? <p style={ui.muted}>Loading your addresses…</p> : !list.length && !form ? (
         <div style={{ ...ui.card, textAlign: 'center', padding: '3rem 1.5rem' }}>
-          <div style={{ fontSize: '2.6rem' }}>📍</div>
+          <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--terracotta)' }}><MapPin size={40} aria-hidden="true" /></div>
           <h2 style={ui.h2}>No saved addresses</h2>
           <button style={{ ...ui.btn, marginTop: '0.8rem' }} onClick={() => setForm({ ...EMPTY, isDefault: true })}>+ Add your first address</button>
         </div>
@@ -130,11 +132,11 @@ export default function AddressesPage() {
           {list.map((a) => (
             <div key={a.id} style={{ ...ui.card, border: a.isDefault ? '2px solid var(--terracotta)' : ui.card.border, display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-                <span style={{ fontFamily: '"Inter", sans-serif', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em', background: '#FFF3DC', color: '#8A5A00', padding: '0.2rem 0.6rem', borderRadius: 999 }}>{(TYPES.find((t) => t[0] === a.type) || TYPES[0])[1]}</span>
+                <span style={{ fontFamily: '"Inter", sans-serif', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em', background: '#FFF3DC', color: '#8A5A00', padding: '0.2rem 0.6rem', borderRadius: 999 }}>{typeLabel(TYPES.find((t) => t[0] === a.type) || TYPES[0])}</span>
                 {a.isDefault && <span style={{ fontFamily: '"Inter", sans-serif', fontSize: '0.72rem', fontWeight: 800, color: 'var(--terracotta)' }}>DEFAULT</span>}
               </div>
               <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 800, color: 'var(--rich-brown)', marginTop: '0.7rem' }}>{a.name}</div>
-              <div style={{ ...ui.muted, flex: 1 }}>{[a.house, a.road, a.city, a.state, a.pincode].filter(Boolean).join(', ')}<br />📞 {a.phone}{a.altPhone ? ` · ${a.altPhone}` : ''}</div>
+              <div style={{ ...ui.muted, flex: 1 }}>{[a.house, a.road, a.city, a.state, a.pincode].filter(Boolean).join(', ')}<br /><Phone size={13} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />{a.phone}{a.altPhone ? ` · ${a.altPhone}` : ''}</div>
               <div style={{ display: 'flex', gap: '0.9rem', marginTop: '0.9rem', flexWrap: 'wrap' }}>
                 <button style={ui.link} onClick={() => { setErr(''); setForm({ ...EMPTY, ...a }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Edit</button>
                 {!a.isDefault && <button style={ui.link} disabled={busy} onClick={() => save(list.map((x) => ({ ...x, isDefault: x.id === a.id })), 'Default address changed')}>Make default</button>}

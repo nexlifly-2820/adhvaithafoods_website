@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Privacy Policy | Adhvaitha Foods',
   description: 'Privacy Policy for Adhvaitha Foods, homemade pickles and food products.',
+  alternates: { canonical: '/privacy-policy' },
 };
 
 
@@ -39,7 +40,7 @@ export default async function PrivacyPolicy() {
 
         <section style={{ marginBottom: '2.5rem', background: 'rgba(250,240,220,0.4)', padding: '1.5rem', borderRadius: '12px' }}>
           <h2 className="display-sm" style={{ marginBottom: '1rem', color: 'var(--forest-green)' }}>Business Details</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '0.5rem', fontSize: '0.95rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr)', gap: '0.5rem', fontSize: '0.95rem', overflowWrap: 'anywhere' }}>
             <strong style={{ color: 'var(--rich-brown)' }}>Business</strong>
             <span>Adhvaitha Foods</span>
             
@@ -183,7 +184,7 @@ export default async function PrivacyPolicy() {
             <h2 className="display-sm" style={{ marginBottom: '1rem' }}>5. DATA RETENTION</h2>
             <ul className="body-md" style={{ listStyle: 'disc', paddingLeft: '2rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <li><strong>Account data:</strong> Retained as long as your account is active</li>
-              <li><strong>Order data:</strong> Retained for 7 years for legal and accounting compliance</li>
+              <li><strong>Order data:</strong> Kept only as long as Indian tax and accounting laws require — usually up to 8 years</li>
               <li><strong>Payment records:</strong> Retained as required by financial regulations</li>
               <li><strong>Marketing preferences:</strong> Retained until you withdraw consent</li>
               <li><strong>Deleted accounts:</strong> Personal data anonymised within 30 days of account deletion request, except where retention is required by law</li>

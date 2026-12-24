@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Refund & Cancellation Policy | Adhvaitha Foods',
   description: 'Refund and Cancellation Policy for Adhvaitha Foods, homemade pickles and food products.',
+  alternates: { canonical: '/refund-policy' },
 };
 
 

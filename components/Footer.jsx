@@ -2,7 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useShopSettings } from '@/components/shop/shopKit';
+import { Zap, PartyPopper } from 'lucide-react';
+import { useShopSettings, freeAbove } from '@/components/shop/shopKit';
+import { useShop, rupees } from '@/components/shop/shopStore';
+
+// only real links from Admin → Website → Contact are shown (an empty field hides its icon)
+const linkOf = (u) => (/^https?:\/\/\S+$/i.test(String(u || '').trim()) ? String(u).trim() : '');
 
 // ── Crisp Monochrome Vector Icons ──────────────────────────────────────────
 
@@ -73,6 +78,9 @@ const WhatsAppIcon = () => (
 export default function Footer() {
   const [contactData, setContactData] = useState(null);
   const shopSettings = useShopSettings();
+  // free-delivery amount from Admin → delivery settings (same rule as the cart and checkout)
+  const { catalog } = useShop();
+  const free = freeAbove(catalog);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -123,7 +131,7 @@ export default function Footer() {
     { label: 'Products', href: '/products' },
     { label: 'Our Story', href: '/our-story' },
     { label: 'Process', href: '/how-we-make-it' },
-    { label: 'About', href: '/recipes' },
+    { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -151,6 +159,26 @@ export default function Footer() {
   const whatsappUrl = contactData?.whatsapp
     ? `https://wa.me/${contactData.whatsapp.replace(/\D/g, '')}`
     : 'https://wa.me/919393934200';
+  const socials = contactData?.socials || {};
+  const instagramUrl = linkOf(socials.instagram);
+  const facebookUrl = linkOf(socials.facebook);
+  const youtubeUrl = linkOf(socials.youtube);
+  // Google Play link from Admin → Website → Contact; until it is set the badge says "coming soon"
+  const playUrl = linkOf(contactData?.playStore);
+  const playBadge = (top) => (
+    <>
+      <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+        <path d="M4.3,2.4C4.1,2.5,4,2.8,4,3.1v17.7c0,0.3,0.1,0.6,0.3,0.7l0.1,0.1l9.9-9.9v-0.2L4.4,2.3L4.3,2.4z" fill="#00e676"/>
+        <path d="M18.8,14.6l-3.2-3.2v-0.2l3.2-3.2l0.1,0.1l3.8,2.1c1,0.6,1,1.5,0,2.1l-3.8,2.1L18.8,14.6z" fill="#ffc107"/>
+        <path d="M14.4,11.3l-10-10C4.3,1.1,4.1,1.1,4,1.3l10.3,10.3L14.4,11.3z" fill="#ff3d00"/>
+        <path d="M14.4,12.7l-0.1,0.1L4,23.1c0.1,0.1,0.3,0.1,0.5,0l10-10L14.4,12.7z" fill="#29b6f6"/>
+      </svg>
+      <div style={{ textAlign: 'left' }}>
+        <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.06em', lineHeight: 1, color: '#bbb' }}>{top}</div>
+        <div style={{ fontSize: '0.92rem', fontWeight: 700, lineHeight: 1.2 }}>Google Play</div>
+      </div>
+    </>
+  );
 
   return (
     <footer className="sp-footer" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
@@ -429,6 +457,9 @@ export default function Footer() {
           border-color: #FFFFFF;
         }
 
+        .sp-app-btn.soon { cursor: default; }
+        .sp-app-btn.soon:hover { transform: none; border-color: rgba(255, 255, 255, 0.35); }
+
         /* FSSAI Categories Strip */
         .sp-fssai-strip {
           padding: 1.4rem 0;
@@ -552,7 +583,7 @@ export default function Footer() {
             STRAIGHT FROM OUR FAMILY KITCHEN • HOME-STYLE RECIPES
           </div>
           <div className="sp-delivery-note">
-            FREE DELIVERY ON ORDERS ABOVE ₹499 • PAN INDIA SHIPPING
+            {free > 0 ? `FREE DELIVERY ON ORDERS ABOVE ${rupees(free)}` : 'FREE DELIVERY ON ALL ORDERS'} • PAN INDIA SHIPPING
           </div>
         </div>
 
@@ -599,36 +630,42 @@ export default function Footer() {
                 Get Connected
               </div>
               <div className="sp-footer-social-row">
-                <a
-                  href={contactData?.socials?.instagram || 'https://instagram.com'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sp-social-circle-btn"
-                  aria-label="Instagram"
-                  title="Instagram"
-                >
-                  <InstagramIcon />
-                </a>
-                <a
-                  href={contactData?.socials?.facebook || 'https://facebook.com'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sp-social-circle-btn"
-                  aria-label="Facebook"
-                  title="Facebook"
-                >
-                  <FacebookIcon />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sp-social-circle-btn"
-                  aria-label="YouTube"
-                  title="YouTube"
-                >
-                  <YoutubeIcon />
-                </a>
+                {instagramUrl && (
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sp-social-circle-btn"
+                    aria-label="Instagram"
+                    title="Instagram"
+                  >
+                    <InstagramIcon />
+                  </a>
+                )}
+                {facebookUrl && (
+                  <a
+                    href={facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sp-social-circle-btn"
+                    aria-label="Facebook"
+                    title="Facebook"
+                  >
+                    <FacebookIcon />
+                  </a>
+                )}
+                {youtubeUrl && (
+                  <a
+                    href={youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sp-social-circle-btn"
+                    aria-label="YouTube"
+                    title="YouTube"
+                  >
+                    <YoutubeIcon />
+                  </a>
+                )}
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -711,20 +748,13 @@ export default function Footer() {
             <div>
               <h4 className="sp-footer-subheading" style={{ margin: '0 0 0.5rem 0' }}>Download Our App</h4>
               <p style={{ fontSize: '0.88rem', opacity: 0.9, lineHeight: 1.45, margin: '0 0 0.85rem 0' }}>
-                Order authentic Andhra pickles &amp; snacks directly from our mobile app.
+                {playUrl ? <>Order authentic Andhra pickles &amp; snacks directly from our mobile app.</> : 'Our Android app is coming soon on Google Play.'}
               </p>
-              <a href="#" className="sp-app-btn">
-                <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
-                  <path d="M4.3,2.4C4.1,2.5,4,2.8,4,3.1v17.7c0,0.3,0.1,0.6,0.3,0.7l0.1,0.1l9.9-9.9v-0.2L4.4,2.3L4.3,2.4z" fill="#00e676"/>
-                  <path d="M18.8,14.6l-3.2-3.2v-0.2l3.2-3.2l0.1,0.1l3.8,2.1c1,0.6,1,1.5,0,2.1l-3.8,2.1L18.8,14.6z" fill="#ffc107"/>
-                  <path d="M14.4,11.3l-10-10C4.3,1.1,4.1,1.1,4,1.3l10.3,10.3L14.4,11.3z" fill="#ff3d00"/>
-                  <path d="M14.4,12.7l-0.1,0.1L4,23.1c0.1,0.1,0.3,0.1,0.5,0l10-10L14.4,12.7z" fill="#29b6f6"/>
-                </svg>
-                <div style={{ textAlign: 'left' }}>
-                  <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.06em', lineHeight: 1, color: '#bbb' }}>Get it on</div>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 700, lineHeight: 1.2 }}>Google Play</div>
-                </div>
-              </a>
+              {playUrl ? (
+                <a href={playUrl} target="_blank" rel="noopener noreferrer" className="sp-app-btn">{playBadge('Get it on')}</a>
+              ) : (
+                <span className="sp-app-btn soon" aria-label="Android app coming soon on Google Play">{playBadge('Coming soon on')}</span>
+              )}
             </div>
           </div>
 
@@ -752,7 +782,7 @@ export default function Footer() {
                   marginBottom: '1.75rem',
                 }}
               >
-                <span>🎉</span> Thank you for subscribing to Ambhujakshi!
+                <PartyPopper size={20} aria-hidden="true" style={{ flexShrink: 0 }} /> Thank you for subscribing to Ambhujakshi!
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="sp-newsletter-form">
@@ -812,7 +842,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ── Bottom Row: Copyright, Secure Payment Guarantee, ADA Badge & Payment Badges ── */}
+        {/* ── Bottom Row: Copyright, Secure Payment Guarantee & Payment Badges ── */}
         <div className="sp-footer-bottom">
           <div>
             © 2026 Adhvaitha Foods. Ambhujakshi™ is a brand manufactured & marketed by Adhvaitha Foods. All Rights Reserved.
@@ -827,52 +857,6 @@ export default function Footer() {
           </div>
 
           <div className="sp-footer-payments">
-            {/* ADA Site Compliance Badge */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                marginRight: '6px',
-              }}
-            >
-              <svg width="36" height="36" viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
-                <circle cx="50" cy="50" r="47" fill="#143A6A" stroke="#FFFFFF" strokeWidth="3" />
-                <circle cx="50" cy="28" r="6.5" fill="#FFFFFF" />
-                <path
-                  d="M50 37 L50 60 L64 60 M50 48 L38 48 M44 60 A 15 15 0 1 1 36 73"
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  id="adaCirclePath"
-                  d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                  fill="none"
-                />
-                <text fontSize="7" fontWeight="900" fill="#FFFFFF" letterSpacing="1.2">
-                  <textPath href="#adaCirclePath">ADA SITE COMPLIANCE •</textPath>
-                </text>
-              </svg>
-              <span
-                style={{
-                  fontSize: '0.62rem',
-                  fontWeight: 800,
-                  background: '#143A6A',
-                  color: '#FFF',
-                  padding: '3px 6px',
-                  borderRadius: '3px',
-                  border: '1px solid #FFF',
-                  letterSpacing: '0.04em',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                ACCESSIBILITY POLICY
-              </span>
-            </div>
-
             {/* UPI */}
             <span
               className="sp-payment-badge"
@@ -965,7 +949,7 @@ export default function Footer() {
 
         {/* Subtle Creator Credit */}
         <div style={{ marginTop: '2.5rem', textAlign: 'center', opacity: 0.7, fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.06em' }}>
-          ⚡ DEVELOPED BY <a href="https://www.nexlifly.in/" target="_blank" rel="noopener noreferrer" style={{ color: '#FFFFFF', textDecoration: 'underline' }}>NEXLIFLY</a>
+          <Zap size={12} strokeWidth={2.6} aria-hidden="true" style={{ display: 'inline-block', verticalAlign: '-1px', marginRight: 5 }} />DEVELOPED BY <a href="https://www.nexlifly.in/" target="_blank" rel="noopener noreferrer" style={{ color: '#FFFFFF', textDecoration: 'underline' }}>NEXLIFLY</a>
         </div>
       </div>
     </footer>

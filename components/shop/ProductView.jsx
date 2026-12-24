@@ -4,16 +4,31 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle } from 'lucide-react';
+import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle, Phone, Camera, Send } from 'lucide-react';
+import EmojiIcon from './EmojiIcon';
 import OptionsModal from './OptionsModal';
 import ShopShell from './ShopShell';
 import { useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, toggleWish, inWish, api } from './shopStore';
-import { useWebProducts, useBundles, useShopSettings, slugify, productHref, photoFor, checkPincode, fmtDate, FALLBACK_IMG } from './shopKit';
+import { useWebProducts, useBundles, useShopSettings, useContactInfo, slugify, productHref, photoFor, checkPincode, fmtDate, FALLBACK_IMG } from './shopKit';
 import LotusSvg from './LotusBg';
 import DeliveryETA from './DeliveryETA';
 
 const font = '"Inter", system-ui, sans-serif';
 const PIN_KEY = 'aj_web_pin';
+// maker details shown on every product page (Legal Metrology: name & address of the maker, country of origin, customer care).
+// Phone, email and address come from Admin → Website → Contact; these are the same details as the footer.
+const MAKER = { address: 'Plot No. 261, Survey No. 1, 9, Deshmukhi Road, Deshmukhi, Yadadri Bhuvanagiri, Telangana – 508284', phone: '+91 93939 34200', email: 'adhvaithafoods6@gmail.com', fssai: '23626046000228' };
+
+// spice level icon (drawn, not an emoji)
+function ChilliIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14.6 6.6C17.4 6.2 19.6 8.4 19 11.4C18.2 15.4 13.6 19.6 7.4 21.2C5.6 21.7 4.4 21.4 4.2 20.8C4 20.2 5 19.6 6.4 18.8C9.8 16.8 11.8 13.8 12.6 10.6C13 8.6 13.4 6.8 14.6 6.6Z" fill="#D7261E" />
+      <path d="M13.1 7.5C13.5 5.9 15.1 5 16.8 5.4C18 5.7 18.9 6.6 19.2 7.8C17.9 7 16.6 6.8 15.4 7.1C14.6 7.3 13.8 7.6 13.1 7.5Z" fill="#2E7D32" />
+      <path d="M16.5 5.5C16.6 4.1 17.4 2.9 18.8 2.3" fill="none" stroke="#2E7D32" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 // one bold colour per product page (Admin colour → else a colour that suits the product)
 // every product page gets its own colour [background, darker splash]
@@ -74,6 +89,7 @@ export default function ProductView({ slug }) {
   const list = useWebProducts();
   const { data: bundles } = useBundles();
   const settings = useShopSettings();
+  const contact = useContactInfo();
   const [reviews, setReviews] = useState(null);
   const [pick, setPick] = useState('');
   const [qty, setQ] = useState(1);
@@ -109,7 +125,7 @@ export default function ProductView({ slug }) {
   const stamp = useMemo(() => {
     const f = (info?.features || []).map((x) => x.toLowerCase());
     if (isGroc(info, product)) return { ring: 'CLEANED • SORTED • PACKED FRESH', big: '100%', small: 'NATURAL' };
-    if (f.some((x) => x.includes('preserv'))) return { ring: 'NO PRESERVATIVES', big: '100%', small: 'NATURAL' };
+    if (f.some((x) => x.includes('preserv'))) return { ring: 'NO PRESERVATIVES', big: '100%', small: 'VEG' };
     if (f.some((x) => x.includes('sun'))) return { ring: 'SUN CURED', big: 'AMMA', small: 'RECIPE' };
     return { ring: 'HANDMADE IN ANDHRA', big: 'AMMA', small: 'RECIPE' };
   }, [info, product]);
@@ -197,7 +213,7 @@ export default function ProductView({ slug }) {
                   </button>
                 ))}
                 {Array.from({ length: Math.max(0, 4 - media.length) }).map((_, i) => (
-                  <div key={`ph${i}`} className="pv-thumb pv-ph" aria-hidden="true"><span>📷</span><small>Soon</small></div>
+                  <div key={`ph${i}`} className="pv-thumb pv-ph" aria-hidden="true"><span><Camera size={18} /></span><small>Soon</small></div>
                 ))}
               </div>
             )}
@@ -235,7 +251,8 @@ export default function ProductView({ slug }) {
           <dl className="pv-specs">
             {v && <><dt>Net weight</dt><dd>{v.label}</dd></>}
             {info?.shelfLife && <><dt>Shelf life</dt><dd>{info.shelfLife}</dd></>}
-            {Number(product.spice) > 0 && <><dt>Spice level</dt><dd className="pv-chili">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= Number(product.spice) ? 'on' : ''}>🌶</i>)}</dd></>}
+            <dt>Country of origin</dt><dd>India</dd>
+            {Number(product.spice) > 0 && <><dt>Spice level</dt><dd className="pv-chili" aria-label={`Spice level ${Math.min(5, Number(product.spice))} of 5`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= Number(product.spice) ? 'on' : ''}><ChilliIcon /></i>)}</dd></>}
             {reviews?.count > 0 && <><dt>Rating</dt><dd><a href="#reviews" className="pv-rating">★ {reviews.average.toFixed(1)} · {reviews.count} review{reviews.count === 1 ? '' : 's'}</a></dd></>}
           </dl>
           {product.desc && <p className="pv-desc">{product.desc}</p>}
@@ -248,9 +265,9 @@ export default function ProductView({ slug }) {
             <div className="pv-buybox">
               <div className="pv-price">
                 <b>{rupees(v.price)}</b>
-                {v.mrp > v.price && <s>{rupees(v.mrp)}</s>}
+                {v.mrp > v.price && <span className="pv-mrp">MRP <s>{rupees(v.mrp)}</s></span>}
                 {off > 0 && <em>{off}% OFF</em>}
-                <span className="pv-tax">Inclusive of all taxes</span>
+                <span className="pv-tax">{v.mrp > v.price ? 'Inclusive of all taxes' : 'MRP · Inclusive of all taxes'}</span>
               </div>
               {variants.length > 1 && (
                 <div className="pv-sizes" role="radiogroup" aria-label="Size">
@@ -293,7 +310,8 @@ export default function ProductView({ slug }) {
       <section className="pv-service">
         <div className="pv-service-l">
           {v && !shopOff && <PinCheck />}
-          <p className="pv-fssai"><BadgeCheck size={16} /> Ambhujakshi™ — manufactured &amp; marketed by Adhvaitha Foods{settings?.fssai ? ` · FSSAI Lic. No. ${settings.fssai}` : ''}</p>
+          <p className="pv-fssai"><BadgeCheck size={16} /><span>Ambhujakshi™ — manufactured &amp; marketed by Adhvaitha Foods, {String(contact?.address || '').trim() || MAKER.address} · FSSAI Reg. No. {settings?.fssai || MAKER.fssai}</span></p>
+          <p className="pv-fssai pv-care"><Phone size={15} /><span>Customer care: <a href={`tel:${String(contact?.phone || MAKER.phone).replace(/[^\d+]/g, '')}`}>{contact?.phone || MAKER.phone}</a> · <a href={`mailto:${contact?.email || MAKER.email}`}>{contact?.email || MAKER.email}</a></span></p>
         </div>
         <div className="pv-service-r">
           <ul className="pv-trust">
@@ -332,7 +350,7 @@ export default function ProductView({ slug }) {
                   <img src={photoFor(list, c.b.name, c.b.image)} alt={c.b.name} onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
                 </div>
                 <b>{c.a.name} + {c.b.name}</b>
-                <small>{c.mealName ? `${c.mealIcon} ${c.mealName} · ` : ''}from {rupees(Math.min(...c.weights.map((w) => w.price)))}</small>
+                <small>{c.mealName ? <><EmojiIcon e={c.mealIcon} size={12} /> {c.mealName} · </> : ''}from {rupees(Math.min(...c.weights.map((w) => w.price)))}</small>
               </Link>
             ))}
           </div>
@@ -625,7 +643,7 @@ function Share({ name }) {
       <a href={`https://wa.me/?text=${e(text + ' ' + url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" className="wa"><MessageCircle size={17} /></a>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">f</a>
       <a href={`https://twitter.com/intent/tweet?text=${e(text)}&url=${e(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">𝕏</a>
-      <a href={`https://t.me/share/url?url=${e(url)}&text=${e(text)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram">✈</a>
+      <a href={`https://t.me/share/url?url=${e(url)}&text=${e(text)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram"><Send size={15} /></a>
       <button type="button" onClick={copy} aria-label="Copy link"><Link2 size={16} /></button>
       {copied && <em>Link copied</em>}
     </div>
@@ -901,7 +919,7 @@ const css = `
 .pv-about-b p{font-family:${font};color:#4a3a2e;font-size:1rem;line-height:1.8;margin:0 0 .8rem;max-width:80ch}.pv-about-b p:last-child{margin:0}
 .pv-gal{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
 .pv-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed rgba(139,94,60,.25)!important;background:#FBF3E4!important;cursor:default}
-.pv-ph span{font-size:1.1rem;opacity:.45}.pv-ph small{font:700 .62rem "Inter",system-ui,sans-serif;color:#a58a73;letter-spacing:.06em;text-transform:uppercase}
+.pv-ph span{font-size:1.1rem;opacity:.45;display:flex;color:#8B5E3C}.pv-ph small{font:700 .62rem "Inter",system-ui,sans-serif;color:#a58a73;letter-spacing:.06em;text-transform:uppercase}
 .pv-thumbs{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none}
 .pv-thumbs::-webkit-scrollbar{display:none}
 .pv-thumb{position:relative}
@@ -918,7 +936,7 @@ const css = `
 .pv-asks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 1.2rem;padding-bottom:2px}
 .pv-asks::-webkit-scrollbar{display:none}
 .pv-asks a{flex:0 0 auto;font:700 .84rem ${font};color:var(--rich-brown);text-decoration:none;border:1.5px solid #E7C27A;background:#FFF8EA;border-radius:12px;padding:.55rem .9rem;transition:background .2s}
-.pv-asks a::before{content:'💬 ';}
+.pv-asks a{display:inline-flex;align-items:center;gap:6px}.pv-asks a::before{content:'';width:14px;height:14px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E") center/contain no-repeat}
 .pv-asks a:hover{background:#F8E6C2}
 .pv-big{text-align:center;font-family:'Playfair Display',system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,7.5vw,6.4rem);line-height:.9;letter-spacing:-.04em;color:#000;margin:0 0 1.4rem}
 .pv-recs-top{display:flex;justify-content:center;margin-bottom:clamp(1.6rem,4vw,3rem)}
@@ -963,6 +981,7 @@ const css = `
 .pv-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;padding:1rem 0;border-top:1px solid rgba(139,94,60,.15)}
 .pv-price b{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;color:var(--rich-brown)}
 .pv-price s{font-family:${font};color:#9a8a7a;font-size:1.05rem}
+.pv-mrp{font-family:${font};color:#9a8a7a;font-size:1.05rem}.pv-mrp s{font-size:inherit}
 .pv-price em{font:800 .82rem ${font};font-style:normal;color:var(--forest-green);background:#E8F3E5;padding:.25rem .6rem;border-radius:999px}
 .pv-tax{flex-basis:100%;font:500 .78rem ${font};color:var(--aged-wood)}
 .pv-block{margin:.4rem 0 1.2rem}
@@ -1013,7 +1032,8 @@ const css = `
 .pv-stars{color:#E8A820;letter-spacing:1px}.pv-stars i{font-style:normal;color:rgba(139,94,60,.25)}.pv-stars.big{font-size:1.3rem}
 .pv-feats{list-style:none;padding:0;margin:-.4rem 0 1.2rem;display:flex;flex-wrap:wrap;gap:8px}
 .pv-feats li{display:inline-flex;align-items:center;gap:5px;font:700 .78rem ${font};color:var(--forest-green);background:#E8F3E5;border-radius:999px;padding:.35rem .75rem}
-.pv-fssai{display:flex;align-items:center;gap:6px;font:700 .8rem ${font};color:var(--aged-wood);margin-top:.9rem;letter-spacing:.03em}.pv-fssai svg{color:var(--forest-green)}
+.pv-fssai{display:flex;align-items:flex-start;gap:6px;font:700 .8rem/1.45 ${font};color:var(--aged-wood);margin-top:.9rem;letter-spacing:.03em;overflow-wrap:anywhere}.pv-fssai svg{color:var(--forest-green);flex-shrink:0;margin-top:1px}
+.pv-care{margin-top:.45rem}.pv-care a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .pv-details{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .pv-detail{background:#fff;border-radius:20px;padding:1.1rem 1.2rem;border:1px solid rgba(139,94,60,.12)}
 .pv-detail.wide{grid-column:1/-1}
@@ -1083,13 +1103,14 @@ const css = `
 .pv-specs{display:grid;grid-template-columns:auto 1fr;gap:.55rem 3rem;margin:0 0 clamp(1.2rem,2.4vw,1.8rem);max-width:520px}
 .pv-specs dt{font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
 .pv-specs dd{margin:0;font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
-.pv-chili i{font-style:normal;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}
+.pv-chili{display:flex;align-items:center;gap:2px}.pv-chili i{font-style:normal;display:inline-flex;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}.pv-chili svg{width:1.25em;height:1.25em}
 .pv-band .pv-rating{color:var(--fg);margin:0;font:inherit;text-decoration:underline;text-underline-offset:4px}
 .pv-band .pv-desc{color:var(--fg);font:500 clamp(.98rem,1.25vw,1.12rem) ${font};letter-spacing:-.01em;line-height:1.55;max-width:46ch;margin:0 0 1.3rem}
 .pv-buybox{max-width:560px}
 .pv-band .pv-price{border:0;padding:0 0 .9rem}
 .pv-band .pv-price b{font-family:'Playfair Display',system-ui,sans-serif;color:var(--fg);font-size:clamp(1.7rem,2.4vw,2.2rem);letter-spacing:-.02em}
 .pv-band .pv-price s{color:var(--fg);opacity:.6}
+.pv-band .pv-price .pv-mrp{color:var(--fg);opacity:.6}.pv-band .pv-price .pv-mrp s{opacity:1}
 .pv-band .pv-price em{background:#fffaf0;color:#c62828}
 .pv-band .pv-tax{color:var(--fg);opacity:.7}
 .pv-band .pv-sizes{margin-bottom:1rem}
@@ -1141,7 +1162,7 @@ const css = `
   .pv-band .pv-title{font-size:clamp(2.2rem,11vw,3.4rem)}
   .pv-band .pv-stage{width:min(100%,340px)}
   .pv-stamp{width:96px;left:-2%}
-  .pv-service{grid-template-columns:1fr}
+  .pv-service{grid-template-columns:minmax(0,1fr)}
   .pv-band .pv-btn{flex:1 1 40%}
 }
 @media (prefers-reduced-motion:reduce){.pv-blob,.pv-spark,.pv-stamp,.pv-stamp g{animation:none}}

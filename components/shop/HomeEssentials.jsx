@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Truck, MapPin, Check, X, MessageCircle, Gift, Ticket, Copy, ShieldCheck, ChefHat, Lock, PackageCheck, RotateCcw, ArrowRight, Plus, Minus } from 'lucide-react';
 import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees, bundleFields } from './shopStore';
-import { useWebProducts, photoFor, productHref, checkPincode, useBundles, FALLBACK_IMG, cutoutFor } from './shopKit';
+import { useWebProducts, photoFor, productHref, checkPincode, useBundles, FALLBACK_IMG, cutoutFor, freeAbove } from './shopKit';
 
 const COUPON_KEY = 'aj_web_coupon';
 const PIN_KEY = 'aj_web_pin';
@@ -149,6 +149,8 @@ function QuickOrder({ shop, web }) {
 const fmtDay = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
 function DeliveryCard() {
+  const { catalog } = useShop();
+  const free = freeAbove(catalog);
   const [pin, setPin] = useState('');
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -166,7 +168,6 @@ function DeliveryCard() {
 
   const ok = res && !res.error && res.deliverable;
   const doorDate = ok ? (res.toDate ? new Date(res.toDate) : new Date(Date.now() + (Number(res.maxDays) || 5) * 86400000)) : null;
-  const shipDate = new Date(Date.now() + 86400000);
 
   return (
     <article className="sv-c sv-d">
@@ -176,7 +177,7 @@ function DeliveryCard() {
       <div className="sv-route" aria-hidden>
         <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M12 22 C120 -6 280 50 388 18" stroke="#D9B98F" strokeWidth="2" strokeDasharray="5 6" fill="none" /><circle cx="12" cy="22" r="7" fill="#B4532A" /><circle cx="200" cy="21" r="5" fill="#E8A33D" /><circle cx="388" cy="18" r="8" fill={ok ? '#1F7A3F' : '#D9B98F'} stroke="#fff" strokeWidth="3" /></svg>
         <span style={{ left: 0 }}><b>Packed</b>Today</span>
-        <span style={{ left: '44%' }}><b>Shipped</b>{fmtDay(shipDate).split(',')[0]}</span>
+        <span style={{ left: '44%' }}><b>Shipped</b>Tomorrow</span>
         <span style={{ right: 0, textAlign: 'right' }}><b>At your door</b>{doorDate ? fmtDay(doorDate) : 'Enter pincode'}</span>
       </div>
       <form className="sv-pin" onSubmit={(e) => { e.preventDefault(); run(pin); }}>
@@ -197,7 +198,7 @@ function DeliveryCard() {
           </>
         )}
       </div>
-      <div className="sv-dfoot"><span>Free delivery above <b>{rupees(500)}</b></span><span>Ships across India</span></div>
+      <div className="sv-dfoot"><span>{free > 0 ? <>Free delivery above <b>{rupees(free)}</b></> : <b>Free delivery on all orders</b>}</span><span>Ships across India</span></div>
     </article>
   );
 }

@@ -195,11 +195,15 @@ export default function AboutPage() {
           display: flex;
           flex-direction: column;
           gap: clamp(1.8rem, 3vw, 3rem);
+          /* the column keeps its share of the row; the headline sizes itself to the column (no cut-off words) */
+          min-width: 0;
+          container-type: inline-size;
         }
 
         .main-headline {
           font-family: var(--font-head);
           font-size: clamp(3.6rem, 8.2vw, 8.6rem);
+          font-size: min(clamp(3.6rem, 8.2vw, 8.6rem), 11cqi);
           line-height: 0.92;
           letter-spacing: 0;
           font-weight: 400;
@@ -210,7 +214,7 @@ export default function AboutPage() {
 
         .main-headline .headline-row {
           display: block;
-          white-space: nowrap;
+          white-space: normal;
         }
         .main-headline .headline-row + .headline-row { margin-top: 0.45em; }
 
@@ -233,6 +237,9 @@ export default function AboutPage() {
           .main-headline .headline-row { white-space: normal; }
           .brand-green-highlight { margin-left: 0; display: inline-block; }
         }
+
+        /* the brand word sits on its own line, with room above so the tilted word stays clear of the line before */
+        .main-headline .brand-green-highlight { display: block; width: fit-content; margin-left: 0; margin-top: 0.45em; }
 
         .brand-green-highlight .tm {
           font-size: 0.32em;

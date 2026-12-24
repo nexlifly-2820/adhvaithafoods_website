@@ -1,5 +1,8 @@
 // /sitemap.xml — every public page plus one entry per product (from Admin → Products).
-const SITE = 'https://adhvaithafoods.in';
+import { SITE_URL } from '@/components/seo';
+import { CATEGORY_PAGES } from '@/components/shop/categoryPages';
+
+const SITE = SITE_URL;
 const ADMIN = (process.env.ADMIN_API_URL || 'https://admin.adhvaithafoods.in').replace(/\/$/, '');
 const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 
@@ -25,6 +28,8 @@ const PAGES = [
 export default async function sitemap() {
   const now = new Date();
   const out = PAGES.map(([path, priority, changeFrequency]) => ({ url: `${SITE}${path}`, lastModified: now, changeFrequency, priority }));
+  // one page per product group (Pickles, Podis, Snacks, Sweets, Groceries) — each has its own title
+  for (const c of CATEGORY_PAGES) out.push({ url: `${SITE}/products?category=${c.query}`, lastModified: now, changeFrequency: 'daily', priority: 0.8 });
   try {
     const r = await fetch(`${ADMIN}/api/shop/catalog`, { next: { revalidate: 3600 } });
     const j = await r.json();

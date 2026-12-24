@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { useSiteContent, siteSection, sectionOn, mergeItems } from './shop/shopKit';
+import { useSiteContent, siteSection, sectionOn, mergeItems, pick } from './shop/shopKit';
 
 const PROMISE_STORIES = [
   {
@@ -536,22 +536,15 @@ export default function AdhvaithaPromise() {
           
           {/* Top Banner Header */}
           <h3 className="promise-social-headline">
-            TRUSTED BY OVER 50,000+ FAMILIES ACROSS INDIA & GLOBALLY
+            {pick(sec, 'socialTitle', 'FROM OUR KITCHEN IN DESHMUKHI TO HOMES ACROSS INDIA')}
           </h3>
 
           <div className="promise-social-grid">
             
-            {/* Left Column: 5 Stars + PEOPLE Love ADHVAITHA */}
+            {/* Left Column: PEOPLE Love ADHVAITHA (no star rating — only real reviews are shown, on product pages) */}
             <div className="promise-love-badge">
-              <div className="promise-stars">
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-              </div>
-              <h4 className="promise-stamp-title">PEOPLE</h4>
-              <p className="promise-stamp-sub">Love ADHVAITHA</p>
+              <h4 className="promise-stamp-title">{pick(sec, 'badgeBig', 'PEOPLE')}</h4>
+              <p className="promise-stamp-sub">{pick(sec, 'badgeSmall', 'Love ADHVAITHA')}</p>
             </div>
 
             {/* Right Column: 5 Tall Vertical Photo Cards */}

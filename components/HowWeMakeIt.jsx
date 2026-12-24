@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import s from "./HowWeMakeIt.module.css";
-import { useSiteContent, siteSection, mergeItems } from "./shop/shopKit";
+import { useSiteContent, siteSection, mergeItems, useContactInfo } from "./shop/shopKit";
 
 const COLORS = ["#E9B48A", "#C9D7A8", "#F0C48C", "#E8A07A", "#D9B58A", "#EBC9A4", "#D98C6A"];
 
@@ -289,6 +289,9 @@ function useTrail(wrapRef, steps) {
 
 /* ───────────── page ───────────── */
 export default function HowWeMakeIt() {
+  // Instagram link from Admin → Website → Contact (hidden until it is set)
+  const contact = useContactInfo();
+  const instagram = /^https?:\/\/\S+$/i.test(String(contact?.socials?.instagram || "").trim()) ? String(contact.socials.instagram).trim() : "";
   // Words and photos come from Admin → Website & App Content (empty = the built-in steps above)
   const site = siteSection(useSiteContent(), "web_how");
   const steps = mergeItems(STEPS, site.steps);
@@ -694,7 +697,7 @@ export default function HowWeMakeIt() {
               <Link href="/products">SHOP</Link>
               <a href="https://wa.me/919393934200" target="_blank" rel="noreferrer">WHATSAPP</a>
               <a href="tel:+919393934200">CALL</a>
-              <a href="https://instagram.com/adhvaithafoods" target="_blank" rel="noreferrer">INSTAGRAM</a>
+              {instagram && <a href={instagram} target="_blank" rel="noreferrer">INSTAGRAM</a>}
             </nav>
           </div>
           <div className={s.footPhoto}>

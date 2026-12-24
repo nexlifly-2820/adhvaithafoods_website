@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Tag, Copy, Check, Sparkles } from 'lucide-react';
+import { Tag, Copy, Check, Sparkles, Ticket } from 'lucide-react';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import { useShop, api, rupees, bundleFields } from '@/components/shop/shopStore';
 
@@ -55,7 +55,7 @@ export default function OffersPage() {
         <div className="of-grid">{[0, 1, 2].map((i) => <div key={i} className="of-sk" />)}</div>
       ) : !offers.length ? (
         <div style={{ ...ui.card, textAlign: 'center', padding: '3rem 1.5rem' }}>
-          <div style={{ fontSize: 46 }}>🎟️</div>
+          <div style={{ display: 'flex', justifyContent: 'center', color: '#C4603A' }}><Ticket size={44} aria-hidden="true" /></div>
           <h2 style={ui.h2}>No offers right now</h2>
           <p style={ui.muted}>New coupons come up for festivals and special days — check back soon.</p>
           <Link href="/combo-box" style={{ ...ui.btn, textDecoration: 'none', display: 'inline-block', marginTop: '1rem' }}>Save with Amma’s Combo Box</Link>

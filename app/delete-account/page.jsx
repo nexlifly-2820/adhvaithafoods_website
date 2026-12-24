@@ -5,6 +5,7 @@ import DeleteForm from './DeleteForm';
 export const metadata = {
   title: 'Delete Your Account | Adhvaitha Foods',
   description: 'How to delete your Ambhujakshi (Adhvaitha Foods) app account and personal data.',
+  alternates: { canonical: '/delete-account' },
 };
 
 const card = { background: '#fff', borderRadius: '18px', padding: 'clamp(1.25rem, 4vw, 3rem)', boxShadow: '0 10px 30px rgba(61,31,10,0.05)', border: '1px solid rgba(139,94,60,0.1)' };

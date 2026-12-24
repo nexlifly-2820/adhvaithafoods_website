@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { Truck, TriangleAlert, Gift } from 'lucide-react';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import BillBox from '@/components/shop/BillBox';
 import LoginBox from '@/components/shop/LoginBox';
@@ -260,8 +261,8 @@ export default function CheckoutPage() {
             {pinInfo && (
               <div style={{ marginTop: '0.8rem', padding: '0.75rem 0.9rem', borderRadius: 12, fontFamily: '"Inter", system-ui, sans-serif', fontSize: '0.88rem', background: pinInfo.deliverable ? '#EEF6EA' : '#FDECEA', color: pinInfo.deliverable ? 'var(--forest-green)' : '#B3261E' }}>
                 {pinInfo.deliverable
-                  ? <>🚚 <b>Arrives {pinInfo.minDays === pinInfo.maxDays ? `by ${fmtDate(pinInfo.toDate)}` : `${fmtDate(pinInfo.fromDate)} – ${fmtDate(pinInfo.toDate)}`}</b>{pinInfo.place ? ` · ${pinInfo.place}` : ''}{!pinInfo.cod ? ' · Pay online for this pincode' : ''}</>
-                  : <>⚠️ {pinInfo.note || `Sorry, we don't deliver to ${pin} yet.`}</>}
+                  ? <><Truck size={15} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 5 }} /><b>Arrives {pinInfo.minDays === pinInfo.maxDays ? `by ${fmtDate(pinInfo.toDate)}` : `${fmtDate(pinInfo.fromDate)} – ${fmtDate(pinInfo.toDate)}`}</b>{pinInfo.place ? ` · ${pinInfo.place}` : ''}{!pinInfo.cod ? ' · Pay online for this pincode' : ''}</>
+                  : <><TriangleAlert size={15} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 5 }} />{pinInfo.note || `Sorry, we don't deliver to ${pin} yet.`}</>}
               </div>
             )}
           </div>
@@ -286,7 +287,7 @@ export default function CheckoutPage() {
           {settings?.giftEnabled !== false && (
             <div style={{ ...ui.card, border: gift.on ? '1.5px solid #F2B8C6' : ui.card.border, background: gift.on ? '#FFF6F8' : '#fff', transition: 'all .2s' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', cursor: 'pointer' }}>
-                <span style={{ fontSize: '1.7rem' }}>🎁</span>
+                <span style={{ display: 'flex', color: '#C4603A' }}><Gift size={26} aria-hidden="true" /></span>
                 <span style={{ flex: 1 }}>
                   <b style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.15rem', color: 'var(--rich-brown)' }}>Send as a gift</b>
                   <span style={{ ...ui.muted, display: 'block', fontSize: '0.84rem' }}>Add a note · we leave the bill out of the box</span>
@@ -295,7 +296,7 @@ export default function CheckoutPage() {
               </label>
               {gift.on && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.9rem' }}>
-                  <textarea style={{ ...ui.input, minHeight: 84, resize: 'vertical' }} maxLength={200} placeholder="Your message, e.g. Happy Diwali Amma! 🪔" value={gift.message} onChange={(e) => setGift({ ...gift, message: e.target.value })} />
+                  <textarea style={{ ...ui.input, minHeight: 84, resize: 'vertical' }} maxLength={200} placeholder="Your message, e.g. Happy Diwali Amma!" value={gift.message} onChange={(e) => setGift({ ...gift, message: e.target.value })} />
                   <input style={ui.input} maxLength={60} placeholder="From (your name)" value={gift.from} onChange={(e) => setGift({ ...gift, from: e.target.value })} />
                   <label style={{ ...ui.muted, display: 'flex', gap: 8, alignItems: 'center' }}>
                     <input type="checkbox" checked={gift.hidePrices} onChange={(e) => setGift({ ...gift, hidePrices: e.target.checked })} /> Don’t show prices in the parcel

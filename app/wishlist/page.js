@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import ProductGridCard, { productGridCss } from '@/components/shop/ProductGridCard';
 import { useShop, loadCatalog, imgSrc } from '@/components/shop/shopStore';
+import { Heart } from 'lucide-react';
 import { useWebProducts, slugify } from '@/components/shop/shopKit';
 
 export default function WishlistPage() {
@@ -34,7 +35,7 @@ export default function WishlistPage() {
       </div>
       {!wish.length ? (
         <div className="wl-empty">
-          <div style={{ fontSize: '3rem' }}>💛</div>
+          <div style={{ display: 'flex', justifyContent: 'center', color: '#E8A820' }}><Heart size={44} fill="currentColor" strokeWidth={0} aria-hidden="true" /></div>
           <h2>Nothing saved yet</h2>
           <p>Tap the heart on any product to save it here.</p>
           <Link href="/products#shop" className="wl-btn">Browse products</Link>

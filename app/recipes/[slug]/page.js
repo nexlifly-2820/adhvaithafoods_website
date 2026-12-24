@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import RecipeCard from '@/components/shop/RecipeCard';
 import { getRecipe, getRecipes } from '@/components/shop/recipesData';
 import '../recipes.css';
+import { SITE_URL, SHARE_IMAGE } from '@/components/seo';
 
 
 export const revalidate = 60;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
     title: recipe.title,
     description: String(recipe.intro || '').slice(0, 160),
     alternates: { canonical: `/recipes/${recipe.slug}` },
-    openGraph: { images: recipe.image ? [recipe.image] : undefined },
+    openGraph: { title: recipe.title, description: String(recipe.intro || '').slice(0, 160), type: 'article', siteName: 'Ambhujakshi', images: recipe.image ? [recipe.image] : [SHARE_IMAGE] },
   };
 }
 
@@ -37,7 +38,7 @@ export default async function RecipePage({ params }) {
 
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Recipe', name: r.title, description: r.intro,
-    image: r.image ? [r.image.startsWith('/') ? `https://adhvaithafoods.in${r.image}` : r.image] : undefined,
+    image: r.image ? [r.image.startsWith('/') ? `${SITE_URL}${r.image}` : r.image] : undefined,
     recipeYield: r.serves, recipeCategory: r.category,
     recipeIngredient: (r.ingredients || []).flatMap((g) => g.items),
     recipeInstructions: (r.steps || []).map((s) => ({ '@type': 'HowToStep', text: s })),

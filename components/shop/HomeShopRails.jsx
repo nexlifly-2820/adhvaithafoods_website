@@ -8,6 +8,7 @@ import OptionsModal from './OptionsModal';
 import { api, useShop, loadCatalog, findShopProduct, addToCart, setQty, lineKey, rupees } from './shopStore';
 import { useWebProducts, photoFor, productHref, slugify, FALLBACK_IMG } from './shopKit';
 import LotusSvg from './LotusBg';
+import { PartyPopper, Flame } from 'lucide-react';
 
 const THEME = {
   maroon: { head: 'linear-gradient(135deg,#5a1a12,#8b2a1c)', ink: '#fff', accent: '#F5A623', body: '#fff8ef' },
@@ -398,7 +399,7 @@ function Showcase({ sc, pick, web, cart }) {
   const seeAll = t?.source === 'category' ? catHref(t.value) : t?.source === 'pairing' ? '/pairing' : t?.source === 'combo' ? '/combo-box' : '/products#shop';
   return (
     <div className="hss">
-      <h2 className="hss-title"><span>🎉</span>{sc.title || "Amma's Favourites"}<span>🎉</span></h2>
+      <h2 className="hss-title"><span><PartyPopper size={22} aria-hidden="true" /></span>{sc.title || "Amma's Favourites"}<span><PartyPopper size={22} aria-hidden="true" style={{ transform: 'scaleX(-1)' }} /></span></h2>
       <div className="hss-tabbar">
         <div className="hss-tabs">
           {tabs.map((x, k) => lists[k].length ? (
@@ -479,7 +480,7 @@ function OfferBar({ bar }) {
   const clock = `${d ? d + 'd ' : ''}${p(Math.floor((s % 86400) / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
   const inner = (
     <>
-      <span>🔥 {bar.text}</span>
+      <span><Flame size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />{bar.text}</span>
       {end > 0 && <span className="hsr-clock"><small>Ends in</small><b suppressHydrationWarning>{clock}</b></span>}
     </>
   );

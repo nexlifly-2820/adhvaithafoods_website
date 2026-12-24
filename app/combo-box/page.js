@@ -64,7 +64,7 @@ export default function ComboBoxPage() {
     return (
       <ShopShell max={700}>
         <div style={{ ...ui.card, textAlign: 'center' }}>
-          <div style={{ fontSize: 46 }}>🎁</div>
+          <div style={{ display: 'flex', justifyContent: 'center', color: '#C4603A' }}><Gift size={44} aria-hidden="true" /></div>
           <h1 style={ui.h2}>The Combo Box is taking a short break</h1>
           <p style={ui.muted}>Please check back soon, or browse all our products.</p>
           <Link href="/products#shop" style={{ ...ui.btn, display: 'inline-block', textDecoration: 'none', marginTop: '1rem' }}>Browse products</Link>

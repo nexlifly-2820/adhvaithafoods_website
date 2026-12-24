@@ -1,6 +1,7 @@
 import './globals.css';
 import WhatsAppFab from '@/components/shop/WhatsAppFab';
 import MobileTabBar from '@/components/shop/MobileTabBar';
+import { SITE_URL, SHARE_IMAGE } from '@/components/seo';
 
 // Fonts are loaded from Google Fonts in the browser (not downloaded during the build),
 // so a Google Fonts hiccup on Vercel can no longer break the deploy. Same fonts, same CSS variables.
@@ -20,13 +21,17 @@ const fontVars = {
 };
 
 export const metadata = {
+  // full links in canonical / share tags use the www address (the bare domain redirects there)
+  metadataBase: new URL(SITE_URL),
   title: 'Ambhujakshi — Our Traditional Flavour in Every Home | Authentic Andhra Pickles by Adhvaitha Foods',
-  description: 'Handcrafted Indian pickles made with pure, natural ingredients and traditional recipes since 1970. No preservatives, no shortcuts. Mango Avakaya, Gongura, Lemon, and more. Pan India delivery.',
-  keywords: 'Indian pickles, mango avakaya, gongura pickle, lemon pickle, traditional pickles, homemade pickles, Andhra pickles, natural pickles, no preservatives',
+  description: 'Andhra pickles, karam podis, snacks and sweets by Ambhujakshi™, made in small batches by Adhvaitha Foods in Deshmukhi, Telangana, from family recipes. Mango Avakaya, Gongura, Lemon and more, delivered across India.',
+  keywords: 'Indian pickles, mango avakaya, gongura pickle, lemon pickle, traditional pickles, home-style pickles, Andhra pickles, karam podi, Telugu sweets',
+  // every page gets the default share picture unless it sets its own
   openGraph: {
-    title: 'Ambhujakshi — Authentic Andhra Pickles, Podis & Sweets',
-    description: 'Handcrafted pickles made with grandmother\'s recipes. Pure, natural, traditional.',
     type: 'website',
+    siteName: 'Ambhujakshi',
+    locale: 'en_IN',
+    images: [SHARE_IMAGE],
   },
   // Meta (Facebook) domain verification: set NEXT_PUBLIC_FB_DOMAIN_VERIFICATION in Vercel to the "content" value Meta gives you.
   other: {

@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Terms and Conditions | Adhvaitha Foods',
   description: 'Terms and Conditions for Adhvaitha Foods, homemade pickles and food products.',
+  alternates: { canonical: '/terms-and-conditions' },
 };
 
 
@@ -39,7 +40,7 @@ export default async function TermsAndConditions() {
 
         <section style={{ marginBottom: '2.5rem', background: 'rgba(250,240,220,0.4)', padding: '1.5rem', borderRadius: '12px' }}>
           <h2 className="display-sm" style={{ marginBottom: '1rem', color: 'var(--forest-green)' }}>Business Details</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '0.5rem', fontSize: '0.95rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr)', gap: '0.5rem', fontSize: '0.95rem', overflowWrap: 'anywhere' }}>
             <strong style={{ color: 'var(--rich-brown)' }}>Business</strong>
             <span>Adhvaitha Foods</span>
             

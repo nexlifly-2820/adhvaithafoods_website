@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Shipping & Delivery Policy | Adhvaitha Foods',
   description: 'Shipping and Delivery Policy for Adhvaitha Foods, homemade pickles and food products.',
+  alternates: { canonical: '/shipping-policy' },
 };
 
 

@@ -3,7 +3,8 @@
 // Same couples and prices as the app (Admin → Content → Art of Pairing); checked again at checkout.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Lightbulb, Minus, Plus } from 'lucide-react';
+import { Lightbulb, Minus, Plus, Heart } from 'lucide-react';
+import EmojiIcon from '@/components/shop/EmojiIcon';
 import ShopShell, { ui } from '@/components/shop/ShopShell';
 import { useShop, addToCart, setQty, lineKey, rupees } from '@/components/shop/shopStore';
 import { useBundles, useWebProducts, photoFor, FALLBACK_IMG } from '@/components/shop/shopKit';
@@ -70,9 +71,9 @@ function Couple({ c, list, flip, match }) {
   return (
     <article id={c.id} className={`ap-card${flip ? ' flip' : ''}`}>
       <div className="ap-visual">
-        {c.mealName && <span className="ap-meal">{c.mealIcon} {c.mealName}</span>}
+        {c.mealName && <span className="ap-meal"><EmojiIcon e={c.mealIcon} size={12} /> {c.mealName}</span>}
         <div className="ap-jar a"><img src={aImg} alt={c.a.name} onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} /></div>
-        <div className="ap-heart" aria-hidden>❤</div>
+        <div className="ap-heart" aria-hidden><Heart size={20} fill="currentColor" strokeWidth={0} /></div>
         <div className="ap-jar b"><img src={bImg} alt={c.b.name} onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} /></div>
         {match && <span className="ap-match">{match}</span>}
       </div>

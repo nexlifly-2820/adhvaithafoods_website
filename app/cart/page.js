@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
+import { Flag, Lock } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { colorFor } from '@/components/shop/productColors';
 import ShopShell from '@/components/shop/ShopShell';
@@ -177,7 +178,7 @@ export default function CartPage() {
                           <g className="kc-puff"><circle cx="-2" cy="24" r="2.5" fill="#fff" opacity=".5" /><circle cx="-7" cy="21" r="1.8" fill="#fff" opacity=".35" /></g>
                         </svg>
                       </div>
-                      <span className="kc-flag" aria-hidden="true">🏁</span>
+                      <span className="kc-flag" aria-hidden="true"><Flag size={20} /></span>
                     </div>
                   </div>
                 )}
@@ -203,7 +204,7 @@ export default function CartPage() {
                 <button className="kc-go full" disabled={stockProblem || !bill} onClick={() => router.push('/checkout')}>
                   {stockProblem ? 'Remove unavailable items' : 'Checkout'} {!stockProblem && <span>›</span>}
                 </button>
-                <div className="kc-secure">🔒 Secure payment · UPI · Cards{catalog?.codEnabled !== false ? ' · COD' : ''}</div>
+                <div className="kc-secure"><Lock size={12} aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: 4 }} />Secure payment · UPI · Cards{catalog?.codEnabled !== false ? ' · COD' : ''}</div>
               </div>
 
               <button type="button" className="kc-cpn" onClick={() => setCpOpen(true)}>
@@ -324,7 +325,7 @@ export default function CartPage() {
         .kc-wheel{transform-box:fill-box;transform-origin:center;animation:kcSpinW .5s linear infinite}
         .kc-puff{animation:kcPuff 1s ease-out infinite}
         .kc-road.done .kc-van{animation:kcBob 1.2s ease-in-out infinite alternate}.kc-road.done .kc-wheel,.kc-road.done .kc-puff{animation:none;opacity:1}
-        .kc-flag{position:absolute;right:-26px;top:50%;transform:translateY(-70%);font-size:1.3rem}
+        .kc-flag{position:absolute;right:-26px;top:50%;transform:translateY(-70%);font-size:1.3rem;display:flex;color:#fff}
         @keyframes kcBob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-2px)}}
         @keyframes kcSpinW{to{transform:rotate(360deg)}}
         @keyframes kcPuff{0%{transform:translateX(0);opacity:.6}100%{transform:translateX(-10px);opacity:0}}
