@@ -1,10 +1,10 @@
 'use client';
 // The interactive part of a product page: photos, sizes, price, add to cart / buy now, delivery check,
 // pairings and similar products. Same sizes & prices as the app (Admin → Products).
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle, Phone, Camera, Send } from 'lucide-react';
+import { Check, ShoppingBag, Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw, PackageCheck, MapPin, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, Leaf, Clock, Sun, Home, Star, BadgeCheck, Bell, Play, Link2, MessageCircle, Phone, Camera, Send } from 'lucide-react';
 import EmojiIcon from './EmojiIcon';
 import OptionsModal from './OptionsModal';
 import ShopShell from './ShopShell';
@@ -27,6 +27,78 @@ function ChilliIcon() {
       <path d="M13.1 7.5C13.5 5.9 15.1 5 16.8 5.4C18 5.7 18.9 6.6 19.2 7.8C17.9 7 16.6 6.8 15.4 7.1C14.6 7.3 13.8 7.6 13.1 7.5Z" fill="#2E7D32" />
       <path d="M16.5 5.5C16.6 4.1 17.4 2.9 18.8 2.3" fill="none" stroke="#2E7D32" strokeWidth="1.7" strokeLinecap="round" />
     </svg>
+  );
+}
+
+// small gold sparkle drawn on the photo card
+function Spark() {
+  return <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 0c.7 6.2 5.8 11.3 12 12-6.2.7-11.3 5.8-12 12-.7-6.2-5.8-11.3-12-12C6.2 11.3 11.3 6.2 12 0Z" fill="currentColor" /></svg>;
+}
+
+// product group names as customers know them
+const CAT_LABEL = { 'Prepared Foods': 'Pickles', 'Salts, spices, soups': 'Podis & Powders', 'Ready-to-eat savouries': 'Snacks', 'Indian Sweets & Snacks': 'Sweets', 'Groceries': 'Groceries' };
+
+// "250g" → 250 g, "1kg" → 1000 g, "500ml" → 500 ml, "1L" → 1000 ml (used for the price per 100 g / 100 ml)
+function packSize(label) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(kgs?|g|gms?|grams?|ml|l|ltrs?|litres?|liters?)\s*$/i.exec(String(label || ''));
+  if (!m || !(parseFloat(m[1]) > 0)) return null;
+  const n = parseFloat(m[1]);
+  const u = m[2].toLowerCase();
+  if (u.startsWith('k')) return { qty: n * 1000, unit: 'g' };
+  if (u === 'ml') return { qty: n, unit: 'ml' };
+  if (u.startsWith('l')) return { qty: n * 1000, unit: 'ml' };
+  return { qty: n, unit: 'g' };
+}
+// size shown as "250 g", "1 kg", "1 L"
+const sizeText = (label) => String(label || '').replace(/^\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\s*$/i, (_, n, u) => `${n} ${u.toLowerCase() === 'l' ? 'L' : u.toLowerCase()}`);
+// price per 100 g: 63.6, 57.2, 120
+const per100 = (n) => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
+
+// price per 100 g for every size, the cheapest one ("Best value") and what it saves against the smallest pack
+function unitPrices(variants) {
+  const rows = variants.map((x) => ({ x, p: packSize(x.label) }));
+  if (!rows.length || rows.some((r) => !r.p) || new Set(rows.map((r) => r.p.unit)).size > 1) return { per: {}, best: '', save: 0, unit: '' };
+  const per = {};
+  rows.forEach((r) => { per[r.x.label] = (r.x.price / r.p.qty) * 100; });
+  let best = '';
+  let save = 0;
+  const live = rows.filter((r) => r.x.inStock);
+  if (live.length > 1) {
+    const sorted = [...live].sort((a, b) => per[a.x.label] - per[b.x.label]);
+    const lo = sorted[0];
+    if (per[lo.x.label] < per[sorted[sorted.length - 1].x.label] * 0.99) {
+      best = lo.x.label;
+      const small = [...rows].sort((a, b) => a.p.qty - b.p.qty)[0];
+      if (small !== lo && lo.p.qty % small.p.qty === 0) {
+        const s = Math.round((lo.p.qty / small.p.qty) * small.x.price - lo.x.price);
+        if (s >= 1) save = s;
+      }
+    }
+  }
+  return { per, best, save, unit: rows[0].p.unit };
+}
+
+// the round stamp's ring text, repeated so it goes once around the circle
+const ringText = (ring) => { const one = `${ring} • `; return one.repeat(Math.max(1, Math.round(270 / (one.length * 8)))); };
+
+// short description under the name: two lines, "Read more" opens the rest
+function Tagline({ text }) {
+  const ref = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || open) return undefined;
+    const check = () => setLong(el.scrollHeight > el.clientHeight + 2);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, [text, open]);
+  return (
+    <div className={`pv-descw${open ? ' open' : ''}`}>
+      <p ref={ref} className="pv-desc">{text}</p>
+      {(long || open) && <button type="button" className="pv-more" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Show less' : 'Read more'}</button>}
+    </div>
   );
 }
 
@@ -95,6 +167,7 @@ export default function ProductView({ slug }) {
   const [qty, setQ] = useState(1);
   const [img, setImg] = useState(0);
   const [added, setAdded] = useState(false);
+  const touch = useRef(null);
 
   useEffect(() => { loadCatalog(); }, []);
 
@@ -126,8 +199,10 @@ export default function ProductView({ slug }) {
     const f = (info?.features || []).map((x) => x.toLowerCase());
     if (isGroc(info, product)) return { ring: 'CLEANED • SORTED • PACKED FRESH', big: '100%', small: 'NATURAL' };
     if (f.some((x) => x.includes('preserv'))) return { ring: 'NO PRESERVATIVES', big: '100%', small: 'VEG' };
-    if (f.some((x) => x.includes('sun'))) return { ring: 'SUN CURED', big: 'AMMA', small: 'RECIPE' };
-    return { ring: 'HANDMADE IN ANDHRA', big: 'AMMA', small: 'RECIPE' };
+    const sun = (info?.features || []).find((x) => /sun/i.test(x));
+    if (sun) return { ring: sun.length <= 22 ? sun.toUpperCase() : 'SUN CURED', big: 'AMMA', small: 'RECIPE' };
+    // made at our unit in Deshmukhi, Telangana, from Andhra family recipes
+    return { ring: 'ANDHRA RECIPE • MADE IN DESHMUKHI', big: 'AMMA', small: 'RECIPE' };
   }, [info, product]);
   const groc = isGroc(info, product);
   const variants = (shop?.variants || []).filter((v) => v.price > 0);
@@ -158,6 +233,9 @@ export default function ProductView({ slug }) {
   const item = v && product ? { name: shop?.name || product.name, weight: v.label, price: v.price, category: shop?.category || '', image: absImg(product.img) } : null;
   const inCart = item ? cart.find((x) => lineKey(x) === lineKey(item)) : null;
   const off = v && v.mrp > v.price ? Math.round((1 - v.price / v.mrp) * 100) : 0;
+  const units = unitPrices(variants);
+  // buttons in the product colour; pale colours use the brand maroon so the white text stays readable
+  const btnColor = theme.light ? '#7A1426' : theme.bg;
   const loved = hydrated && product ? inWish(wish, product.name) : false;
 
   const pairs = useMemo(() => {
@@ -190,72 +268,85 @@ export default function ProductView({ slug }) {
     );
   }
 
+  const catLabel = product.category ? (CAT_LABEL[product.category] || product.category) : '';
+  // small line above the name: what it is made with (Admin → product → highlight), else its group
+  const kicker = String(info?.highlight || '').trim() || String(info?.categoryName || '').trim() || catLabel;
+  const spice = Math.min(5, Math.max(0, Math.round(Number(info?.spice ?? product.spice) || 0)));
+  // description under the name; a first sentence that only repeats the name is skipped
+  const tagline = (() => {
+    const d = String(product.desc || '').trim();
+    const m = /^([^.!?]+[.!?])\s+([\s\S]+)$/.exec(d);
+    if (m && m[1].trim().split(/\s+/).length <= 5 && m[1].toLowerCase().includes(String(product.name).toLowerCase())) return m[2].trim();
+    return d;
+  })();
+
   return (
     <ShopShell max={1180}>
-      <div className={`pv-band${theme.light ? ' light' : ''}`} style={{ '--bg': theme.bg, '--bg2': theme.bg2, '--fg': theme.fg, '--acc': theme.acc }}>
+      <div className={`pv-band${theme.light ? ' light' : ''}`} style={{ '--bg': theme.bg, '--bg2': theme.bg2, '--fg': theme.fg, '--acc': theme.acc, '--btn': btnColor }}>
       <div className="pv-band-in">
-      <nav aria-label="Breadcrumb" className="pv-crumbs">
-        <Link href="/">Home</Link><ChevronRight size={14} />
-        <Link href="/products#shop">Products</Link><ChevronRight size={14} />
-        {product.category && <><Link href={`/products?category=${encodeURIComponent(product.category)}#shop`}>{({ "Prepared Foods": "Pickles", "Salts, spices, soups": "Podis & Powders", "Ready-to-eat savouries": "Snacks", "Indian Sweets & Snacks": "Sweets", "Groceries": "Groceries" })[product.category] || product.category}</Link><ChevronRight size={14} /></>}
-        <span aria-current="page">{product.name}</span>
-      </nav>
-
       <section className="pv-grid">
-        {/* photos */}
+        {/* photos: one colour card per product, a gold lotus opens behind the bowl */}
         <div className="pv-gallery">
-          <div className="pv-gal">
-            {(
-              <div className="pv-thumbs" role="tablist" aria-label="Product photos">
-                {media.map((m, i) => (
-                  <button key={m.src + i} type="button" role="tab" aria-selected={i === img} onClick={() => setImg(i)} className={`pv-thumb${i === img ? ' on' : ''}${m.type === 'video' ? ' vid' : ''}`} aria-label={m.type === 'video' ? 'Video' : `Photo ${i + 1}`}>
-                    {m.type === 'video' ? <><img src={photos[0]} alt="" /><span className="pv-play"><Play size={16} fill="currentColor" /></span></> : <img src={m.src} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
-                  </button>
-                ))}
-                {Array.from({ length: Math.max(0, 4 - media.length) }).map((_, i) => (
-                  <div key={`ph${i}`} className="pv-thumb pv-ph" aria-hidden="true"><span><Camera size={18} /></span><small>Soon</small></div>
-                ))}
-              </div>
+          <div className="pv-stage"
+            onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+            onTouchEnd={(e) => {
+              // swipe left / right on the photo to see the next one
+              const s = touch.current; touch.current = null;
+              if (!s || media.length < 2) return;
+              const dx = e.changedTouches[0].clientX - s.x; const dy = e.changedTouches[0].clientY - s.y;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+            }}>
+            <LotusSvg key={slug} line light={theme.light} opening fit="card" className="pv-blob" />
+            {['s1', 's2', 's3'].map((k) => <span key={k} className={`pv-spark ${k}`} aria-hidden><Spark /></span>)}
+            {stamp && <span className="pv-stamp" aria-hidden><svg viewBox="0 0 120 120"><defs><path id="pvc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs><circle cx="60" cy="60" r="58" /><circle className="in" cx="60" cy="60" r="31" /><text><textPath href="#pvc" textLength="270" lengthAdjust="spacing">{ringText(stamp.ring)}</textPath></text><g><text x="60" y="62" textAnchor="middle" className="big">{stamp.big}</text><text x="60" y="77" textAnchor="middle" className="sm">{stamp.small}</text></g></svg></span>}
+            {media[img]?.type === 'video' ? (
+              /youtube\.com|youtu\.be/.test(media[img].src) ? (
+                <iframe className="pv-video" src={media[img].src.replace('watch?v=', 'embed/').replace('youtu.be/', 'www.youtube.com/embed/')} title={`${product.name} video`} allow="autoplay; encrypted-media" allowFullScreen />
+              ) : <video className="pv-video" src={media[img].src} controls autoPlay muted playsInline />
+            ) : (
+              <img key={img} src={media[img]?.src || FALLBACK_IMG} alt={product.name} className="pv-hero" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
             )}
-            <div className="pv-stage">
-              <div className="pv-ring" aria-hidden />
-              <LotusSvg mono fit="card" className="pv-blob" />
-              {['s1', 's2', 's3', 's4'].map((k) => <span key={k} className={`pv-spark ${k}`} aria-hidden>✦</span>)}
-              {stamp && <span className="pv-stamp" aria-hidden><svg viewBox="0 0 120 120"><defs><path id="pvc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#pvc">{`${stamp.ring} • ${stamp.ring} • `}</textPath></text><g><text x="60" y="58" textAnchor="middle" className="big">{stamp.big}</text><text x="60" y="76" textAnchor="middle" className="sm">{stamp.small}</text></g></svg></span>}
-              {media[img]?.type === 'video' ? (
-                /youtube\.com|youtu\.be/.test(media[img].src) ? (
-                  <iframe className="pv-video" src={media[img].src.replace('watch?v=', 'embed/').replace('youtu.be/', 'www.youtube.com/embed/')} title={`${product.name} video`} allow="autoplay; encrypted-media" allowFullScreen />
-                ) : <video className="pv-video" src={media[img].src} controls autoPlay muted playsInline />
-              ) : (
-                <img key={img} src={media[img]?.src || FALLBACK_IMG} alt={product.name} className="pv-hero" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />
-              )}
-              {product.badge && <span className="pv-badge">{product.badge}</span>}
-              {off > 0 && <span className="pv-off">{off}% OFF</span>}
-              {media.length > 1 && (
-                <>
-                  <button type="button" className="pv-arrow l" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft size={22} /></button>
-                  <button type="button" className="pv-arrow r" onClick={() => go(1)} aria-label="Next photo"><ChevronRight size={22} /></button>
-                </>
-              )}
-            </div>
+            {product.badge && <span className="pv-badge">{product.badge}</span>}
+            {spice > 0 && <span className="pv-chili pv-heat" role="img" aria-label={`Spice level ${spice} of 5`}><small aria-hidden>Spice</small>{[1, 2, 3, 4, 5].map((i) => <i key={i} aria-hidden className={i <= spice ? 'on' : ''}><ChilliIcon /></i>)}</span>}
+            {media.length > 1 && (
+              <>
+                <button type="button" className="pv-arrow l" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft size={22} /></button>
+                <button type="button" className="pv-arrow r" onClick={() => go(1)} aria-label="Next photo"><ChevronRight size={22} /></button>
+                {/* phones: small dots instead of the photo strip */}
+                <div className="pv-dots" aria-hidden="true">{media.map((m, i) => <span key={m.src + i} className={i === img ? 'on' : ''} />)}</div>
+              </>
+            )}
           </div>
-          <Share name={product.name} />
+          {media.length > 1 && (
+            <div className="pv-thumbs" role="tablist" aria-label="Product photos">
+              {media.map((m, i) => (
+                <button key={m.src + i} type="button" role="tab" aria-selected={i === img} onClick={() => setImg(i)} className={`pv-thumb${i === img ? ' on' : ''}${m.type === 'video' ? ' vid' : ''}`} aria-label={m.type === 'video' ? 'Video' : `Photo ${i + 1}`}>
+                  {m.type === 'video' ? <><img src={photos[0]} alt="" /><span className="pv-play"><Play size={16} fill="currentColor" /></span></> : <img src={m.src} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }} />}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* details */}
+        {/* details: everything needed to buy fits in the first screen */}
         <div className="pv-info">
+          <nav aria-label="Breadcrumb" className="pv-crumbs">
+            <Link href="/">Home</Link><ChevronRight size={14} />
+            <Link href="/products#shop">Products</Link><ChevronRight size={14} />
+            {product.category && <><Link href={`/products?category=${encodeURIComponent(product.category)}#shop`}>{catLabel}</Link><ChevronRight size={14} /></>}
+            <span aria-current="page">{product.name}</span>
+          </nav>
+          {kicker && <p className="pv-kicker">{kicker}</p>}
           <h1 className="pv-title">{product.name}</h1>
-          {info?.features?.length > 0 && (
-            <ul className="pv-ticks">{info.features.slice(0, 3).map((f) => <li key={f}><i aria-hidden>✓</i>{f}</li>)}</ul>
+          {reviews?.count > 0 && (
+            <div className="pv-meta">
+              <a href="#reviews" className="pv-rating"><Star size={15} fill="currentColor" aria-hidden /> {reviews.average.toFixed(1)} · {reviews.count} review{reviews.count === 1 ? '' : 's'}</a>
+            </div>
           )}
-          <dl className="pv-specs">
-            {v && <><dt>Net weight</dt><dd>{v.label}</dd></>}
-            {info?.shelfLife && <><dt>Shelf life</dt><dd>{info.shelfLife}</dd></>}
-            <dt>Country of origin</dt><dd>India</dd>
-            {Number(product.spice) > 0 && <><dt>Spice level</dt><dd className="pv-chili" aria-label={`Spice level ${Math.min(5, Number(product.spice))} of 5`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= Number(product.spice) ? 'on' : ''}><ChilliIcon /></i>)}</dd></>}
-            {reviews?.count > 0 && <><dt>Rating</dt><dd><a href="#reviews" className="pv-rating">★ {reviews.average.toFixed(1)} · {reviews.count} review{reviews.count === 1 ? '' : 's'}</a></dd></>}
-          </dl>
-          {product.desc && <p className="pv-desc">{product.desc}</p>}
+          {tagline && <Tagline text={tagline} />}
+          {info?.features?.length > 0 && (
+            <ul className="pv-ticks">{info.features.slice(0, 3).map((f) => <li key={f}><i aria-hidden><Check size={12} strokeWidth={3.4} /></i>{f}</li>)}</ul>
+          )}
 
           {shopOff ? (
             <div className="pv-note">Online orders are paused right now. Please check back soon.</div>
@@ -269,17 +360,21 @@ export default function ProductView({ slug }) {
                 {off > 0 && <em>{off}% OFF</em>}
                 <span className="pv-tax">{v.mrp > v.price ? 'Inclusive of all taxes' : 'MRP · Inclusive of all taxes'}</span>
               </div>
-              {variants.length > 1 && (
-                <div className="pv-sizes" role="radiogroup" aria-label="Size">
-                  {variants.map((x) => (
+              <div className="pv-sizes" role="radiogroup" aria-label="Size">
+                {variants.map((x) => {
+                  const best = units.best === x.label;
+                  return (
                     <button key={x.label} type="button" role="radio" aria-checked={x.label === v.label} disabled={!x.inStock}
                       onClick={() => setPick(x.label)} className={`pv-size${x.label === v.label ? ' on' : ''}`}>
-                      <span>{x.label}</span>
-                      <small>{x.inStock ? rupees(x.price) : 'Sold out'}</small>
+                      {best && <em className="pv-best">Best value{units.save > 0 && <span className="sv"> · save {rupees(units.save)}</span>}</em>}
+                      <span>{sizeText(x.label)}</span>
+                      <b>{x.inStock ? rupees(x.price) : 'Sold out'}</b>
+                      {units.per[x.label] > 0 && <small>₹{per100(units.per[x.label])} / 100 {units.unit}</small>}
+                      {best && units.save > 0 && <small className="pv-save">Save {rupees(units.save)}</small>}
                     </button>
-                  ))}
-                </div>
-              )}
+                  );
+                })}
+              </div>
               {v.inStock ? (
                 <div className="pv-buy">
                   <div className="pv-qty" aria-label="Quantity">
@@ -287,7 +382,7 @@ export default function ProductView({ slug }) {
                     <span>{qty}</span>
                     <button type="button" aria-label="More" onClick={() => setQ(Math.min(20, qty + 1))}><Plus size={16} /></button>
                   </div>
-                  <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? '✓ Added' : 'Add to cart'} <span aria-hidden className="pv-chev">›</span></button>
+                  <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? <><Check size={18} strokeWidth={3} aria-hidden /> Added</> : <><ShoppingBag size={18} aria-hidden /> Add to cart</>}</button>
                   <button type="button" className="pv-btn pv-dark" onClick={() => add(true)}>Buy now</button>
                   <button type="button" className={`pv-heart${loved ? ' on' : ''}`} aria-pressed={loved} aria-label={loved ? 'Remove from wishlist' : 'Add to wishlist'}
                     onClick={() => toggleWish({ name: product.name, image: absImg(product.img), price: v.price, category: product.category || '' })}>
@@ -298,9 +393,15 @@ export default function ProductView({ slug }) {
                 <NotifyMe product={product.name} size={v.label} />
               )}
               {inCart && <p className="pv-incart">{inCart.qty} in your cart · <Link href="/cart">View cart →</Link></p>}
+              <ul className="pv-facts">
+                <li><Truck size={16} aria-hidden />{catalog?.delivery?.free ? `Free delivery above ${rupees(catalog.delivery.free)}` : 'Delivered across India'}</li>
+                {info?.shelfLife && <li><Clock size={16} aria-hidden />Shelf life {info.shelfLife}</li>}
+                <li><MapPin size={16} aria-hidden />Made in India</li>
+              </ul>
               {v.inStock && <DeliveryETA />}
             </div>
           )}
+          <Share name={product.name} />
         </div>
       </section>
       </div>
@@ -361,9 +462,9 @@ export default function ProductView({ slug }) {
 
       {/* phone: price + add button stay at the bottom */}
       {v && v.inStock && !shopOff && (
-        <div className="pv-sticky">
-          <div><b>{rupees(v.price)}</b><small>{v.label}</small></div>
-          <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? '✓ Added' : 'Add to cart'}</button>
+        <div className="pv-sticky" style={{ '--btn': btnColor }}>
+          <div><b>{rupees(v.price)}</b><small>{sizeText(v.label)}{v.mrp > v.price ? ` · ${off}% OFF` : ''}</small></div>
+          <button type="button" className="pv-btn pv-primary" onClick={() => add(false)}>{added ? <><Check size={18} strokeWidth={3} aria-hidden /> Added</> : <><ShoppingBag size={18} aria-hidden /> Add to cart</>}</button>
         </div>
       )}
       <style>{css}</style>
@@ -1086,85 +1187,132 @@ const css = `
  .pv-rv-grid{grid-template-columns:1fr}.pv-rv-sum{position:static}.pv-rv-row{grid-template-columns:1fr}
  .pv-trust{grid-template-columns:1fr}
  .pv-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:.7rem 16px calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;box-shadow:0 -10px 30px rgba(61,31,10,.12)}
- .pv-sticky div{display:flex;flex-direction:column}.pv-sticky b{font:900 1.2rem 'Playfair Display',serif;color:var(--rich-brown)}.pv-sticky small{font:600 .75rem ${font};color:var(--aged-wood)}
- .pv-sticky .pv-btn{flex:0 0 auto;min-width:150px}
+ .pv-sticky div{display:flex;flex-direction:column}.pv-sticky b{font:800 1.25rem ${font};color:#2b1308;letter-spacing:-.01em}.pv-sticky small{font:600 .75rem ${font};color:var(--aged-wood)}
+ .pv-sticky .pv-btn{flex:0 0 auto;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn,#7A1426);color:#fff;box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){.pv-ring{animation:none}}
-/* ---- bold product hero band (Brar's style) ---- */
-.pv-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1.4rem;background:var(--bg);color:var(--fg);overflow:hidden}
-.pv-band-in{position:relative;max-width:1200px;margin:0 auto;padding:.9rem clamp(16px,4vw,40px) clamp(1.8rem,3.5vw,2.8rem)}
-.pv-band .pv-crumbs{margin-bottom:.8rem;font-size:.8rem}.pv-band .pv-crumbs,.pv-band .pv-crumbs a,.pv-band .pv-crumbs span{color:var(--fg);opacity:.8}
-.pv-band .pv-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'info gallery';gap:clamp(1.5rem,4vw,4rem);align-items:center}
-.pv-band .pv-info{grid-area:info}.pv-band .pv-gallery{grid-area:gallery;position:relative;top:auto}
-.pv-band .pv-title{font-family:'Playfair Display',system-ui,sans-serif;font-weight:900;text-transform:uppercase;color:var(--fg);font-size:clamp(2.3rem,4.6vw,4.4rem);line-height:.9;letter-spacing:-.03em;margin:0 0 1.1rem;overflow-wrap:anywhere}
-.pv-ticks{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:0;margin:0 0 clamp(1.2rem,2.4vw,1.8rem)}
-.pv-ticks li{display:flex;align-items:center;gap:.5rem;font:800 clamp(.92rem,1.2vw,1.08rem) ${font};letter-spacing:-.02em;color:var(--fg)}
-.pv-ticks i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#F5862E;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.pv-specs{display:grid;grid-template-columns:auto 1fr;gap:.55rem 3rem;margin:0 0 clamp(1.2rem,2.4vw,1.8rem);max-width:520px}
-.pv-specs dt{font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
-.pv-specs dd{margin:0;font:800 clamp(.9rem,1.1vw,1rem) ${font};letter-spacing:-.02em;color:var(--fg)}
-.pv-chili{display:flex;align-items:center;gap:2px}.pv-chili i{font-style:normal;display:inline-flex;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}.pv-chili svg{width:1.5em;height:1.5em}
-.pv-band .pv-rating{color:var(--fg);margin:0;font:inherit;text-decoration:underline;text-underline-offset:4px}
-.pv-band .pv-desc{color:var(--fg);font:500 clamp(.98rem,1.25vw,1.12rem) ${font};letter-spacing:-.01em;line-height:1.55;max-width:46ch;margin:0 0 1.3rem}
-.pv-buybox{max-width:560px}
-.pv-band .pv-price{border:0;padding:0 0 .9rem}
-.pv-band .pv-price b{font-family:'Playfair Display',system-ui,sans-serif;color:var(--fg);font-size:clamp(1.7rem,2.4vw,2.2rem);letter-spacing:-.02em}
-.pv-band .pv-price s{color:var(--fg);opacity:.6}
-.pv-band .pv-price .pv-mrp{color:var(--fg);opacity:.6}.pv-band .pv-price .pv-mrp s{opacity:1}
-.pv-band .pv-price em{background:#fffaf0;color:#c62828}
-.pv-band .pv-tax{color:var(--fg);opacity:.7}
-.pv-band .pv-sizes{margin-bottom:1rem}
-.pv-band .pv-size{background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:14px}
-.pv-band .pv-size span,.pv-band .pv-size small{color:var(--fg)}
-.pv-band .pv-size.on{background:#fffaf0;border-color:#fffaf0}.pv-band .pv-size.on span{color:#1c0d05}.pv-band .pv-size.on small{color:#7a6457}
-.pv-band.light .pv-size{border-color:rgba(43,19,8,.35)}
-.pv-band .pv-qty{background:transparent;border:2px solid rgba(255,255,255,.55);color:var(--fg)}.pv-band .pv-qty button,.pv-band .pv-qty span{color:var(--fg)}
-.pv-band.light .pv-qty{border-color:rgba(43,19,8,.35)}
-.pv-band .pv-btn{height:50px;border-radius:12px;font-size:.95rem}
-.pv-band .pv-primary{background:#fffaf0;color:#1c0d05;box-shadow:none}
-.pv-chev{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1c0d05;color:#fff;margin-left:.4rem;font-size:1rem;line-height:1}
-.pv-band .pv-dark{background:transparent;color:var(--fg);border:2px solid rgba(255,255,255,.7)}
-.pv-band.light .pv-dark{border-color:#1c0d05}
-.pv-band .pv-heart{height:50px;width:50px;border-radius:14px;background:transparent;border:2px solid rgba(255,255,255,.45);color:var(--fg)}
-.pv-band .pv-incart{color:var(--fg)}.pv-band .pv-incart a{color:var(--fg);text-decoration:underline}
-.pv-band .pv-note{background:rgba(255,255,255,.92)}
-.pv-band .pv-stage{background:transparent;box-shadow:none;overflow:visible;aspect-ratio:1/1;width:min(100%,460px);margin:0 auto}
+/* ---- product hero: cream page, photo on a colour card, everything needed to buy in the first screen ---- */
+.pv-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:calc(-1 * clamp(130px, 18vw, 160px));background:linear-gradient(180deg,#FFF9EF 0%,#FFF4E4 74%,#F4ECD8 100%);color:#241815;overflow:hidden;overflow:clip}
+.pv-band-in{position:relative;max-width:1200px;margin:0 auto;padding:114px clamp(16px,4vw,40px) clamp(1.6rem,3vw,2.4rem)}
+.pv-band .pv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none;gap:clamp(1.5rem,3.6vw,2.9rem);align-items:start}
+.pv-band .pv-gallery{position:sticky;top:110px;min-width:0}
+.pv-band .pv-info{min-width:0}
+/* photo card in the product's colour */
+.pv-band .pv-stage{position:relative;width:100%;margin:0;aspect-ratio:1/.84;border-radius:32px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(246,213,122,.55) 0,rgba(246,213,122,0) 56%),radial-gradient(circle at 18% 8%,rgba(255,255,255,.12),transparent 42%),var(--bg);box-shadow:0 30px 60px -32px rgba(80,25,15,.6)}
+.pv-band.light .pv-stage{background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 58%),var(--bg);box-shadow:0 30px 60px -34px rgba(80,25,15,.45)}
 .pv-band .pv-ring{display:none}
-.pv-blob{position:absolute;width:104%;height:104%;overflow:visible;transform-origin:50% 70%;animation:pvBlob 7s ease-in-out infinite alternate}
-@keyframes pvBlob{from{transform:scale(1)}to{transform:scale(1.04)}}
-.pv-band .pv-hero{width:76%;height:76%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
-.pv-band .pv-stage:hover .pv-hero{transform:scale(1.04)}
-.pv-spark{position:absolute;color:#fff;font-size:34px;animation:pvTw 2.8s ease-in-out infinite;pointer-events:none;z-index:2}
-.pv-spark.s1{top:-2%;left:-4%}.pv-spark.s2{top:30%;right:-6%;font-size:26px;animation-delay:.8s}.pv-spark.s3{bottom:4%;left:-2%;font-size:22px;animation-delay:1.4s}.pv-spark.s4{bottom:-2%;right:10%;animation-delay:2s}
+/* gold lotus: opens petal by petal when the page appears (LotusSvg "opening"), then breathes slowly */
+.pv-band .pv-blob{position:absolute;width:112%;height:112%;left:-6%;top:6%;overflow:visible;transform-origin:50% 70%;animation:pvBlob 7s ease-in-out 2s infinite alternate;pointer-events:none}
+@keyframes pvBlob{from{transform:scale(1)}to{transform:scale(1.03)}}
+.pv-band .pv-hero{position:relative;z-index:2;width:72%;height:72%;object-fit:contain;margin-top:6%;filter:drop-shadow(0 28px 26px rgba(0,0,0,.4));animation:pvIn .35s ease,pvFloat 5s ease-in-out .35s infinite alternate}
+.pv-band .pv-stage:hover .pv-hero{transform:none}
+@keyframes pvFloat{to{transform:translateY(-8px)}}
+.pv-band .pv-video{z-index:2;border-radius:inherit}
+.pv-spark{position:absolute;z-index:1;display:block;color:#F6D57A;width:20px;height:20px;pointer-events:none;animation:pvTw 2.8s ease-in-out infinite}
+.pv-band.light .pv-spark{color:rgba(122,20,38,.42)}
+.pv-spark.s1{right:9%;top:11%;width:22px;height:22px}.pv-spark.s2{left:11%;bottom:15%;width:14px;height:14px;animation-delay:.9s}.pv-spark.s3{right:15%;bottom:21%;width:12px;height:12px;animation-delay:1.6s}
 @keyframes pvTw{0%,100%{transform:scale(.75) rotate(0);opacity:.6}50%{transform:scale(1.1) rotate(15deg);opacity:1}}
-.pv-stamp{position:absolute;top:26%;left:-8%;width:clamp(84px,8vw,112px);z-index:3;animation:pvSpin2 24s linear infinite}
-.pv-stamp svg{width:100%;height:100%;overflow:visible}
-.pv-stamp circle{fill:#2FA8DD;stroke:none}
-.pv-stamp text{fill:#fff;font:800 10.5px ${font};letter-spacing:1.5px}
-.pv-stamp g text.big{font:900 24px 'Playfair Display',system-ui,sans-serif;letter-spacing:-.5px}.pv-stamp g text.sm{font:800 10px ${font};letter-spacing:2px}
+/* gold stamp; the ring turns, the words in the middle stay upright */
+.pv-stamp{position:absolute;top:22px;left:22px;width:clamp(84px,8.4vw,108px);aspect-ratio:1/1;z-index:3;animation:pvSpin2 24s linear infinite}
+.pv-stamp svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22))}
+.pv-stamp circle{fill:#F6D57A;stroke:none}
+.pv-stamp circle.in{fill:none;stroke:rgba(90,26,18,.35);stroke-width:1.2}
+.pv-stamp text{fill:#5A1A12;font:800 10px ${font};letter-spacing:2px}
+.pv-stamp g text.big{font:900 21px 'Playfair Display',Georgia,serif;letter-spacing:0}.pv-stamp g text.sm{font:800 8.5px ${font};letter-spacing:2px}
 .pv-stamp g{animation:pvSpinBack 24s linear infinite;transform-origin:60px 60px}
 @keyframes pvSpin2{to{transform:rotate(360deg)}}@keyframes pvSpinBack{to{transform:rotate(-360deg)}}
-.pv-band .pv-badge{top:2%;left:auto;right:4%}
-.pv-band .pv-off{top:auto;bottom:4%;right:4%;background:#fffaf0;color:#c62828;z-index:3}
-.pv-band .pv-gal{grid-template-columns:1fr}
-.pv-band .pv-thumbs{flex-direction:row;order:2;justify-content:center;max-height:none;overflow-x:auto;margin-top:1rem;gap:12px}
-.pv-band .pv-thumb{width:72px;height:72px;border-radius:16px;background:var(--bg2);border:3px solid transparent;padding:8px}
-.pv-band .pv-thumb.on{border-color:#fff}
-.pv-band .pv-ph{display:none}
-.pv-band .pv-arrow{display:none}
-.pv-band .pv-share{justify-content:center;color:var(--fg)}.pv-band .pv-share a,.pv-band .pv-share button{background:transparent;border-color:rgba(255,255,255,.4);color:var(--fg)}
+.pv-band .pv-badge{top:20px;right:20px;left:auto;z-index:3}
+.pv-band .pv-arrow{display:grid;z-index:4;width:42px;height:42px;background:rgba(255,255,255,.92)}
+.pv-band .pv-thumbs{display:flex;flex-direction:row;justify-content:center;gap:10px;margin-top:12px;max-height:none;overflow-x:auto;scrollbar-width:none}
+.pv-band .pv-thumb{flex:none;width:64px;height:64px;border-radius:14px;background:var(--bg);border:2px solid transparent;padding:6px}
+.pv-band .pv-thumb.on{border-color:var(--btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 18%,transparent)}
+.pv-dots{display:none}
+/* details */
+.pv-band .pv-crumbs{margin:0 0 10px;font-size:.8rem}
+.pv-band .pv-crumbs,.pv-band .pv-crumbs a,.pv-band .pv-crumbs svg{color:#8a7568;opacity:1}
+.pv-band .pv-crumbs span[aria-current]{color:#2b1308;font-weight:700;opacity:1}
+.pv-kicker{font:800 .72rem ${font};letter-spacing:.16em;text-transform:uppercase;color:var(--btn);margin:0 0 6px}
+.pv-band .pv-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;text-transform:none;color:#2b1308;font-size:clamp(2.1rem,3.7vw,3rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 8px;overflow-wrap:anywhere}
+.pv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 10px}
+.pv-band .pv-rating{display:inline-flex;align-items:center;gap:5px;font:700 .85rem ${font};color:#2b1308;text-decoration:none}
+.pv-band .pv-rating svg{color:#E0A100}
+.pv-chili{display:inline-flex;align-items:center;gap:2px}.pv-chili small{font:700 .78rem ${font};color:#5b4a42;margin-right:6px}
+.pv-heat{position:absolute;left:18px;bottom:18px;z-index:3;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(255,250,240,.95);box-shadow:0 8px 18px -8px rgba(0,0,0,.35);font-size:13px}
+.pv-chili i{font-style:normal;display:inline-flex;filter:grayscale(1);opacity:.35}.pv-chili i.on{filter:none;opacity:1}.pv-chili svg{width:1.5em;height:1.5em}
+.pv-descw{position:relative;max-width:470px;margin:0 0 14px}
+.pv-band .pv-desc{font:500 .95rem/1.55 ${font};color:#5b4a42;letter-spacing:0;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.pv-descw.open .pv-desc{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+.pv-more{position:absolute;right:0;bottom:0;border:0;margin:0;padding:0 0 0 2.4em;background:linear-gradient(90deg,rgba(255,247,234,0),#FFF7EA 2em);font:700 .8rem/1.84 ${font};color:var(--btn);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pv-descw.open .pv-more{position:static;padding:0;background:none;margin-top:2px}
+.pv-ticks{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 16px}
+.pv-ticks li{display:inline-flex;align-items:center;gap:6px;font:700 .8rem ${font};padding:7px 12px 7px 8px;border-radius:999px;background:#EAF4EC;color:#1E6B3E}
+.pv-ticks i{flex:none;width:18px;height:18px;border-radius:50%;background:#1E6B3E;color:#fff;display:grid;place-items:center;font-style:normal}
+/* price, sizes (price per 100 g, best value), buy */
+.pv-buybox{max-width:530px}
+.pv-band .pv-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border:0;padding:0;margin:0}
+.pv-band .pv-price b{font:800 2.15rem/1 ${font};letter-spacing:-.02em;color:#2b1308}
+.pv-band .pv-price .pv-mrp{font:600 .95rem ${font};color:#8a7568;opacity:1}
+.pv-band .pv-price .pv-mrp s{color:inherit;opacity:1;text-decoration-thickness:1.5px}
+.pv-band .pv-price em{align-self:center;font:800 .8rem ${font};font-style:normal;color:#fff;background:#1E6B3E;padding:5px 10px;border-radius:8px}
+.pv-band .pv-tax{flex-basis:100%;font:500 .8rem ${font};color:#8a7568;opacity:1;margin:5px 0 12px}
+.pv-band .pv-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px;max-width:470px}
+.pv-band .pv-size{position:relative;min-width:0;display:block;text-align:left;padding:11px 12px 10px;border-radius:16px;border:1.5px solid #E6D5C1;background:#fff;cursor:pointer;container-type:inline-size;transition:border-color .2s,box-shadow .2s,background .2s,transform .15s}
+.pv-band .pv-size:hover:not(:disabled){border-color:color-mix(in srgb,var(--btn) 45%,#E6D5C1)}
+.pv-band .pv-size:active:not(:disabled){transform:scale(.97)}
+.pv-band .pv-size>span{display:block;font:800 .95rem ${font};color:#2b1308}
+.pv-band .pv-size>b{display:block;font:700 .92rem ${font};color:#2b1308;margin-top:2px}
+.pv-band .pv-size>small{display:block;font:500 .7rem ${font};color:#8a7568;margin-top:3px}
+.pv-band .pv-size.on{border-color:var(--btn);background:#FFF4EF;box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 16%,transparent)}
+.pv-band .pv-size:disabled{opacity:.55;cursor:not-allowed}
+.pv-best{position:absolute;top:-10px;right:8px;font:800 .6rem ${font};font-style:normal;letter-spacing:.02em;color:#fff;background:#1E6B3E;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pv-band .pv-size .pv-save{display:none;color:#1E6B3E;font-weight:700}
+.pv-best .sv{color:inherit;font-weight:inherit}
+@container (max-width:119px){.pv-best .sv{display:none}.pv-band .pv-size .pv-save{display:block}}
+.pv-band .pv-buy{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0;max-width:530px}
+.pv-band .pv-qty{flex:none;height:52px;border:1.5px solid #E2CDB4;background:#fff;color:#2b1308;border-radius:999px}
+.pv-band .pv-qty button,.pv-band .pv-qty span{color:#2b1308}
+.pv-band .pv-btn{height:52px;border-radius:999px;font:800 1rem ${font}}
+.pv-band .pv-primary{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--btn);color:#fff;box-shadow:0 14px 26px -14px var(--btn)}
+.pv-band .pv-dark{flex:0 0 auto;min-width:0;padding:0 24px;background:#241815;color:#fff;border:0}
+.pv-band .pv-heart{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:1.5px solid #E2CDB4;background:#fff;color:#2b1308}
+.pv-band .pv-incart{color:#4a3a33;margin:.7rem 0 0}.pv-band .pv-incart a{color:var(--btn);font-weight:700}
+.pv-band .pv-note{background:#fff;border:1px solid #E6D5C1;color:#4a3a33}
+.pv-facts{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;margin:12px 0 0;padding:11px 14px;border-radius:16px;background:#fff;border:1px dashed #E3CCB0;max-width:530px}
+.pv-facts li{display:inline-flex;align-items:center;gap:6px;font:600 .76rem ${font};color:#4a3a33}
+.pv-facts svg{flex:none;color:var(--btn)}
+.pv-band .eta{max-width:530px}
+.pv-band .pv-share{justify-content:flex-start;color:#5b4a42;margin-top:16px}
+.pv-band .pv-share a,.pv-band .pv-share button{background:#fff;border-color:#E6D5C1;color:#2b1308}
 .pv-service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;margin:1.6rem 0 1rem;align-items:start}
 .pv-service .pv-pin{margin-top:0}
 .pv-service .pv-trust{margin-top:0}
 .pv-service .pv-asks{margin:.9rem 0 0}
+@media (max-width:960px){.pv-band-in{padding-top:98px}}
 @media (max-width:900px){
-  .pv-band .pv-grid{grid-template-columns:1fr;grid-template-areas:'gallery' 'info'}
-  .pv-band .pv-title{font-size:clamp(2.2rem,11vw,3.4rem)}
-  .pv-band .pv-stage{width:min(100%,340px)}
-  .pv-stamp{width:96px;left:-2%}
+  .pv-band .pv-grid{grid-template-columns:minmax(0,1fr);gap:16px;max-width:600px;margin:0 auto}
+  .pv-band .pv-gallery{position:relative;top:auto}
+  .pv-band .pv-stage{aspect-ratio:1/.68;border-radius:26px}
+  .pv-heat{left:12px;bottom:12px;font-size:12px}
+  .pv-band .pv-thumbs{display:none}
+  .pv-dots{position:absolute;right:16px;bottom:22px;z-index:4;display:flex;gap:6px}
+  .pv-dots span{width:8px;height:8px;border-radius:999px;background:rgba(255,250,240,.5);transition:width .25s,background .25s}
+  .pv-dots span.on{width:20px;background:#FFF8EC}
+  .pv-band.light .pv-dots span{background:rgba(43,19,8,.28)}.pv-band.light .pv-dots span.on{background:#2b1308}
+  .pv-band .pv-hero{width:66%;height:66%}
+  .pv-stamp{width:78px;top:14px;left:14px}
+  .pv-band .pv-badge{top:14px;right:14px}
+  .pv-band .pv-title{font-size:clamp(1.9rem,8.4vw,2.5rem)}
+  .pv-band .pv-desc{font-size:.9rem}.pv-descw{max-width:none}
+  .pv-buybox,.pv-band .pv-sizes,.pv-band .pv-buy,.pv-facts,.pv-band .eta{max-width:none}
   .pv-service{grid-template-columns:minmax(0,1fr)}
-  .pv-band .pv-btn{flex:1 1 40%}
 }
-@media (prefers-reduced-motion:reduce){.pv-blob,.pv-spark,.pv-stamp,.pv-stamp g{animation:none}}
+@media (max-width:560px){
+  .pv-band .pv-buy{display:grid;grid-template-columns:auto minmax(0,1fr) 52px}
+  .pv-band .pv-buy .pv-qty{grid-column:1;grid-row:1}
+  .pv-band .pv-buy .pv-primary{grid-column:2 / 4;grid-row:1}
+  .pv-band .pv-buy .pv-dark{grid-column:1 / 3;grid-row:2}
+  .pv-band .pv-buy .pv-heart{grid-column:3;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.pv-band .pv-blob,.pv-spark,.pv-stamp,.pv-stamp g,.pv-band .pv-hero{animation:none}}
 
 `;
