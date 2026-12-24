@@ -1,9 +1,11 @@
 'use client';
+import { useId } from 'react';
 // Lotus behind the product bowl — "Ambhujakshi" means lotus-eyed. Almond (eye-shaped) petals in three
 // layers, tinted from the product's colour, with two lotus leaves and a gold centre.
 // The viewBox is zoomed in (~1.3x) so the lotus sits larger than the bowl; overflow stays visible.
 // active: full colour (hover / always-on cards). bloom: petals open a little wider.
-// line: gold outline petals for a coloured card (light = dark outline for pale colours).
+// line: rose-pink petals (soft colour from the base to the tip) with gold edges, for a coloured card
+//       (light = deeper pink with maroon edges, for pale colours).
 // opening: the lotus opens petal by petal when it first appears (product page).
 
 const MUTED = { back: '#EFE6D8', mid: '#E7DDCF', front: '#DDD0BE', vein: '#F7F1E8', leaf: '#DCD1C0', leafVein: '#EDE5D8', gold: '#E2D3B8' };
@@ -32,10 +34,15 @@ const VIEWBOX = { large: '28 20 184 184', card: '0 -10 240 240' };
 export default function LotusSvg({ color = '#C0392B', active = true, bloom = false, mono = false, light = false, line = false, opening = false, fit = 'large', className, style }) {
   // mono: soft pink lotus without leaves (used on the product cards)
   // light: cream/white lotus for coloured backgrounds (card hover)
-  const c = line
+  const gid = 'lt' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  // petal colours: [tip, base] for the back, middle and front rows
+  const G = line
     ? (light
-      ? { back: 'rgba(90, 30, 15, 0.03)', mid: 'rgba(90, 30, 15, 0.045)', front: 'rgba(90, 30, 15, 0.06)', stroke: 'rgba(90, 30, 15, 0.34)', gold: 'rgba(90, 30, 15, 0.45)' }
-      : { back: 'rgba(255, 236, 190, 0.05)', mid: 'rgba(255, 236, 190, 0.07)', front: 'rgba(255, 236, 190, 0.1)', stroke: 'rgba(246, 213, 122, 0.62)', gold: '#F6D57A' })
+      ? { back: ['rgba(255, 214, 226, 0.75)', 'rgba(232, 128, 160, 0.55)'], mid: ['rgba(255, 196, 214, 0.85)', 'rgba(220, 92, 134, 0.7)'], front: ['rgba(255, 182, 204, 0.95)', 'rgba(196, 58, 104, 0.9)'] }
+      : { back: ['rgba(255, 214, 226, 0.64)', 'rgba(236, 140, 172, 0.44)'], mid: ['rgba(255, 198, 216, 0.84)', 'rgba(228, 104, 146, 0.64)'], front: ['rgba(255, 184, 206, 0.94)', 'rgba(208, 70, 118, 0.84)'] })
+    : null;
+  const c = line
+    ? { back: `url(#${gid}b)`, mid: `url(#${gid}m)`, front: `url(#${gid}f)`, stroke: light ? 'rgba(122, 20, 38, 0.5)' : 'rgba(250, 222, 150, 0.85)', gold: light ? '#B8860B' : '#F6D57A' }
     : mono && light
     ? { back: 'rgba(255, 248, 236, 0.22)', mid: 'rgba(255, 248, 236, 0.40)', front: 'rgba(255, 248, 236, 0.62)', vein: 'rgba(255,255,255,.5)', leaf: '#2F7A4D', leafVein: '#6DB387', gold: '#F6D57A' }
     : mono
@@ -72,6 +79,16 @@ export default function LotusSvg({ color = '#C0392B', active = true, bloom = fal
   return (
     <svg viewBox={VIEWBOX[fit] || VIEWBOX.large} width="100%" height="100%" className={[className, opening && 'lt-open'].filter(Boolean).join(' ') || undefined} style={{ overflow: 'visible', ...style }} aria-hidden="true">
       {opening && <style>{OPEN_CSS}</style>}
+      {G && (
+        <defs>
+          {[['b', G.back], ['m', G.mid], ['f', G.front]].map(([k, [tip, base]]) => (
+            <linearGradient key={k} id={`${gid}${k}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor={tip} />
+              <stop offset="1" stopColor={base} />
+            </linearGradient>
+          ))}
+        </defs>
+      )}
       {/* back petals */}
       {BACK.map((a) => (
         <path key={`b${a}`} className={pc} d={petal(150, 32)} style={{ ...rot(a), fill: c.back, ...edge, ...open(a, 0) }} />
